@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>확률형 아이템 확률 공개 | 삼봉스튜디오 (StudioSambong)</title>
+  <link rel="icon" type="image/png" href="./assets/studio-symbol.png" />
+  <style>
+    :root {
+      --bg: #080a14;
+      --card: #121629;
+      --border: rgba(245, 196, 81, 0.22);
+      --gold: #f5c451;
+      --cyan: #5ce1e6;
+      --text: #eef1fb;
+      --muted: #b3bdd6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 24px;
+    }
+    header a.home { display: flex; align-items: center; gap: 10px; color: var(--gold); text-decoration: none; font-weight: 800; }
+    header img { width: 36px; height: 36px; border-radius: 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    nav a:hover { border-color: var(--gold); color: var(--gold); }
+    article {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; color: var(--gold); }
+    .meta { font-size: 13px; color: var(--cyan); margin-bottom: 22px; }
+    h2 { margin: 28px 0 10px; font-size: 18px; color: #ffffff; border-left: 3px solid var(--gold); padding-left: 10px; }
+    h3 { margin: 18px 0 8px; font-size: 15px; color: var(--cyan); }
+    p, li { color: var(--muted); font-size: 14px; }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    a { color: var(--gold); }
+    .notice {
+      background: rgba(92, 225, 230, 0.07);
+      border: 1px solid rgba(92, 225, 230, 0.25);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 18px;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 9px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: left;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    td { color: var(--muted); }
+    td strong { color: #ffffff; }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tag-leg { background: rgba(251, 191, 36, 0.18); color: #fde047; }
+    .tag-epic { background: rgba(192, 132, 252, 0.18); color: #e9d5ff; }
+    .tag-rare { background: rgba(56, 189, 248, 0.18); color: #bae6fd; }
+    .tag-com { background: rgba(148, 163, 184, 0.18); color: #e2e8f0; }
+    hr.sep { border: none; border-top: 1px dashed rgba(255, 255, 255, 0.14); margin: 32px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="home" href="./index.html">
+        <img src="./assets/studio-symbol.png" alt="삼봉스튜디오" />
+        <span>← 삼봉스튜디오 (StudioSambong)</span>
+      </a>
+      <nav>
+        <a href="./index.html">홈</a>
+        <a href="./terms.html">이용약관</a>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./delete-account.html">계정·데이터 삭제 안내</a>
+      </nav>
+    </header>
+
+    <article>
+      <h1>확률형 아이템 확률 공개 (Probability Disclosure)</h1>
+      <div class="meta">운영자: 삼봉스튜디오 (StudioSambong) · 대상 게임: 뇌절디펜스 (com.sambong.noejuldefence) · 기준일: 2026년 12월 3일</div>
+
+      <div class="notice">
+        본 페이지는 「게임산업진흥에 관한 법률」 및 시행령에 따라 <strong>뇌절디펜스</strong> 내 확률형 콘텐츠의 구성 비율과 보정(천장·가중치) 규칙을 투명하게 공개하기 위해 게시됩니다. 플레이어 계정의 현재 천장·보유 상태가 반영된 실시간 개별 확률은 게임 내 <strong>[확률표]</strong> 버튼에서도 언제든 확인할 수 있습니다.
+      </div>
+
+      <h2>1. 동료 정령 소환 확률표 (총 16종)</h2>
+      <p>재화 소모량: 1회 소환 <strong>정령석 5개</strong>(또는 상점 소원 다이아 30개) / 10회 연속 소환 <strong>정령석 45개</strong>(또는 상점 소원 다이아 270개). 무료 재화(정령석) 소환과 다이아 소환의 확률표는 동일합니다.</p>
+
+      <h3>가. 기본 등급별 및 개별 정령 출현 확률 (동일 가중치 기준)</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>등급</th>
+            <th>등급 확률</th>
+            <th>개별 정령 (각 4종)</th>
+            <th>기본 개별 확률</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tag tag-leg">레전드</span></td>
+            <td><strong>5.0000%</strong></td>
+            <td>루미나, 솔라리스, 아스트라곤, 골든 그리폰</td>
+            <td>각 <strong>1.2500%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-epic">에픽</span></td>
+            <td><strong>15.0000%</strong></td>
+            <td>녹투스, 크로노, 뮤즈, 구미불</td>
+            <td>각 <strong>3.7500%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-rare">레어</span></td>
+            <td><strong>30.0000%</strong></td>
+            <td>실피드, 볼트윙, 두두, 듀드롭</td>
+            <td>각 <strong>7.5000%</strong></td>
+          </tr>
+          <tr>
+            <td><span class="tag tag-com">일반</span></td>
+            <td><strong>50.0000%</strong></td>
+            <td>이그니스, 리프링, 페블, 스파키</td>
+            <td>각 <strong>12.5000%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>나. 천장(확정 보정) 및 동일 등급 내 변동 가중치</h3>
+      <ul>
+        <li><strong>소프트/하드 천장 (에픽 이상 확정)</strong>: 에픽/레전드를 연속으로 획득하지 못한 12회차부터 매 회 에픽+ 판정 임계치가 <strong>+6%p</strong>씩 가산되며(상한 48%), 20회차 확정 천장에서는 <strong>에픽 80.0000% / 레전드 20.0000%</strong>가 적용됩니다.</li>
+        <li><strong>10회 연속 소환 10번째 슬롯 보정</strong>: 앞선 9회에서 레어 이상을 얻지 못한 경우 마지막 10번째 슬롯은 레어 이상 확정이 적용됩니다 (레전드 10% · 에픽 30%~65% · 잔여 레어).</li>
+        <li><strong>동일 등급 내 개별 가중치</strong>: 동일 등급 내에서 <strong>미보유 정령 ×2.2</strong> · <strong>현재 출전 중인 정령 ×1.5</strong> · 그 외 보유 정령 ×1.0 가중치로 추출됩니다.</li>
+      </ul>
+
+      <h2>2. 고대 유물 소환 확률표 (총 20종)</h2>
+      <p>재화 소모량: 1회 소환 <strong>유물석 5개</strong>(또는 다이아 35개) / 5회 연속 소환 <strong>유물석 20개</strong>(또는 다이아 160개). 무료 재화 소환과 다이아 소환의 확률표는 동일합니다.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>유물 목록 (총 20종)</th>
+            <th>균등 기본 확률 (20종 동일)</th>
+            <th>계정 상태별 추출 가중치 규칙</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              황금 금고, 머니건, 행운의 클로버, 전쟁의 뿔피리, 화신의 왕관,<br />
+              도적의 단검, 대장장이의 망치, 시간의 모래시계, 천둥의 북, 프리즘 성배,<br />
+              용의 심장, 수호자의 방패, 파멸의 각석, 비전 마도서, 태양의 시계,<br />
+              장인의 집게, 정령의 피리, 사신의 낫날, 현자의 두루마리, 무지개 프리즘
+            </td>
+            <td>각 <strong>5.0000%</strong></td>
+            <td>
+              • 미보유 유물: <strong>×2.00</strong><br />
+              • 보유 중 (최대 레벨 미만): <strong>×1.35</strong><br />
+              • 최대 레벨 도달 유물: <strong>×0.50</strong>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ul>
+        <li>최대 레벨에 도달한 유물을 중복 획득할 경우 성장용 재화인 <strong>공명 더스트 +1</strong>이 추가 지급됩니다.</li>
+      </ul>
+
+      <h2>3. 전투 내 보석 소환 · 원소 조율 확률 안내</h2>
+      <ul>
+        <li><strong>6원소 균등 출현</strong>: 기본 소환 시 해금된 6원소(루비·사파이어·토파즈·에메랄드·아메지스트·오닉스)는 균등 가중치(각 16.67%)로 출현합니다.</li>
+        <li><strong>원소 조율 보정</strong>: 유저가 특정 원소를 조율(포커스)로 지정한 경우 해당 원소의 소환 가중치가 <strong>×1.75배</strong>로 적용됩니다.</li>
+        <li>인게임 소환 등급(Lv.1~10)에 따른 성급 출현 확률과 합성 도약 확률은 인게임 전투 화면 및 <strong>[확률표]</strong> 팝업에서 실시간 수치로 투명하게 확인하실 수 있습니다.</li>
+      </ul>
+
+      <h2>4. 변경 공지 및 문의처</h2>
+      <ul>
+        <li>확률 구성이 변경될 경우 업데이트와 함께 본 페이지 및 게임 내 확률표에 사전 또는 지체 없이 반영합니다.</li>
+        <li>문의: 삼봉스튜디오 (StudioSambong) · <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></li>
+      </ul>
+
+      <hr class="sep" />
+
+      <h1>Probability Disclosure Summary (English)</h1>
+      <p>
+        <strong>Operator:</strong> StudioSambong (official@studiosambong.com) · <strong>Game:</strong> Noejul Defense (<code>com.sambong.noejuldefence</code>) · <strong>Effective:</strong> Dec 3, 2026.
+      </p>
+      <ul>
+        <li><strong>Companion Spirits (16 total):</strong> Base tier rates are Legendary 5.0% (4 spirits, 1.25% each), Epic 15.0% (4 spirits, 3.75% each), Rare 30.0% (4 spirits, 7.50% each), Common 50.0% (4 spirits, 12.50% each). Hard Epic+ pity triggers at the 20th pull (80% Epic / 20% Legendary), with +6%p soft pity escalation starting at the 12th pull. Within a rarity tier, unowned spirits have ×2.2 weight and equipped spirits have ×1.5 weight.</li>
+        <li><strong>Ancient Relics (20 total):</strong> Equal base rate of 5.0000% per relic, dynamically weighted by ×2.0 (unowned), ×1.35 (below max level), and ×0.5 (maxed). Duplicate pulls of a maxed relic grant +1 Resonance Dust.</li>
+        <li>Players can view real-time account-adjusted percentages inside the app at any time via the in-game Probability Table modal.</li>
+      </ul>
+    </article>
+  </div>
+</body>
+</html>
