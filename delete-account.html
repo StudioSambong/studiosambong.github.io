@@ -109,7 +109,7 @@
 
     <article>
       <h1>계정 및 데이터 삭제 요청 안내 (Account &amp; Data Deletion)</h1>
-      <div class="meta">개발사: 삼봉스튜디오 (StudioSambong) · 적용 대상: 뇌절디펜스(com.sambong.noejuldefence) 및 삼봉스튜디오 출시 모바일 게임 전체 · 전화: 070-5277-6178</div>
+      <div class="meta">개발사: 삼봉스튜디오 (StudioSambong) · 적용 대상: 뇌절디펜스(com.sambong.noejuldefence) 및 삼봉스튜디오 출시 모바일 게임 전체 · 전화: 070-5277-6178 · <a class="link" href="#en">English</a> | <a class="link" href="#ja">日本語</a> | <a class="link" href="#zh-tw">繁體中文</a></div>
 
       <p><strong>삼봉스튜디오(StudioSambong)</strong>가 제공하는 모바일 게임(<strong>뇌절디펜스</strong> 등) 이용자는 <strong>앱 내부 기능</strong> 또는 <strong>웹/이메일 접수</strong>를 통해 언제든지 본인의 계정 연동 및 클라우드 저장 데이터의 영구 삭제를 요청할 수 있습니다. (앱을 이미 삭제한 경우에도 방법 2로 요청 가능합니다.)</p>
 
@@ -120,8 +120,8 @@
       <h2>방법 1. 앱 내 즉시 영구 삭제 (클라우드 계정 삭제 &amp; 로컬 초기화)</h2>
       <div class="step-box">
         <ul style="margin:0; padding-left:18px;">
-          <li><strong>클라우드 계정 및 서버 데이터 즉시 영구 삭제</strong>: 게임 실행 → 우측 상단 <strong>⚙️ 환경설정</strong> → <strong>계정 상세</strong> → 하단 <strong>[계정 삭제]</strong> 선택 시 Firebase Authentication 계정, Cloud Firestore 저장 문서·권한(<code>saves</code>, <code>entitlements</code>, 우편함 등) 및 기기 로컬 데이터가 즉시 영구 삭제됩니다.</li>
-          <li><strong>기기 내 로컬 세이브만 초기화</strong>: 환경설정 하단 <strong>⚠️ 데이터 초기화 → [🗑️ 저장 데이터 초기화]</strong> 선택 시 기기 내 로컬 저장 데이터만 삭제됩니다.</li>
+          <li><strong>클라우드 계정 및 서버 데이터 즉시 영구 삭제</strong>: 게임 실행 → 우측 상단 <strong>⚙️ 환경설정</strong> → <strong>계정 연동</strong> → <strong>[계정 삭제]</strong> 선택 시 Firebase Authentication 계정, Cloud Firestore 저장 문서·권한(<code>saves</code>, <code>entitlements</code>, 우편함 등) 및 기기 로컬 데이터가 즉시 영구 삭제됩니다.</li>
+          <li><strong>기기 내 로컬 세이브만 초기화</strong>: 환경설정 하단 <strong>[초기화]</strong> 선택 시 기기 내 로컬 저장 데이터만 삭제됩니다.</li>
         </ul>
       </div>
 
@@ -142,18 +142,39 @@
       <ul>
         <li><strong>영구 삭제 대상</strong>: Firebase Authentication 계정 식별자(UID·연동 이메일·표시명), Cloud Firestore 세이브·권한·우편함·알림 토큰 문서 전체, 및 기기 내 로컬 저장 데이터. <span class="warn">(삭제 후 복구·환불 불가)</span></li>
         <li><strong>광고·통계 비식별 데이터</strong>: Firebase Analytics(GA4)의 비식별 통계 이벤트는 개인을 특정하지 않는 형태로 집계되며, AdMob/광고 ID 연동은 기기 <em>설정 → Google → 광고</em>에서 광고 ID를 삭제하여 분리할 수 있습니다.</li>
-        <li><strong>법령 및 스토어 기준에 따라 별도 보관되는 항목</strong>: Google Play 스토어를 통한 유료 인앱 결제 내역·구매 토큰 검증 기록·환불/분쟁 처리 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관계 법령과 Google Play 정책에 따른 법정 보존 기간(<strong>최대 5년</strong>) 동안 보관될 수 있습니다.</li>
+        <li><strong>법령 및 스토어 기준에 따라 별도 보관되는 항목</strong>: Google Play 스토어를 통한 유료 인앱 결제 내역·구매 토큰 검증 기록·환불/분쟁 처리 기록은 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관계 법령과 Google Play 정책에 따른 법정 보존 기간(<strong>최대 5년</strong>) 동안 보관되며, 부정 중복 수령 방지를 위한 최소한의 쿠폰 사용 기록 역시 관련 목적 범위 내에서 분리 보관될 수 있습니다.</li>
       </ul>
 
       <hr class="sep" />
 
-      <h2>English Guide — Account &amp; Data Deletion</h2>
+      <h2 id="en">English Guide — Account &amp; Data Deletion</h2>
       <p>Users of mobile games published by <strong>StudioSambong</strong> (including <strong>Noejul Defense / 뇌절디펜스</strong>, <code>com.sambong.noejuldefence</code>) may permanently delete their account and cloud saves directly in-app or by email even after uninstalling:</p>
       <ul>
         <li><strong>Permanent Forfeiture Warning</strong>: Deleting your account permanently erases all unused in-game currency, consumables, time-limited or permanent passes (such as the Master Pass), and gameplay progress without recovery or refund.</li>
-        <li><strong>In-app account deletion &amp; reset</strong>: Open <em>Settings → Account Details → [Delete Account]</em> inside the game to permanently delete your Firebase Auth user, Cloud Firestore save/entitlement data, and local storage immediately (or use <em>Settings → Data Reset</em> for local wipe only).</li>
+        <li><strong>In-app account deletion &amp; reset</strong>: Open <em>Settings → Account Linking → [Delete Account]</em> inside the game to permanently delete your Firebase Auth user, Cloud Firestore save/entitlement data, and local storage immediately (or use <em>Settings → [Reset]</em> for local wipe only).</li>
         <li><strong>Email deletion request</strong>: Send an email to <a class="link" href="mailto:official@studiosambong.com">official@studiosambong.com</a> (Phone: <code>+82-70-5277-6178</code>) specifying the <strong>game title</strong> and your linked Google email or user ID. Your Firebase Auth record and Cloud Firestore documents will be permanently deleted within 7 business days.</li>
         <li><strong>Retention exception</strong>: Google Play Billing purchase verification and e-commerce dispute/refund records remain retained for <strong>up to 5 years</strong> as required by Google Play and applicable statutory e-commerce retention laws.</li>
+      </ul>
+      <a class="cta-btn" href="mailto:official@studiosambong.com?subject=%5BStudioSambong%5D%20Account%20%26%20Cloud%20Data%20Deletion%20Request&body=Game%20Title%3A%20Noejul%20Defense%0ALinked%20Google%20Email%20or%20UID%3A%20%0ARequest%3A%20Please%20permanently%20delete%20my%20Firebase%20account%20and%20Cloud%20Firestore%20data.">
+        ✉️ Request Account &amp; Data Deletion (English)
+      </a>
+
+      <hr class="sep" />
+
+      <h2 id="ja">アカウント・データ削除ガイド (日本語)</h2>
+      <ul>
+        <li><strong>有料アイテム消滅に関するご注意</strong>：アカウントを削除すると、所持中のダイヤ・消費型パッケージ・各種パスおよび進行データは<strong>即時永久消滅</strong>し、復元および返金はできなくなります。</li>
+        <li><strong>アプリ内削除手順</strong>：ゲーム内［⚙️ 設定 → アカウント連携 → アカウント削除］より Firebase 認証・クラウドセーブを即時削除できます（ローカル初期化は［⚙️ 設定 → 初期化］）。</li>
+        <li><strong>メール申請</strong>：<a class="link" href="mailto:official@studiosambong.com">official@studiosambong.com</a> 宛にアプリ名・連携 Google メールまたは UID をお送りいただければ、7営業日以内に削除対応します（法令上の決済・不正防止記録は最長5年保持）。</li>
+      </ul>
+
+      <hr class="sep" />
+
+      <h2 id="zh-tw">帳號與資料刪除指南 (繁體中文)</h2>
+      <ul>
+        <li><strong>付費道具永久消失提醒</strong>：刪除帳號將使未使用之鑽石、禮包、通行證與遊戲進度<strong>立即永久清除</strong>，刪除後無法復原或退款。</li>
+        <li><strong>遊戲內即時刪除</strong>：請開啟遊戲內［⚙️ 設定 → 帳號綁定 → 永久刪除帳號］即可立即刪除 Firebase 帳號與雲端存檔（僅重置本機進度請使用［⚙️ 設定 → 重置］）。</li>
+        <li><strong>電子郵件申請</strong>：請來信至 <a class="link" href="mailto:official@studiosambong.com">official@studiosambong.com</a> 並附上遊戲名稱與綁定信箱或 UID，將於 7 個營業日內完成永久刪除（法定交易與防弊紀錄依規最長保存 5 年）。</li>
       </ul>
     </article>
   </div>
