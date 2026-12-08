@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개인정보처리방침 · Privacy Policy — 새벽소리 감지기</title>
+  <style>
+    :root {
+      --bg: #080C14;
+      --card: #111827;
+      --border: #1F2937;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent: #4F8BFF;
+      --mint: #22C58B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 18px; color: var(--accent); margin: 24px 0 8px; }
+    p, li { color: var(--text); font-size: 15px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .badge {
+      display: inline-block;
+      background: rgba(34, 197, 139, 0.14);
+      color: var(--mint);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="badge">100% 온디바이스 처리 · 음성 서버 전송 없음</div>
+      <h1>새벽소리 감지기 (DawnSoundGuard) 개인정보처리방침</h1>
+      <p class="muted">운영자: 스튜디오삼봉 (StudioSambong) · 패키지: com.studiosambong.noisedetector · 시행일: 2026년 12월 8일</p>
+
+      <h2>1. 수집 및 처리하는 정보</h2>
+      <p><strong>새벽소리 감지기</strong>는 회원가입이나 로그인을 요구하지 않으며, 개발자 서버로 사용자의 이름·연락처·음성 데이터를 전송하거나 저장하지 않습니다.</p>
+      <ul>
+        <li><strong>마이크 오디오(RECORD_AUDIO)</strong>: 사용자가 감시를 시작하거나 5초 기준점 측정을 실행한 경우에만 기기 내에서 실시간으로 소음 크기 분석, 음향 유형 분류 및 WAV 녹음 저장을 수행합니다. 모든 녹음 파일은 사용자 기기 내부 앱 전용 저장소에만 보관되며 외부로 전송되지 않습니다.</li>
+        <li><strong>기기 내 설정 정보(SharedPreferences)</strong>: 감시 예약 시간, 민감도 설정, 녹음 열람권 잔여 수량, 일일 무료 열람권 지급일 기록 등 앱 기능 동작을 위한 로컬 설정값만 기기 내에 저장됩니다.</li>
+      </ul>
+
+      <h2>2. 사용 권한 안내</h2>
+      <ul>
+        <li><strong>마이크 (RECORD_AUDIO) &amp; 포그라운드 서비스 (FOREGROUND_SERVICE_MICROPHONE)</strong>: 사용자가 감시를 켠 시간 동안 화면이 꺼진 상태에서도 소리를 감지하고 녹음하기 위해 사용합니다. 상단 알림바에 항상 현재 감시 상태가 표시됩니다.</li>
+        <li><strong>알림 (POST_NOTIFICATIONS)</strong>: 감시 실행 상태 표시 및 예약 시작 알림 제공을 위해 사용합니다.</li>
+        <li><strong>정확한 알람 (SCHEDULE_EXACT_ALARM) &amp; 부팅 완료 수신</strong>: 사용자가 '매일 자동 실행'을 켠 경우 지정된 시각에 감시를 시작하기 위해 사용합니다.</li>
+      </ul>
+
+      <h2>3. 제3자 광고 SDK (Google AdMob)</h2>
+      <p>앱은 무료 열람권 보상 및 서비스 운영을 위해 Google AdMob을 사용합니다. Google AdMob은 광고 제공, 빈도 제한 및 오류 진단을 위해 광고 ID(AAID), 대략적인 기기 정보, 광고 상호작용 데이터를 처리할 수 있습니다.</p>
+      <p>자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고하시기 바랍니다.</p>
+
+      <h2>4. 보관 기간 및 삭제 방법</h2>
+      <p>기기에 저장된 녹음 파일과 설정 데이터는 사용자가 앱 내에서 개별 삭제·일괄 정리하거나 앱을 삭제할 때 즉시 영구 삭제됩니다.</p>
+
+      <h2>5. 문의처</h2>
+      <p>개인정보 및 앱 이용 문의: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></p>
+    </div>
+
+    <div class="card">
+      <h1>Privacy Policy (English Summary)</h1>
+      <p class="muted">Developer: StudioSambong · Package: com.studiosambong.noisedetector · Effective Date: December 8, 2026</p>
+      <p><strong>DawnSoundGuard (새벽소리 감지기)</strong> processes all microphone audio strictly on your device. No voice recordings or ambient audio are ever transmitted to developer servers.</p>
+      <ul>
+        <li><strong>Audio &amp; Recordings</strong>: Captured only when you actively start monitoring or calibration, stored solely in app-private storage on your device, and deleted immediately when you delete clips or uninstall the app.</li>
+        <li><strong>Permissions</strong>: Microphone &amp; Foreground Service (user-initiated background noise monitoring with persistent notification), Notifications, and Exact Alarm (optional daily auto-schedule).</li>
+        <li><strong>Advertising</strong>: Uses Google AdMob (banner &amp; optional rewarded ads), which may collect Advertising ID and diagnostic signals per Google's Privacy Policy.</li>
+        <li><strong>Contact</strong>: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
