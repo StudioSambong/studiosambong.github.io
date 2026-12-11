@@ -18,7 +18,7 @@
     body {
       margin: 0;
       padding: 32px 16px 64px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
@@ -35,20 +35,28 @@
     h2 { font-size: 17px; color: var(--accent); margin: 20px 0 8px; }
     p, li { font-size: 15px; }
     .muted { color: var(--muted); font-size: 13px; }
+    code {
+      background: rgba(79, 139, 255, 0.14);
+      color: #BFDBFE;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
     a { color: var(--accent); }
   </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- KOREAN -->
     <div class="card">
       <h1>새벽소리 감지기 (DawnSoundGuard) 계정 삭제 안내</h1>
-      <p class="muted">운영자: 스튜디오삼봉 (StudioSambong) · 패키지: com.studiosambong.noisedetector</p>
+      <p class="muted">운영자: 스튜디오삼봉 (StudioSambong) · 패키지: <code>com.studiosambong.noisedetector</code></p>
 
       <h2>1. 앱 내에서 즉시 계정 삭제하기 (가장 빠른 방법)</h2>
       <ol>
         <li>앱 실행 후 오른쪽 상단 <strong>⚙ 설정</strong> 버튼을 누릅니다.</li>
         <li>하단 '앱 정보 및 권한 안내' 섹션의 <strong>계정 관리</strong> 버튼을 누릅니다.</li>
-        <li><strong>계정 탈퇴 → 영구 탈퇴</strong>를 선택하면 Firebase 인증 계정과 프로필 데이터가 즉시 영구 삭제됩니다.</li>
+        <li><strong>계정 탈퇴 → 영구 탈퇴</strong>를 선택합니다. (로그인 후 시간이 오래 지난 경우 보안을 위해 Google 재인증 창이 한 번 더 표시되며, 확인 즉시 Firebase Auth 계정과 동기화 데이터가 영구 삭제됩니다.)</li>
       </ol>
 
       <h2>2. 이메일로 삭제 요청하기</h2>
@@ -56,21 +64,44 @@
 
       <h2>3. 삭제 및 보관 데이터 안내</h2>
       <ul>
-        <li><strong>즉시 삭제되는 정보</strong>: Google 로그인 Firebase Auth 계정 및 사용자 프로필(`users/{uid}`).</li>
-        <li><strong>기기에만 남는 정보</strong>: 스마트폰 내부의 WAV 녹음 파일은 서버에 업로드되지 않으며 앱 내 삭제 또는 앱 제거 시 완전히 지워집니다.</li>
+        <li><strong>즉시 삭제되는 정보</strong>: Google 로그인 Firebase Auth 계정 및 클라우드 백업 문서(<code>users/{uid}</code>: 열람권 동기화·설정 데이터).</li>
+        <li><strong>기기에만 남는 정보</strong>: 스마트폰 내부의 암호화 녹음 파일(<code>.dsg</code>)은 서버에 업로드되지 않으며 앱 내 삭제 또는 앱 제거 시 완전히 지워집니다.</li>
         <li><strong>어뷰징 방지 최소 보관 항목</strong>: 탈퇴 후 재가입하여 최초 1회 로그인 열람권(+30장)을 중복 수령하는 어뷰징을 막기 위해, 원본 이메일과 연결하거나 복원할 수 없는 단방향 SHA-256 해시값만 익명 보관됩니다.</li>
       </ul>
     </div>
 
+    <!-- ENGLISH -->
     <div class="card">
       <h1>Account Deletion Guide (English)</h1>
-      <p><strong>App:</strong> DawnSoundGuard (`com.studiosambong.noisedetector`) · <strong>Developer:</strong> StudioSambong</p>
+      <p><strong>App:</strong> DawnSoundGuard (<code>com.studiosambong.noisedetector</code>) · <strong>Developer:</strong> StudioSambong</p>
       <ul>
-        <li><strong>In-App Instant Deletion</strong>: Open <em>DawnSoundGuard &rarr; ⚙ Settings &rarr; Account &rarr; Delete Account &rarr; Delete Permanently</em>. Your Firebase Auth account and profile document (`users/{uid}`) are erased immediately.</li>
+        <li><strong>In-App Instant Deletion</strong>: Open <em>DawnSoundGuard &rarr; ⚙ Settings &rarr; Account &rarr; Delete Account &rarr; Delete Permanently</em>. If your session is older, Google sign-in re-authentication will be prompted once for security, and your Firebase Auth account and synced settings/ticket profile (<code>users/{uid}</code>) are erased immediately.</li>
         <li><strong>Email Deletion Request</strong>: Send a request from your signed-in Google address to <a href="mailto:official@studiosambong.com">official@studiosambong.com</a> (processed within 7 business days).</li>
-        <li><strong>Retention Notice</strong>: Local WAV audio files reside strictly on your phone (removed when deleted or uninstalled). Only an irreversible one-way SHA-256 hash is retained solely to prevent duplicate claiming of the one-time +30 welcome ticket bonus upon re-registration.</li>
+        <li><strong>Retention Notice</strong>: Local encrypted audio files reside strictly on your phone (removed when deleted or uninstalled). Only an irreversible one-way SHA-256 hash is retained solely to prevent duplicate claiming of the one-time +30 welcome ticket bonus upon re-registration.</li>
       </ul>
       <p><a href="https://studiosambong.com/noise-detector/privacy.html">← 개인정보처리방침 / Privacy Policy</a></p>
+    </div>
+
+    <!-- JAPANESE -->
+    <div class="card">
+      <h1>アカウント削除のご案内（日本語）</h1>
+      <p><strong>アプリ：</strong> 深夜の騒音レコーダー (<code>com.studiosambong.noisedetector</code>)</p>
+      <ul>
+        <li><strong>アプリ内での即時削除</strong>：<em>⚙ 設定 → アカウント管理 → アカウント削除 → 完全に削除</em> を選択します（ログインから時間が経過している場合はセキュリティのためGoogle再認証が表示されます）。</li>
+        <li><strong>メールでの削除申請</strong>：<a href="mailto:official@studiosambong.com">official@studiosambong.com</a> までGoogleメールアドレスを添えてご連絡ください（7営業日以内に対応）。</li>
+        <li><strong>削除範囲</strong>：Firebase認証アカウントおよび同期設定 (<code>users/{uid}</code>) は即時削除されます。端末内の録音データはサーバーに保存されません。初回+30枚特典の重複取得防止のため不可逆SHA-256ハッシュのみ保持されます。</li>
+      </ul>
+    </div>
+
+    <!-- GERMAN -->
+    <div class="card">
+      <h1>Anleitung zur Kontolöschung (Deutsch)</h1>
+      <p><strong>App:</strong> Nachtlärm-Rekorder (<code>com.studiosambong.noisedetector</code>)</p>
+      <ul>
+        <li><strong>Sofortige Löschung in der App</strong>: Öffne <em>⚙ Einstellungen → Konto → Konto löschen → Endgültig löschen</em> (bei länger zurückliegendem Login erfolgt zur Sicherheit eine kurze Google-Bestätigung).</li>
+        <li><strong>Löschung per E-Mail</strong>: Sende deine Anfrage an <a href="mailto:official@studiosambong.com">official@studiosambong.com</a> (Bearbeitung innerhalb von 7 Werktagen).</li>
+        <li><strong>Datenumfang</strong>: Dein Firebase-Auth-Konto und dein Profil (<code>users/{uid}</code>) werden sofort gelöscht. Lokale verschlüsselte Aufnahmen verbleiben ausschließlich auf deinem Gerät. Zur Missbrauchsprävention (+30-Willkommensbonus) bleibt nur ein nicht umkehrbarer SHA-256-Hash erhalten.</li>
+      </ul>
     </div>
   </div>
 </body>
