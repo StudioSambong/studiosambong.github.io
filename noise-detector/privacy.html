@@ -65,26 +65,30 @@
     <div class="card">
       <div class="badge">100% 온디바이스 음성 처리 · 서버 오디오 전송 없음</div>
       <h1>새벽소리 감지기 (DawnSoundGuard) 개인정보처리방침</h1>
-      <p class="muted">운영자: 스튜디오삼봉 (StudioSambong) · 패키지: com.studiosambong.noisedetector · 개정일: 2026년 12월 8일</p>
+      <p class="muted">운영자: 스튜디오삼봉 (StudioSambong) · 패키지: com.studiosambong.noisedetector · 개정일: 2026년 12월 11일</p>
 
       <h2>1. 수집 및 처리하는 정보</h2>
       <p><strong>새벽소리 감지기</strong>는 로그인 없이도 모든 감시·녹음 기능을 사용할 수 있으며, 사용자의 마이크 음성 데이터를 외부 서버로 전송하거나 수집하지 않습니다.</p>
       <ul>
-        <li><strong>마이크 오디오(RECORD_AUDIO)</strong>: 사용자가 감시를 시작하거나 5초 기준점 측정을 실행한 경우에만 기기 내부에서 실시간 데시벨 계산, 음향 유형 분류 및 WAV 녹음 저장을 수행합니다. 모든 녹음 파일은 사용자 기기 내부 앱 전용 저장소에만 보관되며 외부 서버로 전송되지 않습니다.</li>
-        <li><strong>선택형 Google 로그인 (보너스 열람권 수령 시)</strong>: 사용자가 원해 '+30 열람권' 혜택을 받기 위해 선택적으로 Google 계정을 연동하는 경우, Firebase Authentication을 통해 최소한의 계정 식별자(UID, 이메일 주소)를 처리합니다.</li>
-        <li><strong>어뷰징 방지 비식별 해시 보관</strong>: 계정 탈퇴 후 재가입하여 첫 로그인 보너스(+30장)를 중복 수령하는 행위를 방지하기 위해, 이메일 주소의 복호화 불가능한 단방향 SHA-256 해시값만 별도 보관합니다. 이 해시값만으로는 원본 이메일이나 개인 신원을 역추적할 수 없습니다.</li>
-        <li><strong>기기 내 로컬 설정</strong>: 감시 예약 시간, 민감도, 열람권 잔량, 퀘스트 완료 여부는 기기 내 SharedPreferences에만 저장됩니다.</li>
+        <li><strong>마이크 오디오(RECORD_AUDIO) 및 암호화 저장</strong>: 사용자가 감시를 시작하거나 5초 기준점 측정을 실행한 경우에만 기기 내부에서 실시간 데시벨 계산, 음향 유형 분류(코골이·충격음 등) 및 주기적/감지 녹음을 수행합니다. 모든 녹음 파일은 사용자 기기 내부 앱 전용 저장소에 AES-256-GCM 암호화 포맷(<code>.dsg</code>)으로 보관되며 외부 서버로 전송되지 않습니다(열람 후 WAV 반출 시에만 복호화).</li>
+        <li><strong>선택형 Google 로그인 및 기기 변경 클라우드 백업</strong>: 사용자가 원해 '+30 열람권' 혜택 및 기기 간 열람권·설정 복원을 받기 위해 Google 계정을 연동하는 경우, Firebase Authentication과 Cloud Firestore(<code>users/{uid}</code>)를 통해 계정 식별자(UID, 이메일 주소), 남은 열람권 수 및 감시 설정값을 저장·동기화합니다.</li>
+        <li><strong>어뷰징 방지 비식별 해시 보관</strong>: 계정 탈퇴 후 재가입하여 첫 로그인 보너스(+30장)를 중복 수령하는 행위를 방지하기 위해, 이메일 주소의 복호화 불가능한 단방향 SHA-256 해시값만 별도 보관합니다.</li>
+        <li><strong>비로그인 로컬 설정</strong>: 비로그인 상태의 감시 예약 시간, 민감도, 열람권 잔량, 퀘스트 완료 여부는 기기 내 SharedPreferences에만 저장됩니다(Android 클라우드 자동 백업 제외).</li>
       </ul>
 
-      <h2>2. 제3자 광고 SDK 및 EU GDPR 동의 (Google AdMob &amp; UMP)</h2>
-      <p>앱은 서비스 운영 및 무료 열람권 충전을 위해 Google AdMob을 사용합니다. Google AdMob은 광고 제공, 빈도 제한 및 오류 진단을 위해 비식별 광고 ID(AAID) 및 기기 신호를 처리할 수 있습니다.</p>
-      <p>유럽경제지역(EEA)·영국·스위스 등 규정이 적용되는 지역 이용자에게는 Google 공식 인증 동의 관리 도구(Google UMP SDK)를 통해 광고 개인정보 동의를 요청하며, 앱 내 <strong>설정 → 광고 개인정보 설정(GDPR)</strong>에서 언제든지 동의를 철회하거나 변경할 수 있습니다. 자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요.</p>
+      <h2>2. 제3자 광고·분석 SDK 및 EU GDPR 동의</h2>
+      <ul>
+        <li><strong>Google AdMob &amp; UMP SDK</strong>: 배너, 전면(Interstitial), 선택형 보상형 광고(Rewarded) 제공 및 오류 진단을 위해 비식별 광고 ID(AAID) 및 기기 신호를 처리할 수 있습니다. EEA·영국·스위스 이용자에게는 Google UMP SDK를 통해 동의를 받으며, 앱 내 <strong>설정 → 광고 개인정보 설정(GDPR)</strong>에서 언제든 변경할 수 있습니다.</li>
+        <li><strong>Firebase Analytics &amp; Firebase Crashlytics</strong>: 기능 개선과 크래시·오류 원인 파악을 위해 비식별 앱 사용 이벤트(버튼 이용·광고/결제 퍼널 요약)와 비정상 종료 진단 로그를 처리할 수 있으며, 음성 데이터나 이메일 등 개인식별정보는 포함하지 않습니다.</li>
+      </ul>
+      <p>자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요.</p>
 
       <h2>3. 사용 권한 안내</h2>
       <ul>
         <li><strong>마이크 (RECORD_AUDIO) &amp; 포그라운드 서비스 (FOREGROUND_SERVICE_MICROPHONE)</strong>: 사용자가 감시를 켠 동안 화면이 꺼진 상태에서도 소리를 감지·녹음하기 위해 사용하며, 실행 중 상단 알림바에 상태가 상시 표시됩니다.</li>
-        <li><strong>알림 (POST_NOTIFICATIONS)</strong>: 감시 실행 상태 표시 및 예약 시작 알림 제공을 위해 사용합니다.</li>
-        <li><strong>정확한 알람 (SCHEDULE_EXACT_ALARM) &amp; 부팅 완료 수신</strong>: 사용자가 '매일 자동 실행'을 켠 경우 지정 시각에 감시를 시작하기 위해 사용합니다.</li>
+        <li><strong>인터넷 및 네트워크 상태 (INTERNET, ACCESS_NETWORK_STATE)</strong>: 감시 시작 전·열람권 처리·로그인·광고 연결 확인을 위해 사용합니다. (감시를 이미 시작한 뒤에는 오프라인 상태에서도 녹음이 중단 없이 계속됩니다.)</li>
+        <li><strong>알림 (POST_NOTIFICATIONS)</strong>: 감시 실행 상태 상시 표시 및 예약 시작 알림 제공을 위해 사용합니다.</li>
+        <li><strong>정확한 알람 (SCHEDULE_EXACT_ALARM) &amp; 부팅/업데이트 수신</strong>: 사용자가 '매일 자동 실행'을 켠 경우 지정 시각에 감시를 시작·유지하기 위해 사용합니다.</li>
       </ul>
 
       <h2>4. 적법 사용 및 법적 면책 고지</h2>
@@ -93,7 +97,7 @@
       </div>
 
       <h2>5. 보관 기간 및 계정 삭제(탈퇴) 안내</h2>
-      <p>기기에 저장된 WAV 녹음 파일은 사용자가 앱 내에서 삭제하거나 앱을 제거할 때 영구 삭제됩니다. 선택형 Google 로그인 계정 정보는 앱 내 <strong>설정 → 계정 관리 → 계정 탈퇴</strong>를 통해 즉시 삭제할 수 있으며, 자세한 절차는 <a href="https://studiosambong.com/noise-detector/delete-account.html">계정 삭제 안내 페이지</a>에서도 확인하실 수 있습니다.</p>
+      <p>기기에 저장된 암호화 녹음 파일은 사용자가 앱 내에서 삭제하거나 앱을 제거할 때 영구 삭제됩니다. 선택형 Google 로그인 계정 정보와 동기화된 설정(<code>users/{uid}</code>)은 앱 내 <strong>설정 → 계정 관리 → 계정 탈퇴</strong>를 통해 즉시 삭제할 수 있으며(장시간 경과 시 보안 재인증 요청 가능), 자세한 절차는 <a href="https://studiosambong.com/noise-detector/delete-account.html">계정 삭제 안내 페이지</a>에서도 확인하실 수 있습니다.</p>
 
       <h2>6. 문의처</h2>
       <p>개인정보·계정·법적 문의: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></p>
@@ -102,14 +106,15 @@
     <!-- ENGLISH -->
     <div class="card">
       <h1>Privacy Policy &amp; Legal Notice (English)</h1>
-      <p class="muted">Developer: StudioSambong · Package: com.studiosambong.noisedetector · Updated: December 8, 2026</p>
+      <p class="muted">Developer: StudioSambong · Package: com.studiosambong.noisedetector · Updated: December 11, 2026</p>
       <p><strong>DawnSoundGuard</strong> works fully without login and processes all microphone audio strictly on your device. No voice or ambient audio recordings are ever transmitted to external servers.</p>
       <ul>
-        <li><strong>On-Device Audio</strong>: Microphone capture runs only during active monitoring or 5-second room calibration, with persistent notification visibility. Recordings reside solely in app-private local storage.</li>
-        <li><strong>Optional Google Sign-In &amp; Anti-Abuse Hash</strong>: Signing in with Google to claim the optional +30 ticket welcome bonus is completely optional. We use Firebase Authentication (UID &amp; email) to prevent duplicate welcome grants and store an irreversible salted SHA-256 hash solely to block re-claiming +30 tickets after account deletion/re-signup.</li>
-        <li><strong>Ads &amp; EU/UK GDPR (Google AdMob + UMP)</strong>: Uses Google AdMob (banner &amp; optional rewarded ads) and Google User Messaging Platform (UMP) for regional consent management. Users in EEA/UK/CH can update preferences anytime in <em>Settings &rarr; Ad Privacy Settings</em>.</li>
-        <li><strong>Lawful Use Disclaimer</strong>: Intended strictly for personal ambient and household noise logging. Covert recording or wiretapping of private third-party conversations without required consent is strictly prohibited under applicable laws (e.g., Germany &sect;201 StGB, US state consent statutes, South Korea Protection of Communications Secrets Act). Compliance with local laws is solely the user's responsibility, and logs do not constitute guaranteed legal evidence.</li>
-        <li><strong>Account Deletion &amp; Contact</strong>: Delete your account anytime in-app via <em>Settings &rarr; Account &rarr; Delete Account</em> or view our <a href="https://studiosambong.com/noise-detector/delete-account.html">Account Deletion Guide</a>. Contact: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></li>
+        <li><strong>On-Device Encrypted Audio</strong>: Microphone capture runs only during active monitoring (sound-triggered or optional periodic auto-recording) or 5-second room calibration. Recordings are encrypted locally via AES-256-GCM (<code>.dsg</code>) in app-private storage (excluded from cloud auto-backup) and decrypted only when played or exported as WAV by the user.</li>
+        <li><strong>Optional Google Sign-In, Device-Change Sync &amp; Anti-Abuse Hash</strong>: Signing in with Google is 100% optional. When signed in, Firebase Authentication (UID &amp; email) and Cloud Firestore (<code>users/{uid}</code>) store your ticket balance and monitoring preferences so you can restore them across devices. We also store an irreversible salted SHA-256 hash solely to block re-claiming the +30 welcome bonus after deletion/re-signup.</li>
+        <li><strong>Ads, Analytics &amp; EU/UK GDPR (AdMob, UMP, Firebase)</strong>: Uses Google AdMob (banner, interstitial, and optional rewarded ads), Google UMP SDK (manageable in <em>Settings &rarr; Ad Privacy Settings</em>), and Firebase Analytics / Firebase Crashlytics for anonymous app usage diagnostics and crash logs.</li>
+        <li><strong>Network &amp; Permissions</strong>: <code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code> verify connectivity when starting monitoring, unlocking clips, showing ads, or syncing Google accounts; active monitoring continues even offline.</li>
+        <li><strong>Lawful Use Disclaimer</strong>: Intended strictly for personal ambient and household noise logging. Covert recording of private third-party conversations without required consent is strictly prohibited under applicable laws (e.g., Germany &sect;201 StGB, US state consent statutes, South Korea Protection of Communications Secrets Act).</li>
+        <li><strong>Account Deletion &amp; Contact</strong>: Delete your account anytime via <em>Settings &rarr; Account &rarr; Delete Account</em> or our <a href="https://studiosambong.com/noise-detector/delete-account.html">Account Deletion Guide</a>. Contact: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></li>
       </ul>
     </div>
 
@@ -118,9 +123,9 @@
       <h1>プライバシーポリシー・免責事項（日本語要約）</h1>
       <p class="muted">運営：StudioSambong · お問い合わせ：<a href="mailto:official@studiosambong.com">official@studiosambong.com</a></p>
       <ul>
-        <li><strong>完全オンデバイス録音</strong>：監視・録音した音声データが外部サーバーへ送信・収集されることはありません。</li>
-        <li><strong>任意のGoogleログイン（+30枚特典）</strong>：ログインは任意です。不正受給防止のため、退会後の再登録による初回特典の重複取得を防ぐ目的で不可逆SHA-256ハッシュのみ保持します。アカウント削除はアプリ内「設定 → アカウント管理 → アカウント削除」または<a href="https://studiosambong.com/noise-detector/delete-account.html">削除案内ページ</a>から可能です。</li>
-        <li><strong>広告（Google AdMob &amp; UMP）</strong>：広告配信のためGoogle AdMobが広告ID等を利用する場合があります。</li>
+        <li><strong>完全オンデバイス暗号化録音</strong>：音声解析・検知・定期録音はすべて端末内でのみ処理され、AES-256-GCM暗号化(<code>.dsg</code>)で保存（端末自動バックアップ対象外）されます。外部サーバーへの音声送信は一切ありません。</li>
+        <li><strong>任意のGoogleログイン・機種変更同期</strong>：ログインは任意です。連携した場合、Firebase Auth / Cloud Firestore (<code>users/{uid}</code>) にチケット残数と監視設定のみ保存され、機種変更時に自動復元されます。不正受給防止のため不可逆SHA-256ハッシュのみ保持します。削除は「設定 → アカウント管理 → アカウント削除」または<a href="https://studiosambong.com/noise-detector/delete-account.html">削除案内ページ</a>から可能です。</li>
+        <li><strong>広告・解析（AdMob / UMP / Firebase）</strong>：バナー・インタースティシャル・リワード広告の配信にGoogle AdMob &amp; UMPを、アプリの安定性・エラー診断のためにFirebase Analytics / Crashlytics（匿名診断ログ）を利用します。</li>
         <li><strong>適法利用</strong>：本アプリは個人的な生活音・騒音記録用です。第三者の私的会話を無断録音する目的での使用は禁止されており、法令順守は利用者の責任となります。</li>
       </ul>
     </div>
@@ -130,10 +135,10 @@
       <h1>Datenschutzerklärung &amp; Rechtlicher Hinweis (Deutsch)</h1>
       <p class="muted">Entwickler: StudioSambong · Kontakt: <a href="mailto:official@studiosambong.com">official@studiosambong.com</a></p>
       <ul>
-        <li><strong>Lokale Audioverarbeitung</strong>: Alle Geräuschmessungen und WAV-Aufnahmen erfolgen ausschließlich lokal auf deinem Gerät. Es werden keine Audiodaten an Server übertragen.</li>
-        <li><strong>DSGVO &amp; Werbung (Google AdMob / UMP)</strong>: Für Nutzer im EWR, im Vereinigten Königreich und der Schweiz holen wir über die Google User Messaging Platform (UMP) eine DSGVO-Einwilligung ein. Du kannst deine Auswahl jederzeit unter <em>Einstellungen &rarr; Werbe-Datenschutz (DSGVO)</em> anpassen.</li>
-        <li><strong>Optionaler Google-Login (+30 Bonus)</strong>: Freiwillige Anmeldung über Firebase Auth. Zum Schutz vor Missbrauch nach Kontolöschung wird ausschließlich ein nicht umkehrbarer SHA-256-Hash gespeichert. Kontolöschung jederzeit in der App oder über die <a href="https://studiosambong.com/noise-detector/delete-account.html">Löschseite</a>.</li>
-        <li><strong>Rechtlicher Hinweis (&sect; 201 StGB)</strong>: Diese App dient ausschließlich der privaten Dokumentation von Umgebungs- und Wohnlärm. Das unbefugte heimliche Aufnehmen des nichtöffentlich gesprochenen Wortes Dritter ist gemäß &sect; 201 StGB strafbar und untersagt. Die Einhaltung geltender Gesetze liegt allein beim Nutzer.</li>
+        <li><strong>Lokale verschlüsselte Audioverarbeitung</strong>: Alle Geräuschanalysen und Aufnahmen erfolgen ausschließlich lokal auf deinem Gerät und werden verschlüsselt (AES-256-GCM, <code>.dsg</code>, vom Cloud-Backup ausgeschlossen) gespeichert. Es werden keine Audiodaten übertragen.</li>
+        <li><strong>DSGVO, Werbung &amp; Analyse (Google AdMob / UMP / Firebase)</strong>: Wir nutzen Google AdMob (Banner-, Interstitial- und optionale Rewarded-Anzeigen), die Google User Messaging Platform (UMP, anpassbar unter <em>Einstellungen &rarr; Werbe-Datenschutz</em>) sowie Firebase Analytics und Crashlytics für anonyme Stabilitäts- und Fehlerdiagnosen.</li>
+        <li><strong>Optionaler Google-Login &amp; Gerätewechsel</strong>: Bei freiwilligem Login über Firebase Auth speichert Firestore (<code>users/{uid}</code>) deinen Ticket-Stand und deine Einstellungen zur Wiederherstellung bei Gerätewechsel. Zum Schutz vor Missbrauch wird zusätzlich nur ein nicht umkehrbarer SHA-256-Hash gespeichert. Kontolöschung jederzeit in der App oder über die <a href="https://studiosambong.com/noise-detector/delete-account.html">Löschseite</a>.</li>
+        <li><strong>Rechtlicher Hinweis (&sect; 201 StGB)</strong>: Diese App dient ausschließlich der privaten Dokumentation von Umgebungs- und Wohnlärm. Das unbefugte heimliche Aufnehmen des nichtöffentlich gesprochenen Wortes Dritter ist gemäß &sect; 201 StGB strafbar und untersagt.</li>
       </ul>
     </div>
   </div>
