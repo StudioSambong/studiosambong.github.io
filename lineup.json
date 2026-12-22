@@ -36,6 +36,13 @@
         "en": ["Merge Combo", "Idle Growth", "Pixel Action"],
         "ja": ["合成コンボ", "放置育成", "ピクセル"],
         "zh-TW": ["合成連擊", "放置成長", "像素風格"]
+      },
+      "support": {
+        "hasProbabilities": true,
+        "probabilitiesUrl": "./probabilities.html",
+        "hasCloudAccount": true,
+        "deleteAccountUrl": "./delete-account.html",
+        "hasIap": true
       }
     },
     {
@@ -43,7 +50,7 @@
       "category": "games",
       "packageId": "com.sambong.neondrop",
       "icon": "./assets/lineup/neondrop.png",
-      "status": "review",
+      "status": "live",
       "featured": false,
       "minRating": 0,
       "accent": "#38bdf8",
@@ -70,6 +77,12 @@
         "en": ["Pinball Physics", "Roguelike Builds", "Turret Defense"],
         "ja": ["ピンボール物理", "ローグライク", "砲台防衛"],
         "zh-TW": ["彈珠物理", "Roguelike 構築", "砲塔防禦"]
+      },
+      "support": {
+        "hasProbabilities": false,
+        "hasCloudAccount": true,
+        "deleteAccountUrl": "./delete-account.html",
+        "hasIap": true
       }
     }
   ],
@@ -106,6 +119,11 @@
         "en": ["Auto Trigger", "Timeline Log", "Battery Safe"],
         "ja": ["自動検知録音", "タイムライン", "省電力設計"],
         "zh-TW": ["自動觸發錄音", "時間軸報表", "省電設計"]
+      },
+      "support": {
+        "hasProbabilities": false,
+        "hasCloudAccount": false,
+        "hasIap": false
       }
     }
   ]

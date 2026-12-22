@@ -81,9 +81,9 @@
 
     <article>
       <h1>모바일 게임 서비스 이용약관 (Terms of Service)</h1>
-      <div class="meta">운영자: 삼봉스튜디오 (StudioSambong) · 적용 대상: 뇌절디펜스(com.sambong.noejuldefence) 및 삼봉스튜디오 출시 모바일 게임 전체 · 시행일: 2026년 12월 4일 · <a href="#en">English</a> | <a href="#ja">日本語</a> | <a href="#zh-tw">繁體中文</a></div>
+      <div class="meta">운영자: 삼봉스튜디오 (StudioSambong) · 적용 대상: <span id="scopeTarget" data-scope-target data-scope-lang="ko">삼봉스튜디오 출시 모바일 게임 및 앱 전체</span> · 시행일: 2026년 12월 4일 · <a href="#en">English</a> | <a href="#ja">日本語</a> | <a href="#zh-tw">繁體中文</a></div>
 
-      <p>본 약관은 <strong>삼봉스튜디오(StudioSambong, 이하 "회사")</strong>가 제작·배포하는 모바일 게임(<strong>뇌절디펜스</strong> 등) 및 제반 서비스의 이용 조건과 절차, 회사와 이용자 간의 권리·의무 및 책임사항을 규정합니다.</p>
+      <p>본 약관은 <strong>삼봉스튜디오(StudioSambong, 이하 "회사")</strong>가 제작·배포하는 모바일 게임 및 유틸리티 앱(이하 "서비스")의 이용 조건과 절차, 회사와 이용자 간의 권리·의무 및 책임사항을 규정합니다.</p>
 
       <h2>제1조 (목적, 적용 범위 및 약관의 개정)</h2>
       <ul>
@@ -149,7 +149,7 @@
 
       <div class="en-block">
         <h1 id="en">Terms of Service (English Summary)</h1>
-        <div class="meta">Operator: StudioSambong · Scope: Noejul Defense (com.sambong.noejuldefence) &amp; Mobile Games by StudioSambong · Effective: December 4, 2026</div>
+        <div class="meta">Operator: StudioSambong · Scope: <span data-scope-target data-scope-lang="en">All Mobile Games &amp; Apps by StudioSambong</span> · Effective: December 4, 2026</div>
         <ul>
           <li><strong>Eligibility &amp; Guest Access</strong>: Games published by <strong>StudioSambong</strong> may be played immediately as a Guest without forced login, with optional Google Sign-In for Cloud Firestore save synchronization. Deleting an account permanently forfeits all progress and purchased items without refund.</li>
           <li><strong>In-App Purchases &amp; Refunds</strong>: Purchases are processed securely via Google Play Billing (local tax/VAT handled per store region). Unused purchases may be eligible for cancellation/refund within 7 days subject to Google Play policies and Korean e-commerce laws (processed within 3 business days upon approval); immediately delivered consumables opened/used are non-refundable unless defective. Missed daily login rewards on time-limited passes expire without retroactive grants. Permanent/one-time passes remain valid until service termination of the respective game.</li>
@@ -163,7 +163,7 @@
 
       <div class="en-block">
         <h1 id="ja">利用規約サマリー (日本語)</h1>
-        <div class="meta">運営：StudioSambong · 対象：脳節ディフェンス (com.sambong.noejuldefence) · 施行日：2026年12月4日</div>
+        <div class="meta">運営：StudioSambong · 対象：<span data-scope-target data-scope-lang="ja">StudioSambongの全モバイルゲーム・アプリ</span> · 施行日：2026年12月4日</div>
         <ul>
           <li><strong>アカウントと利用</strong>：ゲスト状態で即時プレイ可能であり、Googleログイン連携によりクラウド保存を利用できます。アカウント削除時、保有通貨・有料パス・進行データは即時消滅し復旧・返金できません。</li>
           <li><strong>アプリ内課金と返金</strong>：決済は Google Play 課金を通じ処理され、購入から7日以内の未使用商品は関連法令および Google Play ポリシーに従い返金申請が可能です（即時開封・使用した消耗品は原則対象外、承認時は原則3営業日以内処理）。期間限定パスの未受取日次報酬は翌日以降へ繰り越されません。永久パスは当該サービスの終了時まで有効です。</li>
@@ -175,7 +175,7 @@
 
       <div class="en-block">
         <h1 id="zh-tw">服務條款摘要 (繁體中文)</h1>
-        <div class="meta">營運商：StudioSambong · 適用：腦折防禦 (com.sambong.noejuldefence) · 生效日：2026年12月4日</div>
+        <div class="meta">營運商：StudioSambong · 適用：<span data-scope-target data-scope-lang="zh-TW">StudioSambong 旗下所有行動遊戲與工具</span> · 生效日：2026年12月4日</div>
         <ul>
           <li><strong>帳號與使用</strong>：無須註冊即可直接以訪客身分遊玩，並可自由綁定 Google 帳號同步雲端存檔。刪除帳號將導致持有鑽石、通行證與遊戲進度立即永久消失且無法復原或退款。</li>
           <li><strong>應用程式內購與退款</strong>：所有付款均透過 Google Play 帳務系統處理；未使用的商品得依 Google Play 政策與相關法令於購買日起 7 日內申請退費（核准後原則上於 3 個營業日內處理），已立即開啟或消耗之道具原則上不適用無條件退費。限時通行證每日未領獎勵不另補發；永久通行證有效期間至該遊戲停止營運為止。</li>
@@ -184,5 +184,7 @@
       </div>
     </article>
   </div>
+  <script src="./assets/site-context.js"></script>
+  <script>window.StudioSambongSite?.applySubpageContext({ page: "terms" });</script>
 </body>
 </html>

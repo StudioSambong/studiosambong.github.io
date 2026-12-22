@@ -536,7 +536,7 @@
 <body data-tab="games">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./index.html">
+      <a class="brand" id="brandLink" href="./index.html">
         <img src="./assets/studio-symbol.png" alt="StudioSambong" />
         <div>
           <div class="brand-name display-font">StudioSambong</div>
@@ -588,8 +588,10 @@
     </footer>
   </div>
 
+  <script src="./assets/site-context.js"></script>
   <script>
     (() => {
+      const S = window.StudioSambongSite;
       const I18N = {
         ko: {
           brandSub: "삼봉스튜디오 공식 라인업",
@@ -705,46 +707,21 @@
         }
       };
 
-      const params = new URLSearchParams(window.location.search);
-      const fromSlug = (params.get("from") || "").trim().toLowerCase();
-      const rawTab = (params.get("tab") || "").trim().toLowerCase();
-      const rawLang = (params.get("lang") || "").trim();
-      const rawRating = (params.get("rating") || "").trim().toLowerCase();
-
-      function normalizeLang(input) {
-        const v = (input || "").toLowerCase();
-        if (v.startsWith("ja")) return "ja";
-        if (v.startsWith("zh")) return "zh-TW";
-        if (v.startsWith("en")) return "en";
-        if (v.startsWith("ko")) return "ko";
-        return null;
-      }
+      const ctx = S.initContext();
+      const fromSlug = ctx.from;
 
       const state = {
-        lang: normalizeLang(rawLang) || normalizeLang(navigator.language) || "ko",
-        tab: rawTab === "apps" || rawTab === "utils" ? "apps" : "games",
-        include18: rawRating === "18",
-        ratingLocked: false,
-        maxRating: 12,
+        lang: ctx.lang,
+        tab: ctx.tab === "apps" ? "apps" : "games",
+        include18: ctx.ratingRaw === "18",
+        ratingLocked: ctx.ratingLocked,
+        maxRating: ctx.maxRating,
         data: { games: [], apps: [] }
       };
 
-      if (rawRating === "all" || rawRating === "0") {
-        state.maxRating = 0;
-        state.ratingLocked = true;
-      } else if (rawRating === "12") {
-        state.maxRating = 12;
-        state.ratingLocked = true;
-      } else if (rawRating === "15") {
-        state.maxRating = 15;
-        state.ratingLocked = true;
-      } else if (rawRating === "18") {
-        state.maxRating = 18;
-        state.include18 = true;
-      }
-
       const els = {
         body: document.body,
+        brandLink: document.getElementById("brandLink"),
         brandSub: document.getElementById("brandSub"),
         pageTitle: document.getElementById("pageTitle"),
         pageDesc: document.getElementById("pageDesc"),
@@ -888,12 +865,22 @@
         document.documentElement.lang = state.lang;
         els.body.dataset.tab = state.tab;
 
+        ctx.lang = state.lang;
+        ctx.tab = state.tab;
+        S.saveContext(ctx);
+
         els.brandSub.textContent = t.brandSub;
         els.tabGamesLabel.textContent = t.tabGames;
         els.tabAppsLabel.textContent = t.tabApps;
         els.linkHome.textContent = t.home;
         els.linkPrivacy.textContent = t.privacy;
         els.linkTerms.textContent = t.terms;
+
+        const homeHref = S.buildUrl("./index.html", ctx);
+        if (els.brandLink) els.brandLink.href = homeHref;
+        els.linkHome.href = homeHref;
+        els.linkPrivacy.href = S.buildUrl("./privacy.html", ctx);
+        els.linkTerms.href = S.buildUrl("./terms.html", ctx);
 
         els.langBtns.forEach((btn) => {
           btn.setAttribute("aria-pressed", btn.dataset.lang === state.lang ? "true" : "false");
