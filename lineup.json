@@ -1,0 +1,112 @@
+{
+  "studio": {
+    "name": "StudioSambong",
+    "basePlayUrl": "https://play.google.com/store/apps/details?id="
+  },
+  "games": [
+    {
+      "slug": "noejul-defense",
+      "category": "games",
+      "packageId": "com.sambong.noejuldefence",
+      "icon": "./assets/lineup/noejul.png",
+      "status": "live",
+      "featured": true,
+      "minRating": 12,
+      "accent": "#f5c451",
+      "title": {
+        "ko": "뇌절디펜스",
+        "en": "Noejul Defense",
+        "ja": "ノエジュルディフェンス",
+        "zh-TW": "腦折塔防"
+      },
+      "genre": {
+        "ko": "픽셀 머지 디펜스",
+        "en": "Pixel Merge Defense",
+        "ja": "ピクセルマージ防衛",
+        "zh-TW": "像素合成塔防"
+      },
+      "pitch": {
+        "ko": "합칠수록 터지는 도파민! 픽셀 영웅을 머지해 끝없는 웨이브를 뚫는 디펜스 RPG.",
+        "en": "Merge pixel heroes, trigger explosive chains, and shatter endless enemy waves.",
+        "ja": "ピクセル英雄を合成して連鎖爆発！止まらない波状攻撃を突破する防衛RPG。",
+        "zh-TW": "合成像素英雄引發連鎖爆發！突破無盡波次的塔防RPG。"
+      },
+      "highlights": {
+        "ko": ["머지 합성", "방치 성장", "픽셀 액션"],
+        "en": ["Merge Combo", "Idle Growth", "Pixel Action"],
+        "ja": ["合成コンボ", "放置育成", "ピクセル"],
+        "zh-TW": ["合成連擊", "放置成長", "像素風格"]
+      }
+    },
+    {
+      "slug": "neondrop",
+      "category": "games",
+      "packageId": "com.sambong.neondrop",
+      "icon": "./assets/lineup/neondrop.png",
+      "status": "review",
+      "featured": false,
+      "minRating": 0,
+      "accent": "#38bdf8",
+      "title": {
+        "ko": "네온 드롭 (플린코)",
+        "en": "Neon Drop (Plinko)",
+        "ja": "ネオンドロップ（プリンコ）",
+        "zh-TW": "霓虹掉落（彈珠）"
+      },
+      "genre": {
+        "ko": "네온 아케이드 퍼즐",
+        "en": "Neon Arcade Puzzle",
+        "ja": "ネオンアーケード",
+        "zh-TW": "霓虹街機益智"
+      },
+      "pitch": {
+        "ko": "핀을 튕기고 장벽을 부수며 멀티플라이어가 폭주하는 짜릿한 드롭 아케이드.",
+        "en": "Bounce off pegs, smash barriers, and chain massive multipliers in a glowing drop arena.",
+        "ja": "ピンを弾いて壁を破壊！倍率が跳ね上がる爽快ドロップアーケード。",
+        "zh-TW": "彈跳釘板、擊碎屏障，享受倍率狂飆的爽快掉落街機。"
+      },
+      "highlights": {
+        "ko": ["원터치", "물리 타격감", "짧은 플레이"],
+        "en": ["One-Tap", "Physics Feel", "Quick Runs"],
+        "ja": ["ワンタップ", "物理爽快感", "短時間"],
+        "zh-TW": ["單指操作", "物理打擊感", "隨時開玩"]
+      }
+    }
+  ],
+  "apps": [
+    {
+      "slug": "noise-detector",
+      "category": "apps",
+      "packageId": "com.studiosambong.noisedetector",
+      "icon": "./assets/lineup/noise_detector.png",
+      "status": "live",
+      "featured": true,
+      "minRating": 0,
+      "accent": "#2dd4bf",
+      "title": {
+        "ko": "새벽소리 감지기",
+        "en": "DawnSoundGuard",
+        "ja": "深夜の騒音レコーダー",
+        "zh-TW": "深夜噪音偵測器"
+      },
+      "genre": {
+        "ko": "야간 소음 감지·기록 유틸",
+        "en": "Night Noise Detection Utility",
+        "ja": "夜間騒音検知・記録アプリ",
+        "zh-TW": "夜間噪音偵測與紀錄工具"
+      },
+      "pitch": {
+        "ko": "자는 동안 발생하는 층간소음·야간 소음을 백그라운드에서 자동 감지해 시간대별로 기록합니다.",
+        "en": "Automatically detects and timestamps disruptive overnight noise while you sleep.",
+        "ja": "就寝中に発生する生活音や夜間騒音をバックグラウンドで自動検知し、時系列で記録します。",
+        "zh-TW": "睡眠期間於背景自動偵測夜間與樓上噪音，並依時間完整紀錄。"
+      },
+      "highlights": {
+        "ko": ["자동 녹음 감지", "타임라인 리포트", "저전력 설계"],
+        "en": ["Auto Trigger", "Timeline Log", "Battery Safe"],
+        "ja": ["自動検知録音", "タイムライン", "省電力設計"],
+        "zh-TW": ["自動觸發錄音", "時間軸報表", "省電設計"]
+      }
+    }
+  ]
+}
