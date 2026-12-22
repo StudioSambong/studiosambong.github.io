@@ -48,28 +48,28 @@
       "minRating": 0,
       "accent": "#38bdf8",
       "title": {
-        "ko": "네온 드롭 (플린코)",
-        "en": "Neon Drop (Plinko)",
-        "ja": "ネオンドロップ（プリンコ）",
-        "zh-TW": "霓虹掉落（彈珠）"
+        "ko": "볼 브레이커 : 네온 드롭",
+        "en": "NEON DROP: OVERDRIVE",
+        "ja": "NEON DROP: OVERDRIVE",
+        "zh-TW": "NEON DROP: OVERDRIVE"
       },
       "genre": {
-        "ko": "네온 아케이드 퍼즐",
-        "en": "Neon Arcade Puzzle",
-        "ja": "ネオンアーケード",
-        "zh-TW": "霓虹街機益智"
+        "ko": "핀볼 로그라이크 슈팅",
+        "en": "Pinball Roguelike Shooter",
+        "ja": "ピンボール×ローグライク",
+        "zh-TW": "彈珠台 Roguelike 射擊"
       },
       "pitch": {
-        "ko": "핀을 튕기고 장벽을 부수며 멀티플라이어가 폭주하는 짜릿한 드롭 아케이드.",
-        "en": "Bounce off pegs, smash barriers, and chain massive multipliers in a glowing drop arena.",
-        "ja": "ピンを弾いて壁を破壊！倍率が跳ね上がる爽快ドロップアーケード。",
-        "zh-TW": "彈跳釘板、擊碎屏障，享受倍率狂飆的爽快掉落街機。"
+        "ko": "핀볼 쾌감 × 로그라이크 슈팅! 공을 쏴 방화벽을 부수는 네온 아케이드.",
+        "en": "Pinball physics meets roguelike turret shooter! Drop orbs, shatter firewalls.",
+        "ja": "ピンボール物理×ローグライク砲台シューティング！ネオン弾で防壁を砕け。",
+        "zh-TW": "彈珠台物理 × Roguelike 砲塔射擊！發射霓虹光球擊碎百道防火牆。"
       },
       "highlights": {
-        "ko": ["원터치", "물리 타격감", "짧은 플레이"],
-        "en": ["One-Tap", "Physics Feel", "Quick Runs"],
-        "ja": ["ワンタップ", "物理爽快感", "短時間"],
-        "zh-TW": ["單指操作", "物理打擊感", "隨時開玩"]
+        "ko": ["핀볼 물리", "로그라이크 증강", "포탑 디펜스"],
+        "en": ["Pinball Physics", "Roguelike Builds", "Turret Defense"],
+        "ja": ["ピンボール物理", "ローグライク", "砲台防衛"],
+        "zh-TW": ["彈珠物理", "Roguelike 構築", "砲塔防禦"]
       }
     }
   ],
