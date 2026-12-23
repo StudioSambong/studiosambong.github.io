@@ -216,7 +216,7 @@
   <div class="wrap">
     <header>
       <a class="brand" id="brandHomeLink" href="./index.html">
-        <img src="./assets/studio-symbol.png" alt="삼봉스튜디오 심볼" />
+        <img src="./assets/studio-symbol.webp" alt="삼봉스튜디오 심볼" />
         <div>
           <div class="brand-title">삼봉스튜디오 · StudioSambong</div>
           <div class="brand-sub" id="brandSub">Mobile Games &amp; Utility Apps</div>
@@ -241,7 +241,7 @@
     </header>
 
     <section class="hero" id="heroSection">
-      <img id="heroIcon" src="./assets/studio-symbol.png" alt="삼봉스튜디오 공식 심볼" />
+      <img id="heroIcon" src="./assets/studio-symbol.webp" alt="삼봉스튜디오 공식 심볼" />
       <div class="hero-body">
         <span class="badge" id="heroBadge">OFFICIAL STUDIO · GAMES &amp; APPS</span>
         <h1 id="heroTitle">삼봉스튜디오 (StudioSambong)</h1>
@@ -699,7 +699,7 @@
           } else {
             els.heroSection.style.removeProperty("--hero-accent");
           }
-          els.heroIcon.src = item.icon || "./assets/studio-symbol.png";
+          els.heroIcon.src = item.icon || "./assets/studio-symbol.webp";
           els.heroIcon.alt = itemTitle;
           els.heroBadge.textContent = isUtility ? t.appBadgeApp : t.appBadgeGame;
           els.heroTitle.textContent = itemTitle;
@@ -753,7 +753,7 @@
           // Direct Studio Hub Visit
           document.title = `${t.studioTitle} — 공식 홈페이지 및 고객지원`;
           els.heroSection.style.removeProperty("--hero-accent");
-          els.heroIcon.src = "./assets/studio-symbol.png";
+          els.heroIcon.src = "./assets/studio-symbol.webp";
           els.heroIcon.alt = t.studioTitle;
           els.heroBadge.textContent = t.studioBadge;
           els.heroTitle.textContent = t.studioTitle;

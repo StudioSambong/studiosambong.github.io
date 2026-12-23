@@ -765,7 +765,7 @@
   <div class="wrap">
     <header class="topbar">
       <a class="brand" id="brandLink" href="./index.html">
-        <img src="./assets/studio-symbol.png" alt="StudioSambong" />
+        <img src="./assets/studio-symbol.webp" alt="StudioSambong" width="38" height="38" decoding="async" />
         <div class="brand-text">
           <div class="brand-name display-font">StudioSambong</div>
           <div class="brand-sub" id="brandSub">삼봉스튜디오 공식 라인업</div>
@@ -1630,7 +1630,7 @@
         }
       });
 
-      fetch("./lineup.json", { cache: "no-store" })
+      fetch("./lineup.json")
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
