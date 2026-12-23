@@ -28,10 +28,14 @@
   }
 
   function normalizeLang(input) {
-    const v = String(input || "").trim().toLowerCase();
+    const v = String(input || "").trim().toLowerCase().replace(/_/g, "-");
     if (!v) return null;
-    if (v.startsWith("ja")) return "ja";
+    if (v.startsWith("ja") || v === "jp") return "ja";
     if (v.startsWith("zh")) return "zh-TW";
+    if (v.startsWith("de")) return "de";
+    if (v.startsWith("fr")) return "fr";
+    if (v.startsWith("es")) return "es";
+    if (v.startsWith("pt")) return "pt-BR";
     if (v.startsWith("en")) return "en";
     if (v.startsWith("ko")) return "ko";
     return null;
@@ -265,7 +269,15 @@
                 ? "StudioSambong 共通ポリシー"
                 : targetLang === "zh-TW"
                   ? "StudioSambong 共通規範"
-                  : "삼봉스튜디오 공통 정책";
+                  : targetLang === "de"
+                    ? "StudioSambong Allgemeine Richtlinie"
+                    : targetLang === "fr"
+                      ? "Politique commune StudioSambong"
+                      : targetLang === "es"
+                        ? "Política común de StudioSambong"
+                        : targetLang === "pt-BR"
+                          ? "Política comum do StudioSambong"
+                          : "삼봉스튜디오 공통 정책";
           scopeEl.textContent = `${title} (${item.packageId}) · ${commonSuffix}`;
         });
 

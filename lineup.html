@@ -11,17 +11,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070a14;
-      --surface: #101528;
-      --surface-elevated: #161d36;
-      --border: rgba(255, 255, 255, 0.09);
-      --text: #f4f6fc;
-      --muted: #9aa6c4;
+      --bg: #060913;
+      --surface: rgba(16, 22, 41, 0.88);
+      --surface-solid: #101629;
+      --surface-elevated: rgba(23, 31, 56, 0.94);
+      --border: rgba(255, 255, 255, 0.1);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f6f8ff;
+      --muted: #9aa7c7;
+      --dim: #7381a3;
       --accent: #f5c451;
-      --accent-ink: #120f05;
+      --accent-ink: #120e03;
       --accent-soft: rgba(245, 196, 81, 0.14);
-      --hero-glow: rgba(245, 196, 81, 0.16);
+      --hero-glow: rgba(245, 196, 81, 0.18);
       --hero-glow-2: rgba(255, 138, 61, 0.12);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.14);
+      --radius-xl: 24px;
       --radius-lg: 20px;
       --radius-md: 16px;
       --radius-sm: 10px;
@@ -29,14 +35,13 @@
 
     body[data-tab="apps"] {
       --accent: #2dd4bf;
-      --accent-ink: #041d1a;
+      --accent-ink: #031c19;
       --accent-soft: rgba(45, 212, 191, 0.14);
-      --hero-glow: rgba(45, 212, 191, 0.18);
+      --hero-glow: rgba(45, 212, 191, 0.2);
       --hero-glow-2: rgba(56, 189, 248, 0.12);
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -46,8 +51,11 @@
       color: var(--text);
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 18% 0%, var(--hero-glow) 0%, transparent 46%),
-        radial-gradient(circle at 86% 12%, var(--hero-glow-2) 0%, transparent 40%);
+        radial-gradient(circle at 14% 0%, var(--hero-glow) 0%, transparent 44%),
+        radial-gradient(circle at 88% 10%, var(--hero-glow-2) 0%, transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: auto, auto, 42px 42px, 42px 42px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
       transition: background-image 0.25s ease;
@@ -58,18 +66,28 @@
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: max(20px, env(safe-area-inset-top)) 18px max(48px, env(safe-area-inset-bottom));
+      padding: max(16px, env(safe-area-inset-top)) 16px max(52px, env(safe-area-inset-bottom));
     }
 
-    /* Header */
+    /* Glass Header */
     .topbar {
+      position: sticky;
+      top: max(10px, env(safe-area-inset-top));
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 18px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: rgba(10, 14, 28, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .brand {
@@ -79,84 +97,339 @@
       color: inherit;
       text-decoration: none;
       min-height: 44px;
+      min-width: 0;
     }
 
     .brand img {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 11px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: #0d1122;
       object-fit: cover;
+      flex-shrink: 0;
     }
 
+    .brand-text { min-width: 0; }
     .brand-name {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.2;
+      line-height: 1.18;
+      white-space: nowrap;
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .lang-group {
+    /* Compact 8-Language Dropdown */
+    .lang-picker {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .lang-trigger {
+      appearance: none;
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
       border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: "Space Grotesk", "Pretendard", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .lang-btn {
+    .lang-trigger:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--border-strong);
+    }
+
+    .lang-menu {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      width: 196px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #0f1529;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      z-index: 40;
+    }
+
+    .lang-menu[hidden] { display: none; }
+
+    .lang-opt {
       appearance: none;
+      width: 100%;
       border: 0;
       background: transparent;
       color: var(--muted);
-      font-family: "Space Grotesk", "Pretendard", sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 11px;
+      border-radius: 9px;
       cursor: pointer;
-      min-height: 32px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    .lang-btn[aria-pressed="true"] {
-      background: var(--text);
-      color: #0b0f1e;
+    .lang-opt:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
     }
 
-    .lang-btn:focus-visible,
+    .lang-opt[aria-selected="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .lang-code {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .lang-trigger:focus-visible,
+    .lang-opt:focus-visible,
     .tab-btn:focus-visible,
     .cta-live:focus-visible,
+    .daily-cta:focus-visible,
     .toggle-18:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
-    /* Intro */
-    .intro {
-      margin: 6px 0 20px;
+    /* Gated Daily Lounge Reward Banner */
+    #dailyRewardMount { margin-bottom: 20px; }
+    #dailyRewardMount[hidden] { display: none; }
+
+    .daily-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--daily-accent, var(--accent)) 22%, #11182f) 0%, #0d1326 62%, #0a1020 100%);
+      border: 1px solid color-mix(in srgb, var(--daily-accent, var(--accent)) 52%, transparent);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px;
+      align-items: center;
     }
 
+    .daily-card.is-claimed {
+      background: linear-gradient(135deg, rgba(16, 62, 54, 0.65) 0%, #0c1424 100%);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+
+    .daily-card::before {
+      content: "";
+      position: absolute;
+      inset: -45% auto auto -12%;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--daily-accent, var(--accent)) 30%, transparent) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .daily-icon-wrap {
+      position: relative;
+      z-index: 1;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+
+    .daily-app-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      background: #0c1020;
+    }
+
+    .daily-gift-badge {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #0b1020;
+      border: 1.5px solid var(--daily-accent, var(--accent));
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+    }
+
+    .daily-body {
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .daily-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--daily-accent, var(--accent));
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid color-mix(in srgb, var(--daily-accent, var(--accent)) 35%, transparent);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .daily-card.is-claimed .daily-kicker {
+      color: var(--ok);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .daily-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+    }
+
+    .daily-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5f0;
+    }
+
+    .daily-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+    }
+
+    .daily-reward-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .daily-timer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: "Space Grotesk", "Pretendard", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 7px;
+      min-width: 196px;
+    }
+
+    .daily-cta {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 13px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--daily-accent, var(--accent)) 92%, #fff) 0%, var(--daily-accent, var(--accent)) 100%);
+      color: #0b0e17;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--daily-accent, var(--accent)) 32%, transparent);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .daily-cta:hover { filter: brightness(1.06); }
+    .daily-cta:active { transform: scale(0.97); }
+
+    .daily-retry {
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .daily-done-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--ok-soft);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+
+    /* Intro */
+    .intro { margin: 4px 0 18px; }
     .intro h1 {
       margin: 0 0 6px;
       font-size: clamp(26px, 5vw, 38px);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.18;
+      line-height: 1.16;
     }
-
     .intro p {
       margin: 0;
       color: var(--muted);
-      font-size: 15px;
+      font-size: 14.5px;
       max-width: 60ch;
     }
 
@@ -165,9 +438,9 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 5px;
       margin-bottom: 22px;
     }
@@ -181,19 +454,20 @@
       font-size: 15px;
       font-weight: 700;
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 11px;
       min-height: 48px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
 
     .tab-btn[aria-selected="true"] {
       background: var(--accent);
       color: var(--accent-ink);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 26%, transparent);
     }
 
     .tab-count {
@@ -215,44 +489,41 @@
     .spotlight {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(140deg, rgba(25, 33, 62, 0.94), rgba(13, 18, 35, 0.98));
-      border: 1px solid color-mix(in srgb, var(--item-accent, var(--accent)) 45%, transparent);
-      border-radius: var(--radius-lg);
-      padding: 22px;
+      background: linear-gradient(142deg, rgba(24, 33, 62, 0.94), rgba(11, 16, 32, 0.98));
+      border: 1px solid color-mix(in srgb, var(--item-accent, var(--accent)) 48%, transparent);
+      border-radius: var(--radius-xl);
+      padding: 24px;
       margin-bottom: 18px;
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: 20px;
+      gap: 22px;
       align-items: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
     }
 
     .spotlight::after {
       content: "";
       position: absolute;
-      inset: -40% -20% auto auto;
-      width: 280px;
-      height: 280px;
+      inset: -42% -16% auto auto;
+      width: 300px;
+      height: 300px;
       background: radial-gradient(circle, color-mix(in srgb, var(--item-accent, var(--accent)) 28%, transparent) 0%, transparent 70%);
       pointer-events: none;
     }
 
     .spotlight-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
+      width: 100px;
+      height: 100px;
+      border-radius: 24px;
       object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 24px color-mix(in srgb, var(--item-accent, var(--accent)) 22%, transparent);
       background: #0c1020;
       position: relative;
       z-index: 1;
     }
 
-    .spotlight-body {
-      position: relative;
-      z-index: 1;
-      min-width: 0;
-    }
+    .spotlight-body { position: relative; z-index: 1; min-width: 0; }
 
     .meta-row {
       display: flex;
@@ -265,7 +536,7 @@
     .chip {
       display: inline-flex;
       align-items: center;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       padding: 3px 9px;
       border-radius: 999px;
@@ -276,21 +547,15 @@
     .chip-featured {
       background: var(--accent-soft);
       color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     }
 
-    .chip-rating {
-      background: rgba(255, 255, 255, 0.08);
-      color: #d6dff5;
-    }
-
-    .chip-rating-18 {
-      background: rgba(239, 68, 68, 0.2);
-      color: #fca5a5;
-    }
+    .chip-rating { background: rgba(255, 255, 255, 0.08); color: #d6dff5; }
+    .chip-rating-18 { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
     .spotlight h2 {
       margin: 0 0 6px;
-      font-size: clamp(22px, 4vw, 28px);
+      font-size: clamp(22px, 4vw, 29px);
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.2;
@@ -299,31 +564,20 @@
     .spotlight .pitch {
       margin: 0 0 14px;
       font-size: 14.5px;
-      color: #c8d2ec;
+      color: #cbd5ee;
       max-width: 58ch;
     }
 
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
+    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-    }
-
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
     .tag {
       font-size: 12px;
-      color: var(--muted);
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      padding: 3px 8px;
-      border-radius: 7px;
+      color: #b4c0dc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 3px 9px;
+      border-radius: 8px;
     }
 
     /* CTA Buttons */
@@ -333,20 +587,22 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-height: 46px;
-      padding: 0 18px;
-      border-radius: 12px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 13px;
       background: var(--accent);
       color: var(--accent-ink);
       font-size: 14px;
       font-weight: 800;
       text-decoration: none;
       letter-spacing: -0.01em;
-      transition: filter 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
+      transition: filter 0.15s ease, transform 0.14s ease;
     }
 
-    .cta-live:hover { filter: brightness(1.06); }
-    .cta-live:active { transform: scale(0.98); }
+    .cta-live:hover { filter: brightness(1.07); }
+    .cta-live:active { transform: scale(0.97); }
+    .cta-live svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .cta-upcoming {
       display: inline-flex;
@@ -365,7 +621,7 @@
     /* Grid */
     .section-title {
       margin: 26px 0 12px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       color: var(--muted);
     }
@@ -379,7 +635,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-lg);
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -389,27 +645,21 @@
 
     .card:hover {
       border-color: color-mix(in srgb, var(--item-accent, var(--accent)) 55%, transparent);
+      transform: translateY(-2px);
     }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
+    .card-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
     .card-icon {
       width: 64px;
       height: 64px;
-      border-radius: 15px;
+      border-radius: 16px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: #0c1020;
     }
 
     .card-title-wrap { min-width: 0; }
-
     .card h3 {
       margin: 0 0 3px;
       font-size: 17px;
@@ -419,18 +669,8 @@
       overflow-wrap: anywhere;
     }
 
-    .card-genre {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .card .pitch {
-      margin: 0;
-      font-size: 13.5px;
-      color: #c2cde8;
-      flex: 1;
-    }
-
+    .card-genre { font-size: 12.5px; color: var(--muted); }
+    .card .pitch { margin: 0; font-size: 13.5px; color: #c4cfe9; flex: 1; }
     .card-foot {
       display: flex;
       align-items: center;
@@ -448,12 +688,11 @@
       text-align: center;
       color: var(--muted);
     }
-
     .empty-state p { margin: 0 0 12px; }
 
     /* Footer */
     footer {
-      margin-top: 34px;
+      margin-top: 38px;
       padding-top: 18px;
       border-top: 1px solid var(--border);
       display: flex;
@@ -463,18 +702,8 @@
       color: var(--muted);
     }
 
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    .footer-links a {
-      color: var(--muted);
-      text-decoration: none;
-    }
-
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
     .footer-links a:hover { color: var(--text); }
 
     .toggle-18 {
@@ -494,16 +723,25 @@
       cursor: pointer;
       min-height: 36px;
     }
-
     .toggle-18[aria-pressed="true"] {
       border-color: rgba(239, 68, 68, 0.5);
       color: #fca5a5;
       background: rgba(239, 68, 68, 0.1);
     }
 
-    .status-note {
-      font-size: 12px;
-      color: #7d89a8;
+    .status-note { font-size: 12px; color: var(--dim); }
+
+    @media (max-width: 720px) {
+      .daily-card {
+        grid-template-columns: auto 1fr;
+        padding: 16px;
+        gap: 13px;
+      }
+      .daily-actions {
+        grid-column: 1 / -1;
+        min-width: 0;
+      }
+      .daily-cta { width: 100%; }
     }
 
     @media (max-width: 640px) {
@@ -512,24 +750,13 @@
         gap: 14px;
         padding: 18px;
       }
-      .spotlight-icon {
-        width: 78px;
-        height: 78px;
-        border-radius: 18px;
-      }
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      .cta-live { width: 100%; }
-      .card-foot .cta-live,
-      .card-foot .cta-upcoming { width: 100%; }
+      .spotlight-icon { width: 80px; height: 80px; border-radius: 19px; }
+      .grid { grid-template-columns: 1fr; }
+      .cta-live, .card-foot .cta-live, .card-foot .cta-upcoming { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * {
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      * { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -538,18 +765,22 @@
     <header class="topbar">
       <a class="brand" id="brandLink" href="./index.html">
         <img src="./assets/studio-symbol.png" alt="StudioSambong" />
-        <div>
+        <div class="brand-text">
           <div class="brand-name display-font">StudioSambong</div>
           <div class="brand-sub" id="brandSub">삼봉스튜디오 공식 라인업</div>
         </div>
       </a>
-      <div class="lang-group" role="group" aria-label="Language">
-        <button class="lang-btn" type="button" data-lang="ko" aria-pressed="true">KO</button>
-        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button class="lang-btn" type="button" data-lang="ja" aria-pressed="false">JA</button>
-        <button class="lang-btn" type="button" data-lang="zh-TW" aria-pressed="false">TW</button>
+      <div class="lang-picker" id="langPicker">
+        <button class="lang-trigger" type="button" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <span aria-hidden="true">🌐</span>
+          <span id="langTriggerCode">KO</span>
+          <span aria-hidden="true" style="font-size:10px;opacity:.75;">▾</span>
+        </button>
+        <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
       </div>
     </header>
+
+    <section id="dailyRewardMount" aria-live="polite" hidden></section>
 
     <section class="intro">
       <h1 id="pageTitle">지금 바로 즐기는 게임</h1>
@@ -592,6 +823,17 @@
   <script>
     (() => {
       const S = window.StudioSambongSite;
+      const LANG_OPTIONS = [
+        { code: "ko", short: "KO", label: "한국어" },
+        { code: "en", short: "EN", label: "English" },
+        { code: "ja", short: "JA", label: "日本語" },
+        { code: "zh-TW", short: "TW", label: "繁體中文" },
+        { code: "de", short: "DE", label: "Deutsch" },
+        { code: "fr", short: "FR", label: "Français" },
+        { code: "es", short: "ES", label: "Español" },
+        { code: "pt-BR", short: "PT", label: "Português" }
+      ];
+
       const I18N = {
         ko: {
           brandSub: "삼봉스튜디오 공식 라인업",
@@ -619,7 +861,19 @@
           privacy: "개인정보처리방침",
           terms: "이용약관",
           noteLocked: (r) => `이용등급 안전 필터 적용 중 (${r === 0 ? "전체" : r + "세 이하"} 노출)`,
-          noteDefault: "안전을 위해 18+ 등급 앱은 기본으로 숨겨져 있습니다."
+          noteDefault: "안전을 위해 18+ 등급 앱은 기본으로 숨겨져 있습니다.",
+          dailyKicker: "삼봉스튜디오 공식 라운지 · 일일 출석 선물",
+          dailyTitle: (app) => `${app} 오늘의 방문 선물`,
+          dailyDesc: "다른 앱을 설치하지 않아도, 아래 버튼으로 바로 선물을 받을 수 있습니다.",
+          dailyCta: "선물 받고 앱으로 돌아가기",
+          dailyRequestedTitle: "앱으로 선물 지급을 요청했어요!",
+          dailyRequestedSub: "앱이 자동으로 열리지 않으면 아래 버튼을 다시 눌러주세요.",
+          dailyRetry: "앱으로 다시 돌아가기",
+          dailyClaimedKicker: "오늘의 출석 선물 수령 완료",
+          dailyClaimedTitle: (app) => `${app} 오늘 선물을 이미 받았어요`,
+          dailyClaimedDesc: "내일 초기화되면 다시 받을 수 있습니다.",
+          dailyDoneChip: "수령 완료",
+          dailyResetPrefix: "다음 선물"
         },
         en: {
           brandSub: "Official Studio Lineup",
@@ -647,7 +901,19 @@
           privacy: "Privacy",
           terms: "Terms",
           noteLocked: (r) => `Age-rating filter active (${r === 0 ? "All ages" : "up to " + r + "+"})`,
-          noteDefault: "18+ rated apps are hidden by default."
+          noteDefault: "18+ rated apps are hidden by default.",
+          dailyKicker: "StudioSambong Lounge · Daily Check-in Gift",
+          dailyTitle: (app) => `Today's gift for ${app}`,
+          dailyDesc: "No install required — tap below to claim your daily reward directly in the app.",
+          dailyCta: "Claim & Return to App",
+          dailyRequestedTitle: "Returning to app to claim your gift!",
+          dailyRequestedSub: "If the app did not open automatically, tap below to retry.",
+          dailyRetry: "Open App Again",
+          dailyClaimedKicker: "Daily Gift Claimed",
+          dailyClaimedTitle: (app) => `You already claimed today's ${app} gift`,
+          dailyClaimedDesc: "Come back after the daily reset for your next reward.",
+          dailyDoneChip: "Claimed",
+          dailyResetPrefix: "Next gift"
         },
         ja: {
           brandSub: "公式スタジオラインナップ",
@@ -675,7 +941,19 @@
           privacy: "プライバシー",
           terms: "利用規約",
           noteLocked: (r) => `年齢区分フィルター適用中（${r === 0 ? "全年齢" : r + "歳以下"}）`,
-          noteDefault: "安全のため18+向けアプリは初期状態で非表示です。"
+          noteDefault: "安全のため18+向けアプリは初期状態で非表示です。",
+          dailyKicker: "StudioSambong ラウンジ・本日の来場ギフト",
+          dailyTitle: (app) => `${app} 本日のギフト`,
+          dailyDesc: "他アプリのインストール不要。下のボタンでそのままアプリに戻って受け取れます。",
+          dailyCta: "受け取ってアプリに戻る",
+          dailyRequestedTitle: "アプリへギフト付与をリクエストしました！",
+          dailyRequestedSub: "アプリが自動で開かない場合は、下のボタンをもう一度押してください。",
+          dailyRetry: "アプリをもう一度開く",
+          dailyClaimedKicker: "本日のギフト受取済み",
+          dailyClaimedTitle: (app) => `${app} の本日ギフトは受取済みです`,
+          dailyClaimedDesc: "次回リセット後にまたお受け取りいただけます。",
+          dailyDoneChip: "受取済み",
+          dailyResetPrefix: "次のギフト"
         },
         "zh-TW": {
           brandSub: "官方工作室陣容",
@@ -703,15 +981,217 @@
           privacy: "隱私權政策",
           terms: "服務條款",
           noteLocked: (r) => `已套用分級安全篩選（${r === 0 ? "普遍級" : r + " 歲以下"}）`,
-          noteDefault: "為保障瀏覽安全，18+ 分級應用預設為隱藏。"
+          noteDefault: "為保障瀏覽安全，18+ 分級應用預設為隱藏。",
+          dailyKicker: "StudioSambong 休息室・每日簽到好禮",
+          dailyTitle: (app) => `${app} 今日造訪禮物`,
+          dailyDesc: "無需安裝其他應用，點擊下方按鈕即可直接返回應用領取。",
+          dailyCta: "領取並返回應用",
+          dailyRequestedTitle: "已送出領取請求！",
+          dailyRequestedSub: "若應用沒有自動開啟，請再次點擊下方按鈕。",
+          dailyRetry: "再次開啟應用",
+          dailyClaimedKicker: "今日好禮已領取",
+          dailyClaimedTitle: (app) => `${app} 今日禮物已領取`,
+          dailyClaimedDesc: "每日重置後即可再次領取。",
+          dailyDoneChip: "已領取",
+          dailyResetPrefix: "下次重置"
+        },
+        de: {
+          brandSub: "Offizielles Studio-Lineup",
+          tabGames: "Spiele",
+          tabApps: "Utility-Apps",
+          gamesTitle: "Spiele für schnellen Spielspaß",
+          gamesDesc: "Entdecke StudioSambong-Handyspiele mit direktem Spielgefühl.",
+          appsTitle: "Praktische Alltags-Apps",
+          appsDesc: "Fokussierte Werkzeuge, getrennt von unserem Spiele-Lineup.",
+          featured: "Empfohlen",
+          moreGames: "Weitere Spiele",
+          moreApps: "Weitere Apps",
+          install: "Bei Google Play installieren",
+          review: "In Prüfung · Bald verfügbar",
+          upcoming: "Bald verfügbar",
+          ratingAll: "Alle",
+          rating12: "12+",
+          rating15: "15+",
+          rating18: "18+",
+          toggle18Off: "Apps ab 18 anzeigen",
+          toggle18On: "18+-Apps sichtbar (ausblenden)",
+          emptyMsg: "Keine Titel entsprechen dem aktuellen Filter.",
+          emptyAction: "Anderen Tab öffnen",
+          home: "Studio-Startseite",
+          privacy: "Datenschutz",
+          terms: "Nutzungsbedingungen",
+          noteLocked: (r) => `Altersfilter aktiv (${r === 0 ? "Alle Altersstufen" : "bis " + r + "+"})`,
+          noteDefault: "Apps ab 18 sind standardmäßig ausgeblendet.",
+          dailyKicker: "StudioSambong Lounge · Tägliches Geschenk",
+          dailyTitle: (app) => `Heutiges Geschenk für ${app}`,
+          dailyDesc: "Keine Installation nötig – tippe unten, um die Belohnung direkt in der App abzuholen.",
+          dailyCta: "Abholen & zurück zur App",
+          dailyRequestedTitle: "Geschenk wird in der App angefordert!",
+          dailyRequestedSub: "Falls sich die App nicht öffnet, tippe unten erneut.",
+          dailyRetry: "App erneut öffnen",
+          dailyClaimedKicker: "Tägliches Geschenk erhalten",
+          dailyClaimedTitle: (app) => `Du hast das heutige ${app}-Geschenk bereits erhalten`,
+          dailyClaimedDesc: "Nach dem täglichen Reset gibt es die nächste Belohnung.",
+          dailyDoneChip: "Abgeholt",
+          dailyResetPrefix: "Nächstes Geschenk"
+        },
+        fr: {
+          brandSub: "Catalogue officiel du studio",
+          tabGames: "Jeux",
+          tabApps: "Utilitaires",
+          gamesTitle: "Des jeux pensés pour l'action immédiate",
+          gamesDesc: "Découvrez les jeux mobiles StudioSambong au ressenti nerveux et précis.",
+          appsTitle: "Applications utilitaires pratiques",
+          appsDesc: "Des outils du quotidien conçus séparément de nos jeux.",
+          featured: "À la une",
+          moreGames: "Plus de jeux",
+          moreApps: "Plus d'applications",
+          install: "Installer sur Google Play",
+          review: "En cours de validation",
+          upcoming: "Bientôt disponible",
+          ratingAll: "Tous",
+          rating12: "12+",
+          rating15: "15+",
+          rating18: "18+",
+          toggle18Off: "Inclure les apps 18+",
+          toggle18On: "Apps 18+ affichées (masquer)",
+          emptyMsg: "Aucun titre ne correspond au filtre actuel.",
+          emptyAction: "Voir l'autre onglet",
+          home: "Accueil du studio",
+          privacy: "Confidentialité",
+          terms: "Conditions",
+          noteLocked: (r) => `Filtre d'âge actif (${r === 0 ? "Tous publics" : "jusqu'à " + r + "+"})`,
+          noteDefault: "Les applications 18+ sont masquées par défaut.",
+          dailyKicker: "Salon StudioSambong · Cadeau du jour",
+          dailyTitle: (app) => `Cadeau du jour pour ${app}`,
+          dailyDesc: "Aucune installation requise : touchez ci-dessous pour récupérer votre récompense.",
+          dailyCta: "Récupérer et retourner à l'app",
+          dailyRequestedTitle: "Retour vers l'application en cours !",
+          dailyRequestedSub: "Si l'app ne s'ouvre pas automatiquement, réessayez ci-dessous.",
+          dailyRetry: "Rouvrir l'application",
+          dailyClaimedKicker: "Cadeau du jour récupéré",
+          dailyClaimedTitle: (app) => `Vous avez déjà récupéré le cadeau ${app} du jour`,
+          dailyClaimedDesc: "Revenez après la réinitialisation quotidienne.",
+          dailyDoneChip: "Récupéré",
+          dailyResetPrefix: "Prochain cadeau"
+        },
+        es: {
+          brandSub: "Catálogo oficial del estudio",
+          tabGames: "Juegos",
+          tabApps: "Utilidades",
+          gamesTitle: "Juegos hechos para disfrutar al instante",
+          gamesDesc: "Explora los juegos móviles de StudioSambong con control ágil y gran ritmo.",
+          appsTitle: "Aplicaciones prácticas",
+          appsDesc: "Herramientas cotidianas separadas de nuestro catálogo de juegos.",
+          featured: "Destacado",
+          moreGames: "Más juegos",
+          moreApps: "Más utilidades",
+          install: "Instalar en Google Play",
+          review: "En revisión · Muy pronto",
+          upcoming: "Próximamente",
+          ratingAll: "Todos",
+          rating12: "12+",
+          rating15: "15+",
+          rating18: "18+",
+          toggle18Off: "Incluir apps 18+",
+          toggle18On: "Mostrando apps 18+ (ocultar)",
+          emptyMsg: "No hay títulos con el filtro actual.",
+          emptyAction: "Ver la otra pestaña",
+          home: "Inicio del estudio",
+          privacy: "Privacidad",
+          terms: "Términos",
+          noteLocked: (r) => `Filtro de edad activo (${r === 0 ? "Todos" : "hasta " + r + "+"})`,
+          noteDefault: "Las apps 18+ están ocultas por defecto.",
+          dailyKicker: "Sala StudioSambong · Regalo diario",
+          dailyTitle: (app) => `Regalo de hoy para ${app}`,
+          dailyDesc: "Sin instalar otras apps: toca abajo para reclamar directamente en tu app.",
+          dailyCta: "Reclamar y volver a la app",
+          dailyRequestedTitle: "¡Volviendo a la app para entregar tu regalo!",
+          dailyRequestedSub: "Si la app no se abre sola, vuelve a tocar abajo.",
+          dailyRetry: "Abrir app de nuevo",
+          dailyClaimedKicker: "Regalo diario reclamado",
+          dailyClaimedTitle: (app) => `Ya reclamaste el regalo de hoy de ${app}`,
+          dailyClaimedDesc: "Vuelve tras el reinicio diario para tu próxima recompensa.",
+          dailyDoneChip: "Reclamado",
+          dailyResetPrefix: "Próximo regalo"
+        },
+        "pt-BR": {
+          brandSub: "Linha oficial do estúdio",
+          tabGames: "Jogos",
+          tabApps: "Utilitários",
+          gamesTitle: "Jogos feitos para diversão imediata",
+          gamesDesc: "Conheça os jogos mobile do StudioSambong com jogabilidade rápida e intensa.",
+          appsTitle: "Aplicativos úteis do dia a dia",
+          appsDesc: "Ferramentas práticas separadas da nossa linha de jogos.",
+          featured: "Destaque",
+          moreGames: "Mais jogos",
+          moreApps: "Mais aplicativos",
+          install: "Instalar no Google Play",
+          review: "Em análise · Em breve",
+          upcoming: "Em breve",
+          ratingAll: "Livre",
+          rating12: "12+",
+          rating15: "15+",
+          rating18: "18+",
+          toggle18Off: "Incluir apps 18+",
+          toggle18On: "Exibindo apps 18+ (ocultar)",
+          emptyMsg: "Nenhum título corresponde ao filtro atual.",
+          emptyAction: "Ver outra aba",
+          home: "Início do estúdio",
+          privacy: "Privacidade",
+          terms: "Termos",
+          noteLocked: (r) => `Filtro de classificação ativo (${r === 0 ? "Livre" : "até " + r + "+"})`,
+          noteDefault: "Apps 18+ ficam ocultos por padrão.",
+          dailyKicker: "Lounge StudioSambong · Presente diário",
+          dailyTitle: (app) => `Presente de hoje para ${app}`,
+          dailyDesc: "Sem precisar instalar outros apps — toque abaixo para resgatar direto no app.",
+          dailyCta: "Resgatar e voltar ao app",
+          dailyRequestedTitle: "Voltando ao app para entregar seu presente!",
+          dailyRequestedSub: "Se o app não abrir automaticamente, toque abaixo novamente.",
+          dailyRetry: "Abrir app novamente",
+          dailyClaimedKicker: "Presente diário resgatado",
+          dailyClaimedTitle: (app) => `Você já resgatou o presente de hoje de ${app}`,
+          dailyClaimedDesc: "Volte após o reinício diário para o próximo prêmio.",
+          dailyDoneChip: "Resgatado",
+          dailyResetPrefix: "Próximo"
         }
       };
+
+      // Parse ephemeral daily reward parameters ONLY from the incoming URL (never persisted to sessionStorage)
+      const rawParams = new URLSearchParams(window.location.search);
+      const rawNonce = String(rawParams.get("dr") || "").trim();
+      const validNonce = /^[a-f0-9]{16,64}$/i.test(rawNonce) ? rawNonce : "";
+      const rawDay = String(rawParams.get("day") || "").trim();
+      const validDay = /^\d{4}-\d{2}-\d{2}$/.test(rawDay) ? rawDay : "";
+      const rawClaimed = rawParams.get("claimed") === "1";
+      const rawReset = Math.floor(Number(rawParams.get("reset") || 0));
 
       const ctx = S.initContext();
       const fromSlug = ctx.from;
 
+      // Strip sensitive/ephemeral daily reward params from the visible URL immediately
+      if (rawParams.has("dr") || rawParams.has("day") || rawParams.has("claimed") || rawParams.has("reset")) {
+        const cleanQs = new URLSearchParams();
+        if (ctx.from) cleanQs.set("from", ctx.from);
+        if (ctx.ratingRaw) cleanQs.set("rating", ctx.ratingRaw);
+        if (ctx.tab) cleanQs.set("tab", ctx.tab);
+        if (ctx.lang) cleanQs.set("lang", ctx.lang);
+        const cleanStr = cleanQs.toString();
+        try {
+          window.history.replaceState(null, "", `${window.location.pathname}${cleanStr ? "?" + cleanStr : ""}${window.location.hash || ""}`);
+        } catch (_) {}
+      }
+
+      const dailySession = validNonce && fromSlug ? {
+        nonce: validNonce,
+        day: validDay,
+        claimed: rawClaimed,
+        requested: false,
+        resetUnix: Number.isFinite(rawReset) && rawReset > 1700000000 ? rawReset : 0
+      } : null;
+
       const state = {
-        lang: ctx.lang,
+        lang: I18N[ctx.lang] ? ctx.lang : "ko",
         tab: ctx.tab === "apps" ? "apps" : "games",
         include18: ctx.ratingRaw === "18",
         ratingLocked: ctx.ratingLocked,
@@ -723,6 +1203,11 @@
         body: document.body,
         brandLink: document.getElementById("brandLink"),
         brandSub: document.getElementById("brandSub"),
+        langPicker: document.getElementById("langPicker"),
+        langTrigger: document.getElementById("langTrigger"),
+        langTriggerCode: document.getElementById("langTriggerCode"),
+        langMenu: document.getElementById("langMenu"),
+        dailyRewardMount: document.getElementById("dailyRewardMount"),
         pageTitle: document.getElementById("pageTitle"),
         pageDesc: document.getElementById("pageDesc"),
         tabGames: document.getElementById("tabGames"),
@@ -741,14 +1226,13 @@
         linkHome: document.getElementById("linkHome"),
         linkPrivacy: document.getElementById("linkPrivacy"),
         linkTerms: document.getElementById("linkTerms"),
-        ratingNote: document.getElementById("ratingNote"),
-        langBtns: Array.from(document.querySelectorAll(".lang-btn"))
+        ratingNote: document.getElementById("ratingNote")
       };
 
       function pickText(obj) {
         if (!obj) return "";
         if (typeof obj === "string") return obj;
-        return obj[state.lang] || obj.ko || obj.en || "";
+        return obj[state.lang] || obj.en || obj.ko || "";
       }
 
       function ratingLabel(minRating, t) {
@@ -767,6 +1251,22 @@
         return `${base}&referrer=${encodeURIComponent(ref)}`;
       }
 
+      function findCallerItem() {
+        if (!fromSlug) return null;
+        const all = [...(state.data.games || []), ...(state.data.apps || [])];
+        return all.find((i) => String(i.slug || "").toLowerCase() === fromSlug) || null;
+      }
+
+      function formatCountdown(targetUnix) {
+        if (!targetUnix) return "";
+        const nowSec = Math.floor(Date.now() / 1000);
+        const diff = Math.max(0, targetUnix - nowSec);
+        const h = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const s = String(diff % 60).padStart(2, "0");
+        return `${h}:${m}:${s}`;
+      }
+
       function filterItems(list) {
         const cap = state.ratingLocked ? state.maxRating : (state.include18 ? 18 : 15);
         return list.filter((item) => {
@@ -783,18 +1283,174 @@
         return node;
       }
 
+      function playIconSvg() {
+        const ns = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 24 24");
+        svg.setAttribute("fill", "currentColor");
+        svg.setAttribute("aria-hidden", "true");
+        const p = document.createElementNS(ns, "path");
+        p.setAttribute("d", "M5 3.6c0-.9.98-1.45 1.75-.98l13.1 8.15c.72.45.72 1.51 0 1.96l-13.1 8.15c-.77.47-1.75-.08-1.75-.98V3.6z");
+        svg.appendChild(p);
+        return svg;
+      }
+
       function buildCta(item, t) {
         if (item.status === "live") {
-          const a = createEl("a", "cta-live", t.install);
+          const a = createEl("a", "cta-live");
+          a.append(playIconSvg(), createEl("span", "", t.install));
           a.href = buildStoreUrl(item);
           a.target = "_blank";
           a.rel = "noopener noreferrer";
           return a;
         }
-        if (item.status === "review") {
-          return createEl("span", "cta-upcoming", t.review);
-        }
+        if (item.status === "review") return createEl("span", "cta-upcoming", t.review);
         return createEl("span", "cta-upcoming", t.upcoming);
+      }
+
+      function buildDeepLink(item) {
+        const scheme = item && item.dailyReward && item.dailyReward.scheme;
+        if (!scheme || !dailySession) return "";
+        const qs = new URLSearchParams({
+          nonce: dailySession.nonce,
+          from: item.slug
+        });
+        if (dailySession.day) qs.set("day", dailySession.day);
+        return `${scheme}?${qs.toString()}`;
+      }
+
+      let countdownTimer = null;
+      function stopCountdown() {
+        if (countdownTimer) {
+          window.clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+      }
+
+      function renderDailyReward(t) {
+        stopCountdown();
+        els.dailyRewardMount.innerHTML = "";
+        const caller = findCallerItem();
+        if (!dailySession || !caller || !caller.dailyReward) {
+          els.dailyRewardMount.hidden = true;
+          return;
+        }
+
+        const rw = caller.dailyReward;
+        const appName = pickText(caller.title);
+        const amountText = pickText(rw.amount);
+        const isClaimed = dailySession.claimed;
+
+        els.dailyRewardMount.hidden = false;
+        const card = createEl("article", isClaimed ? "daily-card is-claimed" : "daily-card");
+        if (caller.accent) card.style.setProperty("--daily-accent", caller.accent);
+
+        const iconWrap = createEl("div", "daily-icon-wrap");
+        const img = createEl("img", "daily-app-icon");
+        img.src = caller.icon;
+        img.alt = appName;
+        img.width = 64;
+        img.height = 64;
+        const badge = createEl("span", "daily-gift-badge", isClaimed ? "✅" : (rw.emoji || "🎁"));
+        iconWrap.append(img, badge);
+
+        const body = createEl("div", "daily-body");
+        body.appendChild(createEl("div", "daily-kicker", isClaimed ? t.dailyClaimedKicker : t.dailyKicker));
+
+        let headingText = isClaimed ? t.dailyClaimedTitle(appName) : t.dailyTitle(appName);
+        let descText = isClaimed ? t.dailyClaimedDesc : t.dailyDesc;
+        if (!isClaimed && dailySession.requested) {
+          headingText = t.dailyRequestedTitle;
+          descText = t.dailyRequestedSub;
+        }
+        body.appendChild(createEl("h2", "daily-title", headingText));
+        body.appendChild(createEl("p", "daily-sub", descText));
+
+        const chips = createEl("div", "daily-chips");
+        chips.appendChild(createEl("span", "daily-reward-chip", `${rw.emoji || "🎁"} ${amountText}`));
+        if (dailySession.resetUnix > 0) {
+          const timerEl = createEl("span", "daily-timer-chip", `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)}`);
+          timerEl.id = "dailyResetTimer";
+          chips.appendChild(timerEl);
+          countdownTimer = window.setInterval(() => {
+            const node = document.getElementById("dailyResetTimer");
+            if (!node) return stopCountdown();
+            node.textContent = `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)}`;
+          }, 1000);
+        }
+        body.appendChild(chips);
+
+        const actions = createEl("div", "daily-actions");
+        const deepLink = buildDeepLink(caller);
+
+        if (isClaimed) {
+          actions.appendChild(createEl("div", "daily-done-pill", `✓ ${t.dailyDoneChip}`));
+        } else {
+          const triggerClaim = () => {
+            try {
+              if (window.opener && typeof window.opener.postMessage === "function") {
+                window.opener.postMessage({
+                  type: "ssb_studio_daily_claim",
+                  from: caller.slug,
+                  nonce: dailySession.nonce,
+                  day: dailySession.day
+                }, "*");
+              }
+            } catch (_) {}
+            dailySession.requested = true;
+            renderDailyReward(I18N[state.lang] || I18N.ko);
+            if (deepLink) {
+              window.location.href = deepLink;
+            }
+          };
+
+          if (dailySession.requested) {
+            const retryBtn = createEl("button", "daily-cta", `🎁 ${t.dailyRetry}`);
+            retryBtn.type = "button";
+            retryBtn.addEventListener("click", triggerClaim);
+            actions.appendChild(retryBtn);
+          } else {
+            const claimBtn = createEl("button", "daily-cta", `${rw.emoji || "🎁"} ${t.dailyCta}`);
+            claimBtn.type = "button";
+            claimBtn.addEventListener("click", triggerClaim);
+            actions.appendChild(claimBtn);
+          }
+        }
+
+        card.append(iconWrap, body, actions);
+        els.dailyRewardMount.appendChild(card);
+      }
+
+      function renderLangMenu() {
+        const curOpt = LANG_OPTIONS.find((o) => o.code === state.lang) || LANG_OPTIONS[0];
+        els.langTriggerCode.textContent = curOpt.short;
+        els.langMenu.innerHTML = "";
+        LANG_OPTIONS.forEach((opt) => {
+          const btn = createEl("button", "lang-opt");
+          btn.type = "button";
+          btn.setAttribute("role", "option");
+          btn.setAttribute("aria-selected", opt.code === state.lang ? "true" : "false");
+          btn.append(
+            createEl("span", "", opt.label),
+            createEl("span", "lang-code", opt.short)
+          );
+          btn.addEventListener("click", () => {
+            state.lang = opt.code;
+            closeLangMenu();
+            render();
+          });
+          els.langMenu.appendChild(btn);
+        });
+      }
+
+      function openLangMenu() {
+        els.langMenu.hidden = false;
+        els.langTrigger.setAttribute("aria-expanded", "true");
+      }
+
+      function closeLangMenu() {
+        els.langMenu.hidden = true;
+        els.langTrigger.setAttribute("aria-expanded", "false");
       }
 
       function renderSpotlight(item, t) {
@@ -804,26 +1460,20 @@
         const img = createEl("img", "spotlight-icon");
         img.src = item.icon;
         img.alt = pickText(item.title);
-        img.width = 96;
-        img.height = 96;
+        img.width = 100;
+        img.height = 100;
         img.decoding = "async";
 
         const body = createEl("div", "spotlight-body");
         const meta = createEl("div", "meta-row");
         meta.appendChild(createEl("span", "chip chip-featured", t.featured));
         meta.appendChild(createEl("span", "chip", pickText(item.genre)));
-        meta.appendChild(
-          createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t))
-        );
+        meta.appendChild(createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t)));
 
         const h2 = createEl("h2", "", pickText(item.title));
         const pitch = createEl("p", "pitch", pickText(item.pitch));
-
         const tagsWrap = createEl("div", "tags");
-        (pickText(item.highlights) || []).forEach((tg) => {
-          tagsWrap.appendChild(createEl("span", "tag", tg));
-        });
-
+        (pickText(item.highlights) || []).forEach((tg) => tagsWrap.appendChild(createEl("span", "tag", tg)));
         const actions = createEl("div", "action-row");
         actions.appendChild(buildCta(item, t));
 
@@ -851,7 +1501,6 @@
         head.append(img, titleWrap);
 
         const pitch = createEl("p", "pitch", pickText(item.pitch));
-
         const foot = createEl("div", "card-foot");
         const badge = createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t));
         foot.append(badge, buildCta(item, t));
@@ -861,7 +1510,7 @@
       }
 
       function render() {
-        const t = I18N[state.lang] || I18N.ko;
+        const t = I18N[state.lang] || I18N.en;
         document.documentElement.lang = state.lang;
         els.body.dataset.tab = state.tab;
 
@@ -882,9 +1531,8 @@
         els.linkPrivacy.href = S.buildUrl("./privacy.html", ctx);
         els.linkTerms.href = S.buildUrl("./terms.html", ctx);
 
-        els.langBtns.forEach((btn) => {
-          btn.setAttribute("aria-pressed", btn.dataset.lang === state.lang ? "true" : "false");
-        });
+        renderLangMenu();
+        renderDailyReward(t);
 
         const games = filterItems(state.data.games || []);
         const apps = filterItems(state.data.apps || []);
@@ -931,7 +1579,6 @@
           }
         }
 
-        // Only show 18+ toggle when catalog has 18+ items AND is not locked by a younger-rated calling app
         const has18Items = [...(state.data.games || []), ...(state.data.apps || [])].some((i) => (i.minRating || 0) >= 18);
         if (state.ratingLocked) {
           els.toggle18.hidden = true;
@@ -950,11 +1597,15 @@
       els.tabGames.addEventListener("click", () => { state.tab = "games"; render(); });
       els.tabApps.addEventListener("click", () => { state.tab = "apps"; render(); });
       els.toggle18.addEventListener("click", () => { state.include18 = !state.include18; render(); });
-      els.langBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.lang = btn.dataset.lang;
-          render();
-        });
+      els.langTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (els.langMenu.hidden) openLangMenu(); else closeLangMenu();
+      });
+      document.addEventListener("click", (e) => {
+        if (!els.langPicker.contains(e.target)) closeLangMenu();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLangMenu();
       });
 
       fetch("./lineup.json", { cache: "no-store" })

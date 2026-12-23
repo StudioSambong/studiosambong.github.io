@@ -17,25 +17,55 @@
         "ko": "뇌절디펜스",
         "en": "Noejul Defense",
         "ja": "ノエジュルディフェンス",
-        "zh-TW": "腦折塔防"
+        "zh-TW": "腦折塔防",
+        "de": "Noejul Defense",
+        "fr": "Noejul Defense",
+        "es": "Noejul Defense",
+        "pt-BR": "Noejul Defense"
       },
       "genre": {
         "ko": "픽셀 머지 디펜스",
         "en": "Pixel Merge Defense",
         "ja": "ピクセルマージ防衛",
-        "zh-TW": "像素合成塔防"
+        "zh-TW": "像素合成塔防",
+        "de": "Pixel-Merge-Defense",
+        "fr": "Défense Fusion Pixel",
+        "es": "Defensa Merge Píxel",
+        "pt-BR": "Defesa Merge Pixel"
       },
       "pitch": {
         "ko": "합칠수록 터지는 도파민! 픽셀 영웅을 머지해 끝없는 웨이브를 뚫는 디펜스 RPG.",
         "en": "Merge pixel heroes, trigger explosive chains, and shatter endless enemy waves.",
         "ja": "ピクセル英雄を合成して連鎖爆発！止まらない波状攻撃を突破する防衛RPG。",
-        "zh-TW": "合成像素英雄引發連鎖爆發！突破無盡波次的塔防RPG。"
+        "zh-TW": "合成像素英雄引發連鎖爆發！突破無盡波次的塔防RPG。",
+        "de": "Verschmilz Pixel-Helden, löse Kettenexplosionen aus und halte endlose Wellen auf.",
+        "fr": "Fusionnez des héros pixelisés, déclenchez des réactions en chaîne et brisez des vagues infinies.",
+        "es": "Fusiona héroes píxel, desata cadenas explosivas y supera oleadas infinitas.",
+        "pt-BR": "Funda heróis em pixel, crie reações explosivas em cadeia e vença ondas infinitas."
       },
       "highlights": {
         "ko": ["머지 합성", "방치 성장", "픽셀 액션"],
         "en": ["Merge Combo", "Idle Growth", "Pixel Action"],
         "ja": ["合成コンボ", "放置育成", "ピクセル"],
-        "zh-TW": ["合成連擊", "放置成長", "像素風格"]
+        "zh-TW": ["合成連擊", "放置成長", "像素風格"],
+        "de": ["Merge-Kombo", "Idle-Fortschritt", "Pixel-Action"],
+        "fr": ["Combo Fusion", "Croissance Idle", "Action Pixel"],
+        "es": ["Combo Merge", "Progreso Idle", "Acción Píxel"],
+        "pt-BR": ["Combo Merge", "Progresso Idle", "Ação Pixel"]
+      },
+      "dailyReward": {
+        "scheme": "noejuldefense://studio-daily",
+        "emoji": "💎",
+        "amount": {
+          "ko": "다이아 +150",
+          "en": "+150 Gems",
+          "ja": "ダイヤ +150",
+          "zh-TW": "鑽石 +150",
+          "de": "+150 Edelsteine",
+          "fr": "+150 Gemmes",
+          "es": "+150 Gemas",
+          "pt-BR": "+150 Gemas"
+        }
       },
       "support": {
         "hasProbabilities": true,
@@ -58,25 +88,55 @@
         "ko": "볼 브레이커 : 네온 드롭",
         "en": "Ball Breaker: Neon Drop",
         "ja": "Ball Breaker: Neon Drop",
-        "zh-TW": "Ball Breaker: Neon Drop"
+        "zh-TW": "Ball Breaker: Neon Drop",
+        "de": "Ball Breaker: Neon Drop",
+        "fr": "Ball Breaker: Neon Drop",
+        "es": "Ball Breaker: Neon Drop",
+        "pt-BR": "Ball Breaker: Neon Drop"
       },
       "genre": {
         "ko": "핀볼 로그라이크 슈팅",
         "en": "Pinball Roguelike Shooter",
         "ja": "ピンボール×ローグライク",
-        "zh-TW": "彈珠台 Roguelike 射擊"
+        "zh-TW": "彈珠台 Roguelike 射擊",
+        "de": "Flipper-Roguelike-Shooter",
+        "fr": "Flipper Roguelike Shooter",
+        "es": "Shooter Roguelike de Pinball",
+        "pt-BR": "Shooter Roguelike de Pinball"
       },
       "pitch": {
         "ko": "핀볼 쾌감 × 로그라이크 슈팅! 공을 쏴 방화벽을 부수는 네온 아케이드.",
         "en": "Pinball physics meets roguelike turret shooter! Drop orbs, shatter firewalls.",
         "ja": "ピンボール物理×ローグライク砲台シューティング！ネオン弾で防壁を砕け。",
-        "zh-TW": "彈珠台物理 × Roguelike 砲塔射擊！發射霓虹光球擊碎百道防火牆。"
+        "zh-TW": "彈珠台物理 × Roguelike 砲塔射擊！發射霓虹光球擊碎百道防火牆。",
+        "de": "Flipper-Physik trifft Roguelike-Shooter! Wirf Kugeln ab und durchbrich Neon-Firewalls.",
+        "fr": "Physique de flipper et tir roguelike ! Lancez des orbes pour briser les pare-feux néon.",
+        "es": "Física de pinball y disparos roguelike. Lanza orbes y destruye cortafuegos de neón.",
+        "pt-BR": "Física de pinball com tiro roguelike! Lance esferas e destrua firewalls neon."
       },
       "highlights": {
         "ko": ["핀볼 물리", "로그라이크 증강", "포탑 디펜스"],
         "en": ["Pinball Physics", "Roguelike Builds", "Turret Defense"],
         "ja": ["ピンボール物理", "ローグライク", "砲台防衛"],
-        "zh-TW": ["彈珠物理", "Roguelike 構築", "砲塔防禦"]
+        "zh-TW": ["彈珠物理", "Roguelike 構築", "砲塔防禦"],
+        "de": ["Flipper-Physik", "Roguelike-Builds", "Turm-Defense"],
+        "fr": ["Physique Flipper", "Builds Roguelike", "Défense Tourelle"],
+        "es": ["Física Pinball", "Builds Roguelike", "Defensa Torreta"],
+        "pt-BR": ["Física Pinball", "Builds Roguelike", "Defesa de Torre"]
+      },
+      "dailyReward": {
+        "scheme": "neondrop://studio-daily",
+        "emoji": "🔷",
+        "amount": {
+          "ko": "코어 파편 +15",
+          "en": "+15 Core Shards",
+          "ja": "コア破片 +15",
+          "zh-TW": "核心碎片 +15",
+          "de": "+15 Kernsplitter",
+          "fr": "+15 Éclats de cœur",
+          "es": "+15 Fragmentos",
+          "pt-BR": "+15 Fragmentos"
+        }
       },
       "support": {
         "hasProbabilities": false,
@@ -100,25 +160,55 @@
         "ko": "새벽소리 감지기",
         "en": "DawnSoundGuard",
         "ja": "深夜の騒音レコーダー",
-        "zh-TW": "深夜噪音偵測器"
+        "zh-TW": "深夜噪音偵測器",
+        "de": "DawnSoundGuard",
+        "fr": "DawnSoundGuard",
+        "es": "DawnSoundGuard",
+        "pt-BR": "DawnSoundGuard"
       },
       "genre": {
         "ko": "야간 소음 감지·기록 유틸",
         "en": "Night Noise Detection Utility",
         "ja": "夜間騒音検知・記録アプリ",
-        "zh-TW": "夜間噪音偵測與紀錄工具"
+        "zh-TW": "夜間噪音偵測與紀錄工具",
+        "de": "Nachtlärm-Erkennung & Protokoll",
+        "fr": "Détection de bruit nocturne",
+        "es": "Detector de ruido nocturno",
+        "pt-BR": "Detector de ruído noturno"
       },
       "pitch": {
         "ko": "자는 동안 발생하는 층간소음·야간 소음을 백그라운드에서 자동 감지해 시간대별로 기록합니다.",
         "en": "Automatically detects and timestamps disruptive overnight noise while you sleep.",
         "ja": "就寝中に発生する生活音や夜間騒音をバックグラウンドで自動検知し、時系列で記録します。",
-        "zh-TW": "睡眠期間於背景自動偵測夜間與樓上噪音，並依時間完整紀錄。"
+        "zh-TW": "睡眠期間於背景自動偵測夜間與樓上噪音，並依時間完整紀錄。",
+        "de": "Erkennt und protokolliert störende Nachtgeräusche automatisch im Hintergrund, während du schläfst.",
+        "fr": "Détecte et horodate automatiquement les bruits nocturnes en arrière-plan pendant votre sommeil.",
+        "es": "Detecta y registra automáticamente ruidos nocturnos molestos en segundo plano mientras duermes.",
+        "pt-BR": "Detecta e registra automaticamente ruídos noturnos em segundo plano enquanto você dorme."
       },
       "highlights": {
         "ko": ["자동 녹음 감지", "타임라인 리포트", "저전력 설계"],
         "en": ["Auto Trigger", "Timeline Log", "Battery Safe"],
         "ja": ["自動検知録音", "タイムライン", "省電力設計"],
-        "zh-TW": ["自動觸發錄音", "時間軸報表", "省電設計"]
+        "zh-TW": ["自動觸發錄音", "時間軸報表", "省電設計"],
+        "de": ["Auto-Aufnahme", "Zeitachsen-Log", "Akkuschonend"],
+        "fr": ["Déclenchement auto", "Journal chronologique", "Éco-batterie"],
+        "es": ["Grabación auto", "Registro temporal", "Bajo consumo"],
+        "pt-BR": ["Gravação auto", "Linha do tempo", "Baixo consumo"]
+      },
+      "dailyReward": {
+        "scheme": "dawnsoundguard://studio-daily",
+        "emoji": "🎟️",
+        "amount": {
+          "ko": "녹음 열람권 +1장",
+          "en": "+1 Playback Ticket",
+          "ja": "再生チケット +1枚",
+          "zh-TW": "錄音播放券 +1張",
+          "de": "+1 Wiedergabeticket",
+          "fr": "+1 Ticket d'écoute",
+          "es": "+1 Boleto de escucha",
+          "pt-BR": "+1 Ticket de áudio"
+        }
       },
       "support": {
         "hasProbabilities": false,
