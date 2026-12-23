@@ -1183,12 +1183,14 @@
         } catch (_) {}
       }
 
+      const nextUtcMidnightFallback = (Math.floor(Date.now() / 86400000) + 1) * 86400;
       const dailySession = validNonce && fromSlug ? {
         nonce: validNonce,
         day: validDay,
         claimed: rawClaimed,
         requested: false,
-        resetUnix: Number.isFinite(rawReset) && rawReset > 1700000000 ? rawReset : 0
+        leftForApp: false,
+        resetUnix: Number.isFinite(rawReset) && rawReset > 1700000000 ? rawReset : nextUtcMidnightFallback
       } : null;
 
       const state = {
@@ -1370,13 +1372,13 @@
         const chips = createEl("div", "daily-chips");
         chips.appendChild(createEl("span", "daily-reward-chip", `${rw.emoji || "🎁"} ${amountText}`));
         if (dailySession.resetUnix > 0) {
-          const timerEl = createEl("span", "daily-timer-chip", `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)}`);
+          const timerEl = createEl("span", "daily-timer-chip", `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)} · UTC 00:00`);
           timerEl.id = "dailyResetTimer";
           chips.appendChild(timerEl);
           countdownTimer = window.setInterval(() => {
             const node = document.getElementById("dailyResetTimer");
             if (!node) return stopCountdown();
-            node.textContent = `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)}`;
+            node.textContent = `${t.dailyResetPrefix} ${formatCountdown(dailySession.resetUnix)} · UTC 00:00`;
           }, 1000);
         }
         body.appendChild(chips);
@@ -1384,27 +1386,37 @@
         const actions = createEl("div", "daily-actions");
         const deepLink = buildDeepLink(caller);
 
+        const triggerClaim = () => {
+          try {
+            if (window.opener && typeof window.opener.postMessage === "function") {
+              window.opener.postMessage({
+                type: "ssb_studio_daily_claim",
+                from: caller.slug,
+                nonce: dailySession.nonce,
+                day: dailySession.day
+              }, "*");
+            }
+          } catch (_) {}
+          dailySession.requested = true;
+          dailySession.claimed = false;
+          renderDailyReward(I18N[state.lang] || I18N.ko);
+          if (deepLink) {
+            window.location.href = deepLink;
+          }
+        };
+
         if (isClaimed) {
           actions.appendChild(createEl("div", "daily-done-pill", `✓ ${t.dailyDoneChip}`));
+          if (dailySession.leftForApp) {
+            const retryLink = createEl("a", "daily-retry", t.dailyRetry);
+            retryLink.href = deepLink || "#";
+            retryLink.addEventListener("click", (e) => {
+              e.preventDefault();
+              triggerClaim();
+            });
+            actions.appendChild(retryLink);
+          }
         } else {
-          const triggerClaim = () => {
-            try {
-              if (window.opener && typeof window.opener.postMessage === "function") {
-                window.opener.postMessage({
-                  type: "ssb_studio_daily_claim",
-                  from: caller.slug,
-                  nonce: dailySession.nonce,
-                  day: dailySession.day
-                }, "*");
-              }
-            } catch (_) {}
-            dailySession.requested = true;
-            renderDailyReward(I18N[state.lang] || I18N.ko);
-            if (deepLink) {
-              window.location.href = deepLink;
-            }
-          };
-
           if (dailySession.requested) {
             const retryBtn = createEl("button", "daily-cta", `🎁 ${t.dailyRetry}`);
             retryBtn.type = "button";
@@ -1607,6 +1619,15 @@
       });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") closeLangMenu();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!dailySession || !dailySession.requested || dailySession.claimed) return;
+        if (document.visibilityState === "hidden") {
+          dailySession.leftForApp = true;
+        } else if (document.visibilityState === "visible" && dailySession.leftForApp) {
+          dailySession.claimed = true;
+          renderDailyReward(I18N[state.lang] || I18N.ko);
+        }
       });
 
       fetch("./lineup.json", { cache: "no-store" })
