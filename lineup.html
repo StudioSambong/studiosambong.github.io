@@ -159,7 +159,8 @@
 
     .lang-menu {
       position: absolute;
-      right: 0;
+      left: 0;
+      right: auto;
       top: calc(100% + 8px);
       width: 196px;
       padding: 6px;
@@ -172,6 +173,30 @@
       gap: 2px;
       z-index: 40;
     }
+
+    .return-app-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 92%, #fff) 0%, var(--accent) 100%);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 28%, transparent);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .return-app-btn:hover { filter: brightness(1.06); }
+    .return-app-btn:active { transform: scale(0.97); }
+    .return-app-btn[hidden] { display: none; }
 
     .lang-menu[hidden] { display: none; }
 
@@ -764,13 +789,6 @@
 <body data-tab="games">
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" id="brandLink" href="./index.html">
-        <img src="./assets/studio-symbol.webp" alt="StudioSambong" width="38" height="38" decoding="async" />
-        <div class="brand-text">
-          <div class="brand-name display-font">StudioSambong</div>
-          <div class="brand-sub" id="brandSub">삼봉스튜디오 공식 라인업</div>
-        </div>
-      </a>
       <div class="lang-picker" id="langPicker">
         <button class="lang-trigger" type="button" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
           <span aria-hidden="true">🌐</span>
@@ -779,6 +797,10 @@
         </button>
         <div class="lang-menu" id="langMenu" role="listbox" aria-label="Language" hidden></div>
       </div>
+      <button class="return-app-btn" type="button" id="returnAppBtn" hidden>
+        <span aria-hidden="true">↩</span>
+        <span id="returnAppLabel">게임으로 돌아가기</span>
+      </button>
     </header>
 
     <section id="dailyRewardMount" aria-live="polite" hidden></section>
@@ -874,7 +896,9 @@
           dailyClaimedTitle: (app) => `${app} 오늘 선물을 이미 받았어요`,
           dailyClaimedDesc: "내일 초기화되면 다시 받을 수 있습니다.",
           dailyDoneChip: "수령 완료",
-          dailyResetPrefix: "다음 선물"
+          dailyResetPrefix: "다음 선물",
+          backToGame: "게임으로 돌아가기",
+          backToApp: "앱으로 돌아가기"
         },
         en: {
           brandSub: "Official Studio Lineup",
@@ -914,7 +938,9 @@
           dailyClaimedTitle: (app) => `You already claimed today's ${app} gift`,
           dailyClaimedDesc: "Come back after the daily reset for your next reward.",
           dailyDoneChip: "Claimed",
-          dailyResetPrefix: "Next gift"
+          dailyResetPrefix: "Next gift",
+          backToGame: "Back to Game",
+          backToApp: "Back to App"
         },
         ja: {
           brandSub: "公式スタジオラインナップ",
@@ -954,7 +980,9 @@
           dailyClaimedTitle: (app) => `${app} の本日ギフトは受取済みです`,
           dailyClaimedDesc: "次回リセット後にまたお受け取りいただけます。",
           dailyDoneChip: "受取済み",
-          dailyResetPrefix: "次のギフト"
+          dailyResetPrefix: "次のギフト",
+          backToGame: "ゲームに戻る",
+          backToApp: "アプリに戻る"
         },
         "zh-TW": {
           brandSub: "官方工作室陣容",
@@ -994,7 +1022,9 @@
           dailyClaimedTitle: (app) => `${app} 今日禮物已領取`,
           dailyClaimedDesc: "每日重置後即可再次領取。",
           dailyDoneChip: "已領取",
-          dailyResetPrefix: "下次重置"
+          dailyResetPrefix: "下次重置",
+          backToGame: "返回遊戲",
+          backToApp: "返回應用程式"
         },
         de: {
           brandSub: "Offizielles Studio-Lineup",
@@ -1034,7 +1064,9 @@
           dailyClaimedTitle: (app) => `Du hast das heutige ${app}-Geschenk bereits erhalten`,
           dailyClaimedDesc: "Nach dem täglichen Reset gibt es die nächste Belohnung.",
           dailyDoneChip: "Abgeholt",
-          dailyResetPrefix: "Nächstes Geschenk"
+          dailyResetPrefix: "Nächstes Geschenk",
+          backToGame: "Zurück zum Spiel",
+          backToApp: "Zurück zur App"
         },
         fr: {
           brandSub: "Catalogue officiel du studio",
@@ -1074,7 +1106,9 @@
           dailyClaimedTitle: (app) => `Vous avez déjà récupéré le cadeau ${app} du jour`,
           dailyClaimedDesc: "Revenez après la réinitialisation quotidienne.",
           dailyDoneChip: "Récupéré",
-          dailyResetPrefix: "Prochain cadeau"
+          dailyResetPrefix: "Prochain cadeau",
+          backToGame: "Retour au jeu",
+          backToApp: "Retour à l'app"
         },
         es: {
           brandSub: "Catálogo oficial del estudio",
@@ -1114,7 +1148,9 @@
           dailyClaimedTitle: (app) => `Ya reclamaste el regalo de hoy de ${app}`,
           dailyClaimedDesc: "Vuelve tras el reinicio diario para tu próxima recompensa.",
           dailyDoneChip: "Reclamado",
-          dailyResetPrefix: "Próximo regalo"
+          dailyResetPrefix: "Próximo regalo",
+          backToGame: "Volver al juego",
+          backToApp: "Volver a la app"
         },
         "pt-BR": {
           brandSub: "Linha oficial do estúdio",
@@ -1154,7 +1190,9 @@
           dailyClaimedTitle: (app) => `Você já resgatou o presente de hoje de ${app}`,
           dailyClaimedDesc: "Volte após o reinício diário para o próximo prêmio.",
           dailyDoneChip: "Resgatado",
-          dailyResetPrefix: "Próximo"
+          dailyResetPrefix: "Próximo",
+          backToGame: "Voltar ao jogo",
+          backToApp: "Voltar ao app"
         }
       };
 
@@ -1204,12 +1242,12 @@
 
       const els = {
         body: document.body,
-        brandLink: document.getElementById("brandLink"),
-        brandSub: document.getElementById("brandSub"),
         langPicker: document.getElementById("langPicker"),
         langTrigger: document.getElementById("langTrigger"),
         langTriggerCode: document.getElementById("langTriggerCode"),
         langMenu: document.getElementById("langMenu"),
+        returnAppBtn: document.getElementById("returnAppBtn"),
+        returnAppLabel: document.getElementById("returnAppLabel"),
         dailyRewardMount: document.getElementById("dailyRewardMount"),
         pageTitle: document.getElementById("pageTitle"),
         pageDesc: document.getElementById("pageDesc"),
@@ -1531,7 +1569,6 @@
         ctx.tab = state.tab;
         S.saveContext(ctx);
 
-        els.brandSub.textContent = t.brandSub;
         els.tabGamesLabel.textContent = t.tabGames;
         els.tabAppsLabel.textContent = t.tabApps;
         els.linkHome.textContent = t.home;
@@ -1539,10 +1576,19 @@
         els.linkTerms.textContent = t.terms;
 
         const homeHref = S.buildUrl("./index.html", ctx);
-        if (els.brandLink) els.brandLink.href = homeHref;
         els.linkHome.href = homeHref;
         els.linkPrivacy.href = S.buildUrl("./privacy.html", ctx);
         els.linkTerms.href = S.buildUrl("./terms.html", ctx);
+
+        const callerForReturn = findCallerItem();
+        if (els.returnAppBtn) {
+          if (callerForReturn) {
+            els.returnAppBtn.hidden = false;
+            els.returnAppLabel.textContent = callerForReturn.category === "apps" ? t.backToApp : t.backToGame;
+          } else {
+            els.returnAppBtn.hidden = true;
+          }
+        }
 
         renderLangMenu();
         renderDailyReward(t);
@@ -1610,6 +1656,24 @@
       els.tabGames.addEventListener("click", () => { state.tab = "games"; render(); });
       els.tabApps.addEventListener("click", () => { state.tab = "apps"; render(); });
       els.toggle18.addEventListener("click", () => { state.include18 = !state.include18; render(); });
+      if (els.returnAppBtn) {
+        els.returnAppBtn.addEventListener("click", () => {
+          const caller = findCallerItem();
+          if (dailySession && dailySession.requested && !dailySession.claimed && caller) {
+            const dl = buildDeepLink(caller);
+            if (dl) {
+              window.location.href = dl;
+              return;
+            }
+          }
+          if (caller && caller.dailyReward && caller.dailyReward.scheme) {
+            window.location.href = `${caller.dailyReward.scheme}?action=return&from=${encodeURIComponent(caller.slug)}`;
+            return;
+          }
+          window.close();
+          if (window.history.length > 1) window.history.back();
+        });
+      }
       els.langTrigger.addEventListener("click", (e) => {
         e.stopPropagation();
         if (els.langMenu.hidden) openLangMenu(); else closeLangMenu();
