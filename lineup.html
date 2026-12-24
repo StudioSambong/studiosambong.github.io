@@ -511,54 +511,6 @@
       color: var(--accent-ink);
     }
 
-    /* Spotlight Featured Card */
-    .spotlight {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(142deg, rgba(24, 33, 62, 0.94), rgba(11, 16, 32, 0.98));
-      border: 1px solid color-mix(in srgb, var(--item-accent, var(--accent)) 48%, transparent);
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      margin-bottom: 18px;
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 22px;
-      align-items: center;
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36);
-    }
-
-    .spotlight::after {
-      content: "";
-      position: absolute;
-      inset: -42% -16% auto auto;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, color-mix(in srgb, var(--item-accent, var(--accent)) 28%, transparent) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .spotlight-icon {
-      width: 100px;
-      height: 100px;
-      border-radius: 24px;
-      object-fit: cover;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 24px color-mix(in srgb, var(--item-accent, var(--accent)) 22%, transparent);
-      background: #0c1020;
-      position: relative;
-      z-index: 1;
-    }
-
-    .spotlight-body { position: relative; z-index: 1; min-width: 0; }
-
-    .meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-    }
-
     .chip {
       display: inline-flex;
       align-items: center;
@@ -579,24 +531,14 @@
     .chip-rating { background: rgba(255, 255, 255, 0.08); color: #d6dff5; }
     .chip-rating-18 { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
-    .spotlight h2 {
-      margin: 0 0 6px;
-      font-size: clamp(22px, 4vw, 29px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
 
-    .spotlight .pitch {
-      margin: 0 0 14px;
-      font-size: 14.5px;
-      color: #cbd5ee;
-      max-width: 58ch;
-    }
-
-    .action-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
     .tag {
       font-size: 12px;
       color: #b4c0dc;
@@ -634,9 +576,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 42px;
+      min-height: 48px;
       padding: 0 14px;
-      border-radius: 11px;
+      border-radius: 13px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
       color: #c2cde8;
@@ -644,66 +586,102 @@
       font-weight: 700;
     }
 
-    /* Grid */
-    .section-title {
-      margin: 26px 0 12px;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
+    /* Unified Card Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .grid.is-single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 600px;
     }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(150deg, rgba(22, 30, 56, 0.94), rgba(11, 16, 32, 0.98));
+      border: 1px solid color-mix(in srgb, var(--item-accent, var(--accent)) 32%, rgba(255, 255, 255, 0.1));
+      border-radius: var(--radius-xl);
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.3);
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -38% -20% auto auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, color-mix(in srgb, var(--item-accent, var(--accent)) 18%, transparent) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
     .card:hover {
-      border-color: color-mix(in srgb, var(--item-accent, var(--accent)) 55%, transparent);
+      border-color: color-mix(in srgb, var(--item-accent, var(--accent)) 58%, transparent);
       transform: translateY(-2px);
     }
 
-    .card-head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .card-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
     .card-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
+      width: 76px;
+      height: 76px;
+      border-radius: 18px;
       object-fit: cover;
       flex-shrink: 0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
       background: #0c1020;
     }
 
-    .card-title-wrap { min-width: 0; }
-    .card h3 {
-      margin: 0 0 3px;
-      font-size: 17px;
+    .card-title-wrap { min-width: 0; flex: 1; }
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 19px;
       font-weight: 800;
       letter-spacing: -0.02em;
       line-height: 1.25;
       overflow-wrap: anywhere;
     }
 
-    .card-genre { font-size: 12.5px; color: var(--muted); }
-    .card .pitch { margin: 0; font-size: 13.5px; color: #c4cfe9; flex: 1; }
+    .card .pitch {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: #cbd5ee;
+    }
+
+    .card .tags {
+      position: relative;
+      z-index: 1;
+    }
+
     .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
       margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .card-foot .cta-live,
+    .card-foot .cta-upcoming {
+      width: 100%;
     }
 
     .empty-state {
@@ -770,15 +748,11 @@
       .daily-cta { width: 100%; }
     }
 
-    @media (max-width: 640px) {
-      .spotlight {
-        grid-template-columns: 1fr;
-        gap: 14px;
-        padding: 18px;
-      }
-      .spotlight-icon { width: 80px; height: 80px; border-radius: 19px; }
-      .grid { grid-template-columns: 1fr; }
-      .cta-live, .card-foot .cta-live, .card-foot .cta-upcoming { width: 100%; }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      .grid.is-single { max-width: none; }
+      .card { padding: 17px; }
+      .card-icon { width: 68px; height: 68px; border-radius: 16px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -822,8 +796,6 @@
     </div>
 
     <main id="panelContent" role="tabpanel" aria-labelledby="tabGames">
-      <div id="spotlightMount"></div>
-      <h2 class="section-title" id="gridHeading" hidden></h2>
       <div class="grid" id="gridMount"></div>
       <div class="empty-state" id="emptyMount" hidden></div>
     </main>
@@ -1250,8 +1222,6 @@
         countGames: document.getElementById("countGames"),
         countApps: document.getElementById("countApps"),
         panelContent: document.getElementById("panelContent"),
-        spotlightMount: document.getElementById("spotlightMount"),
-        gridHeading: document.getElementById("gridHeading"),
         gridMount: document.getElementById("gridMount"),
         emptyMount: document.getElementById("emptyMount"),
         toggle18: document.getElementById("toggle18"),
@@ -1496,36 +1466,7 @@
         els.langTrigger.setAttribute("aria-expanded", "false");
       }
 
-      function renderSpotlight(item, t) {
-        const box = createEl("article", "spotlight");
-        if (item.accent) box.style.setProperty("--item-accent", item.accent);
-
-        const img = createEl("img", "spotlight-icon");
-        img.src = item.icon;
-        img.alt = pickText(item.title);
-        img.width = 100;
-        img.height = 100;
-        img.decoding = "async";
-
-        const body = createEl("div", "spotlight-body");
-        const meta = createEl("div", "meta-row");
-        meta.appendChild(createEl("span", "chip chip-featured", t.featured));
-        meta.appendChild(createEl("span", "chip", pickText(item.genre)));
-        meta.appendChild(createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t)));
-
-        const h2 = createEl("h2", "", pickText(item.title));
-        const pitch = createEl("p", "pitch", pickText(item.pitch));
-        const tagsWrap = createEl("div", "tags");
-        (pickText(item.highlights) || []).forEach((tg) => tagsWrap.appendChild(createEl("span", "tag", tg)));
-        const actions = createEl("div", "action-row");
-        actions.appendChild(buildCta(item, t));
-
-        body.append(meta, h2, pitch, tagsWrap, actions);
-        box.append(img, body);
-        return box;
-      }
-
-      function renderCard(item, t) {
+      function renderCard(item, t, idx) {
         const card = createEl("article", "card");
         if (item.accent) card.style.setProperty("--item-accent", item.accent);
 
@@ -1533,22 +1474,38 @@
         const img = createEl("img", "card-icon");
         img.src = item.icon;
         img.alt = pickText(item.title);
-        img.width = 64;
-        img.height = 64;
-        img.loading = "lazy";
+        img.width = 76;
+        img.height = 76;
         img.decoding = "async";
+        if (idx >= 2) img.loading = "lazy";
 
         const titleWrap = createEl("div", "card-title-wrap");
-        titleWrap.appendChild(createEl("h3", "", pickText(item.title)));
-        titleWrap.appendChild(createEl("div", "card-genre", pickText(item.genre)));
+        titleWrap.appendChild(createEl("h2", "", pickText(item.title)));
+
+        const meta = createEl("div", "meta-row");
+        if (item.featured && item.status === "live") {
+          meta.appendChild(createEl("span", "chip chip-featured", t.featured));
+        }
+        meta.appendChild(createEl("span", "chip", pickText(item.genre)));
+        meta.appendChild(createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t)));
+        titleWrap.appendChild(meta);
         head.append(img, titleWrap);
 
         const pitch = createEl("p", "pitch", pickText(item.pitch));
-        const foot = createEl("div", "card-foot");
-        const badge = createEl("span", item.minRating >= 18 ? "chip chip-rating-18" : "chip chip-rating", ratingLabel(item.minRating || 0, t));
-        foot.append(badge, buildCta(item, t));
+        const parts = [head, pitch];
 
-        card.append(head, pitch, foot);
+        const highlights = pickText(item.highlights);
+        if (Array.isArray(highlights) && highlights.length > 0) {
+          const tagsWrap = createEl("div", "tags");
+          highlights.forEach((tg) => tagsWrap.appendChild(createEl("span", "tag", tg)));
+          parts.push(tagsWrap);
+        }
+
+        const foot = createEl("div", "card-foot");
+        foot.appendChild(buildCta(item, t));
+        parts.push(foot);
+
+        card.append(...parts);
         return card;
       }
 
@@ -1598,12 +1555,11 @@
         els.pageDesc.textContent = isApps ? t.appsDesc : t.gamesDesc;
 
         const list = isApps ? apps : games;
-        els.spotlightMount.innerHTML = "";
         els.gridMount.innerHTML = "";
         els.emptyMount.innerHTML = "";
 
         if (list.length === 0) {
-          els.gridHeading.hidden = true;
+          els.gridMount.classList.remove("is-single");
           els.emptyMount.hidden = false;
           els.emptyMount.appendChild(createEl("p", "", t.emptyMsg));
           const sw = createEl("button", "toggle-18", t.emptyAction);
@@ -1615,19 +1571,8 @@
           els.emptyMount.appendChild(sw);
         } else {
           els.emptyMount.hidden = true;
-          const spotlightIdx = Math.max(0, list.findIndex((i) => i.featured && i.status === "live"));
-          const primaryIdx = spotlightIdx >= 0 ? spotlightIdx : 0;
-          const featuredItem = list[primaryIdx];
-          const rest = list.filter((_, idx) => idx !== primaryIdx);
-
-          els.spotlightMount.appendChild(renderSpotlight(featuredItem, t));
-          if (rest.length > 0) {
-            els.gridHeading.hidden = false;
-            els.gridHeading.textContent = isApps ? t.moreApps : t.moreGames;
-            rest.forEach((item) => els.gridMount.appendChild(renderCard(item, t)));
-          } else {
-            els.gridHeading.hidden = true;
-          }
+          els.gridMount.classList.toggle("is-single", list.length === 1);
+          list.forEach((item, idx) => els.gridMount.appendChild(renderCard(item, t, idx)));
         }
 
         const has18Items = [...(state.data.games || []), ...(state.data.apps || [])].some((i) => (i.minRating || 0) >= 18);
