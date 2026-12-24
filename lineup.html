@@ -670,6 +670,8 @@
     .card .tags {
       position: relative;
       z-index: 1;
+      margin-top: auto;
+      padding-top: 2px;
     }
 
     .card-foot {
@@ -677,6 +679,11 @@
       z-index: 1;
       margin-top: auto;
       padding-top: 4px;
+    }
+
+    .card .tags + .card-foot {
+      margin-top: 0;
+      padding-top: 0;
     }
 
     .card-foot .cta-live,
