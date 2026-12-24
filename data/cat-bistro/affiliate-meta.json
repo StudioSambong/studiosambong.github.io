@@ -1,12 +1,12 @@
 {
-  "version": "20261224-5d6147df",
-  "updated_at": "2026-12-24T11:26:03.332Z",
-  "sha256": "5d6147dfbe1ab9588b364769299c6f6e2af7d15daf14011fd10969fd4ab504cb",
+  "version": "20261224-49624901",
+  "updated_at": "2026-12-24T11:38:56.175Z",
+  "sha256": "49624901bea0830a6bf743f3037839a72f47a389f56b9003f7d995f8724ac123",
   "recipes_count": 320,
-  "tracked_links": 934,
-  "untracked_links": 341,
-  "raw_bytes": 321608,
-  "gzip_bytes": 31923,
+  "tracked_links": 1006,
+  "untracked_links": 269,
+  "raw_bytes": 318545,
+  "gzip_bytes": 31614,
   "data_url": "https://studiosambong.com/data/cat-bistro/recipes_affiliate.min.json",
   "disclosure_text": "이 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 }
