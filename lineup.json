@@ -11,7 +11,7 @@
       "icon": "./assets/lineup/noejul.webp",
       "status": "live",
       "featured": true,
-      "minRating": 12,
+      "minRating": 0,
       "accent": "#f5c451",
       "title": {
         "ko": "뇌절디펜스",
@@ -44,14 +44,46 @@
         "pt-BR": "Funda heróis em pixel, crie reações explosivas em cadeia e vença ondas infinitas."
       },
       "highlights": {
-        "ko": ["머지 합성", "방치 성장", "픽셀 액션"],
-        "en": ["Merge Combo", "Idle Growth", "Pixel Action"],
-        "ja": ["合成コンボ", "放置育成", "ピクセル"],
-        "zh-TW": ["合成連擊", "放置成長", "像素風格"],
-        "de": ["Merge-Kombo", "Idle-Fortschritt", "Pixel-Action"],
-        "fr": ["Combo Fusion", "Croissance Idle", "Action Pixel"],
-        "es": ["Combo Merge", "Progreso Idle", "Acción Píxel"],
-        "pt-BR": ["Combo Merge", "Progresso Idle", "Ação Pixel"]
+        "ko": [
+          "머지 합성",
+          "방치 성장",
+          "픽셀 액션"
+        ],
+        "en": [
+          "Merge Combo",
+          "Idle Growth",
+          "Pixel Action"
+        ],
+        "ja": [
+          "合成コンボ",
+          "放置育成",
+          "ピクセル"
+        ],
+        "zh-TW": [
+          "合成連擊",
+          "放置成長",
+          "像素風格"
+        ],
+        "de": [
+          "Merge-Kombo",
+          "Idle-Fortschritt",
+          "Pixel-Action"
+        ],
+        "fr": [
+          "Combo Fusion",
+          "Croissance Idle",
+          "Action Pixel"
+        ],
+        "es": [
+          "Combo Merge",
+          "Progreso Idle",
+          "Acción Píxel"
+        ],
+        "pt-BR": [
+          "Combo Merge",
+          "Progresso Idle",
+          "Ação Pixel"
+        ]
       },
       "dailyReward": {
         "scheme": "noejuldefense://studio-daily",
@@ -115,14 +147,46 @@
         "pt-BR": "Física de pinball com tiro roguelike! Lance esferas e destrua firewalls neon."
       },
       "highlights": {
-        "ko": ["핀볼 물리", "로그라이크 증강", "포탑 디펜스"],
-        "en": ["Pinball Physics", "Roguelike Builds", "Turret Defense"],
-        "ja": ["ピンボール物理", "ローグライク", "砲台防衛"],
-        "zh-TW": ["彈珠物理", "Roguelike 構築", "砲塔防禦"],
-        "de": ["Flipper-Physik", "Roguelike-Builds", "Turm-Defense"],
-        "fr": ["Physique Flipper", "Builds Roguelike", "Défense Tourelle"],
-        "es": ["Física Pinball", "Builds Roguelike", "Defensa Torreta"],
-        "pt-BR": ["Física Pinball", "Builds Roguelike", "Defesa de Torre"]
+        "ko": [
+          "핀볼 물리",
+          "로그라이크 증강",
+          "포탑 디펜스"
+        ],
+        "en": [
+          "Pinball Physics",
+          "Roguelike Builds",
+          "Turret Defense"
+        ],
+        "ja": [
+          "ピンボール物理",
+          "ローグライク",
+          "砲台防衛"
+        ],
+        "zh-TW": [
+          "彈珠物理",
+          "Roguelike 構築",
+          "砲塔防禦"
+        ],
+        "de": [
+          "Flipper-Physik",
+          "Roguelike-Builds",
+          "Turm-Defense"
+        ],
+        "fr": [
+          "Physique Flipper",
+          "Builds Roguelike",
+          "Défense Tourelle"
+        ],
+        "es": [
+          "Física Pinball",
+          "Builds Roguelike",
+          "Defensa Torreta"
+        ],
+        "pt-BR": [
+          "Física Pinball",
+          "Builds Roguelike",
+          "Defesa de Torre"
+        ]
       },
       "dailyReward": {
         "scheme": "neondrop://studio-daily",
@@ -187,14 +251,46 @@
         "pt-BR": "Detecta e registra automaticamente ruídos noturnos em segundo plano enquanto você dorme."
       },
       "highlights": {
-        "ko": ["자동 녹음 감지", "타임라인 리포트", "저전력 설계"],
-        "en": ["Auto Trigger", "Timeline Log", "Battery Safe"],
-        "ja": ["自動検知録音", "タイムライン", "省電力設計"],
-        "zh-TW": ["自動觸發錄音", "時間軸報表", "省電設計"],
-        "de": ["Auto-Aufnahme", "Zeitachsen-Log", "Akkuschonend"],
-        "fr": ["Déclenchement auto", "Journal chronologique", "Éco-batterie"],
-        "es": ["Grabación auto", "Registro temporal", "Bajo consumo"],
-        "pt-BR": ["Gravação auto", "Linha do tempo", "Baixo consumo"]
+        "ko": [
+          "자동 녹음 감지",
+          "타임라인 리포트",
+          "저전력 설계"
+        ],
+        "en": [
+          "Auto Trigger",
+          "Timeline Log",
+          "Battery Safe"
+        ],
+        "ja": [
+          "自動検知録音",
+          "タイムライン",
+          "省電力設計"
+        ],
+        "zh-TW": [
+          "自動觸發錄音",
+          "時間軸報表",
+          "省電設計"
+        ],
+        "de": [
+          "Auto-Aufnahme",
+          "Zeitachsen-Log",
+          "Akkuschonend"
+        ],
+        "fr": [
+          "Déclenchement auto",
+          "Journal chronologique",
+          "Éco-batterie"
+        ],
+        "es": [
+          "Grabación auto",
+          "Registro temporal",
+          "Bajo consumo"
+        ],
+        "pt-BR": [
+          "Gravação auto",
+          "Linha do tempo",
+          "Baixo consumo"
+        ]
       },
       "dailyReward": {
         "scheme": "dawnsoundguard://studio-daily",
