@@ -1337,6 +1337,27 @@
         }
       }
 
+      function triggerDailyClaim(caller) {
+        if (!dailySession || !caller || !caller.dailyReward) return false;
+        const deepLink = buildDeepLink(caller);
+        if (!deepLink) return false;
+        try {
+          if (window.opener && typeof window.opener.postMessage === "function") {
+            window.opener.postMessage({
+              type: "ssb_studio_daily_claim",
+              from: caller.slug,
+              nonce: dailySession.nonce,
+              day: dailySession.day
+            }, "*");
+          }
+        } catch (_) {}
+        dailySession.requested = true;
+        dailySession.claimed = false;
+        renderDailyReward(I18N[state.lang] || I18N.ko);
+        window.location.href = deepLink;
+        return true;
+      }
+
       function renderDailyReward(t) {
         stopCountdown();
         els.dailyRewardMount.innerHTML = "";
@@ -1393,24 +1414,7 @@
         const actions = createEl("div", "daily-actions");
         const deepLink = buildDeepLink(caller);
 
-        const triggerClaim = () => {
-          try {
-            if (window.opener && typeof window.opener.postMessage === "function") {
-              window.opener.postMessage({
-                type: "ssb_studio_daily_claim",
-                from: caller.slug,
-                nonce: dailySession.nonce,
-                day: dailySession.day
-              }, "*");
-            }
-          } catch (_) {}
-          dailySession.requested = true;
-          dailySession.claimed = false;
-          renderDailyReward(I18N[state.lang] || I18N.ko);
-          if (deepLink) {
-            window.location.href = deepLink;
-          }
-        };
+        const triggerClaim = () => triggerDailyClaim(caller);
 
         if (isClaimed) {
           actions.appendChild(createEl("div", "daily-done-pill", `✓ ${t.dailyDoneChip}`));
@@ -1603,12 +1607,8 @@
       if (els.returnAppBtn) {
         els.returnAppBtn.addEventListener("click", () => {
           const caller = findCallerItem();
-          if (dailySession && dailySession.requested && !dailySession.claimed && caller) {
-            const dl = buildDeepLink(caller);
-            if (dl) {
-              window.location.href = dl;
-              return;
-            }
+          if (dailySession && !dailySession.claimed && caller && caller.dailyReward && caller.dailyReward.scheme) {
+            if (triggerDailyClaim(caller)) return;
           }
           if (caller && caller.dailyReward && caller.dailyReward.scheme) {
             window.location.href = `${caller.dailyReward.scheme}?action=return&from=${encodeURIComponent(caller.slug)}`;
