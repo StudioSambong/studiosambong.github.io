@@ -192,14 +192,14 @@
         "scheme": "neondrop://studio-daily",
         "emoji": "🔷",
         "amount": {
-          "ko": "코어 파편 +15",
-          "en": "+15 Core Shards",
-          "ja": "コア破片 +15",
-          "zh-TW": "核心碎片 +15",
-          "de": "+15 Kernsplitter",
-          "fr": "+15 Éclats de cœur",
-          "es": "+15 Fragmentos",
-          "pt-BR": "+15 Fragmentos"
+          "ko": "코어 파편 +15 (첫 방문 +65)",
+          "en": "+15 Core Shards (1st Visit +65)",
+          "ja": "コア破片 +15 (初回 +65)",
+          "zh-TW": "核心碎片 +15 (首次 +65)",
+          "de": "+15 Splitter (1. Besuch +65)",
+          "fr": "+15 Éclats (1re visite +65)",
+          "es": "+15 Fragmentos (1.ª visita +65)",
+          "pt-BR": "+15 Fragmentos (1ª visita +65)"
         }
       },
       "support": {
