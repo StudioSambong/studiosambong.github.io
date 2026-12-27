@@ -1,291 +1,470 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" style="background:#0c071c;">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>뇌절디펜스 | Noejul Defense — 2→2048 보석 세공 머지 디펜스</title>
-  <meta name="description" content="친구 초대로 지금 합류하면 💎150 + 🪙1,000 보너스! 2부터 2048까지 보석을 세공해 몰려오는 몬스터를 막아내는 전략 머지 디펜스." />
-  <meta name="theme-color" content="#140c2c" />
+  <title>뇌절디펜스 — 친구 초대 선물 💎150 + 🪙1,000</title>
+  <meta name="description" content="2→4→8→2048 보석 세공 &amp; 6원소 시너지 디펜스! 친구 초대 보너스와 함께 바로 시작하세요." />
+  <meta name="theme-color" content="#0c071c" />
   <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="뇌절디펜스 | Noejul Defense" />
-  <meta property="og:title" content="뇌절디펜스 — 지금 설치하고 💎150 + 🪙1,000 받기!" />
-  <meta property="og:description" content="2→4→8→2048 보석 세공 & 6원소 시너지 디펜스! 친구 초대 보너스와 함께 바로 시작하세요." />
-  <meta property="og:url" content="https://studiosambong.com/i/noejul.html" />
-  <meta property="og:image" content="https://studiosambong.com/assets/noejul_share_og.png" />
-  <meta property="og:image:secure_url" content="https://studiosambong.com/assets/noejul_share_og.png" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:site_name" content="뇌절디펜스" />
+  <meta property="og:title" content="💎 뇌절디펜스 — 지금 설치하고 다이아 150 받기!" />
+  <meta property="og:description" content="2→4→8→2048 보석 세공 &amp; 6원소 시너지 디펜스! 친구 초대 보너스와 함께 바로 시작하세요." />
+  <meta property="og:url" content="https://studiosambong.com/i/noejul" />
+  <meta property="og:image" content="https://studiosambong.com/assets/noejul_share_og_ko.jpg" />
+  <meta property="og:image:secure_url" content="https://studiosambong.com/assets/noejul_share_og_ko.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="뇌절디펜스 — 2→2048 보석 세공 머지 디펜스" />
-  <meta name="twitter:description" content="Google Play 무료 설치하고 친구 초대 💎150 보너스를 받으세요!" />
-  <meta name="twitter:image" content="https://studiosambong.com/assets/noejul_share_og.png" />
+  <meta name="twitter:title" content="💎 뇌절디펜스 — 지금 설치하고 다이아 150 받기!" />
+  <meta name="twitter:description" content="2→4→8→2048 보석 세공 &amp; 6원소 시너지 디펜스! 친구 초대 보너스와 함께 바로 시작하세요." />
+  <meta name="twitter:image" content="https://studiosambong.com/assets/noejul_share_og_ko.jpg" />
 
   <style>
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #0c071c !important; color: #f8fafc; }
     body {
-      margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
+      background: radial-gradient(circle at top, #271559 0%, #120928 55%, #090d1f 100%) !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
-      background: radial-gradient(circle at top, #271559 0%, #120928 55%, #090d1f 100%);
-      color: #f8fafc;
     }
     .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(20, 14, 46, 0.94);
-      border: 2px solid rgba(255, 214, 70, 0.55);
+      width: min(440px, 100%);
+      background: rgba(20, 14, 46, 0.96);
+      border: 2px solid rgba(255, 214, 70, 0.65);
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      box-shadow: 0 0 40px rgba(168, 85, 247, 0.22), 0 24px 60px rgba(0, 0, 0, 0.78);
     }
     .hero-img {
       display: block;
       width: 100%;
       aspect-ratio: 1200 / 630;
       object-fit: cover;
+      background: #140c2c;
       border-bottom: 2px solid rgba(255, 214, 70, 0.35);
     }
-    .body {
-      padding: 20px 20px 22px;
-      text-align: center;
-    }
-    .pill {
-      display: inline-block;
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 12.5px;
+    .body { padding: 18px 20px 22px; }
+    .eyebrow {
+      font-size: 11.5px;
       font-weight: 800;
-      background: linear-gradient(90deg, #5b21b6, #be185d);
-      border: 1px solid rgba(253, 224, 71, 0.7);
-      color: #fef08a;
+      letter-spacing: 0.14em;
+      color: #5ef2ff;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #ffe46b; line-height: 1.3; }
+    p { margin: 0 0 12px; color: #cbd5e1; font-size: 14px; line-height: 1.52; }
+    .gift-badge {
+      display: inline-block;
       margin-bottom: 10px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(190, 24, 93, 0.24);
+      border: 1.5px solid #f472b6;
+      color: #fbcfe8;
+      font-weight: 800;
+      font-size: 13px;
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 24px;
-      line-height: 1.25;
-      color: #ffe46b;
+    .env-pill {
+      display: none;
+      margin: 0 auto 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 700;
     }
-    .sub {
-      margin: 0 0 14px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #cbd5e1;
+    .code-pill {
+      display: inline-block;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: #080d22;
+      border: 1.5px solid #38bdf8;
+      color: #67e8f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
+      cursor: pointer;
     }
-    .ref-box {
+    .qr-wrap {
       display: none;
       margin: 0 auto 14px;
-      padding: 9px 14px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px dashed rgba(94, 242, 255, 0.55);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #67e8f9;
+      padding: 12px;
+      width: fit-content;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
     }
-    .ref-box.show { display: block; }
-    .btn {
+    .qr-wrap svg { display: block; }
+    .qr-cap {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .btns { display: flex; flex-direction: column; gap: 9px; }
+    a.btn, button.btn {
       display: block;
       width: 100%;
-      padding: 15px 16px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 800;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: none;
       text-decoration: none;
-      transition: transform 0.12s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, #22c55e, #059669);
-      color: #ffffff;
-      border: 2px solid #a7f3d0;
-      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.35);
-      margin-bottom: 10px;
-    }
-    .btn-secondary {
-      background: rgba(30, 41, 59, 0.9);
-      color: #fde047;
-      border: 1.5px solid rgba(253, 224, 71, 0.45);
+      font-weight: 800;
       font-size: 14.5px;
-      padding: 12px 16px;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .hint {
-      margin: 12px 0 0;
-      font-size: 12px;
-      color: #94a3b8;
-      line-height: 1.45;
+    .btn-primary {
+      background: linear-gradient(135deg, #22c55e 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 185, 129, 0.35);
     }
+    .btn-store {
+      background: #141c38;
+      border: 1.5px solid #facc15 !important;
+      color: #fef08a;
+    }
+    .btn-subtle {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1.5px solid rgba(125, 211, 252, 0.45) !important;
+      color: #e0f2fe;
+      font-size: 13.5px;
+      padding: 11px 14px;
+    }
+    .note { margin-top: 12px; margin-bottom: 0; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="hero-img" src="../assets/noejul_share_og.png" alt="Noejul Defense" />
+    <img class="hero-img" src="https://studiosambong.com/assets/noejul_share_og_ko.jpg" alt="뇌절디펜스" width="1200" height="630" />
     <div class="body">
-      <div id="gift-pill" class="pill">🎁 STARTER GIFT · 💎150 + 🪙1,000</div>
-      <h1 id="hero-title">뇌절디펜스</h1>
-      <p id="hero-sub" class="sub">2 → 4 → 8 → 2048 보석을 세공하고 6원소 시너지로 웨이브를 돌파하세요!</p>
-      <div id="ref-box" class="ref-box"></div>
-      <a id="btn-install" class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.sambong.noejuldefence">📲 Google Play 바로 설치 (💎150 지급)</a>
-      <a id="btn-launch" class="btn btn-secondary" href="noejuldefense://invite">🎮 이미 설치했다면 게임 바로 실행</a>
-      <p id="redirect-hint" class="hint"></p>
+      <div class="eyebrow">NOEJUL DEFENSE · 2→2048 GEM MERGE</div>
+      <h1>💎 친구 초대 선물 도착!</h1>
+      <div class="gift-badge">🎁 다이아 💎150 + 골드 🪙1,000</div>
+      <div class="env-pill" id="env-pill"></div>
+      <p id="main-desc">지금 <b>뇌절디펜스</b>에 접속하면 <b>다이아 150개 + 골드 1,000</b>을 즉시 드립니다!</p>
+      <div class="code-pill" id="invite-code-pill">NOEJUL</div>
+      <div class="qr-wrap" id="qr-wrap"><div id="qr-box"></div><div class="qr-cap" id="qr-cap"></div></div>
+      <div class="btns" id="btn-group">
+        <a class="btn btn-primary" id="btn-open-app" href="https://play.google.com/store/apps/details?id=com.sambong.noejuldefence">🎮 게임 실행 &amp; 선물 받기</a>
+        <a class="btn btn-store" id="btn-open-store" href="https://play.google.com/store/apps/details?id=com.sambong.noejuldefence">📲 Google Play에서 설치하기</a>
+        <a class="btn btn-subtle" id="btn-ext-browser" style="display:none;" href="#">🌐 외부 브라우저(Chrome)로 열기</a>
+        <button type="button" class="btn btn-primary" id="btn-copy-code" style="display:none;">📋 초대코드 복사</button>
+        <button type="button" class="btn btn-store" id="btn-forward" style="display:none;">📤 안드로이드 친구에게 전달하기</button>
+        <button type="button" class="btn btn-subtle" id="btn-copy-link" style="display:none;">🔗 초대 링크 복사</button>
+        <a class="btn btn-subtle" id="btn-more-games" style="display:none;" href="https://studiosambong.com/lineup.html?from=noejul-defense&rating=0&tab=games&lang=ko">🌐 더 많은 게임 보기</a>
+      </div>
+      <p class="note" id="note-lbl">설치 후 첫 실행 시 초대코드가 자동으로 적용됩니다.</p>
     </div>
   </main>
-
   <script>
-  (function () {
-    var I18N = {
-      ko: {
-        pill: "🎁 친구 초대 선물 · 💎150 + 🪙1,000",
-        title: "뇌절디펜스",
-        sub: "2 → 4 → 8 → 2048 보석을 세공하고 6원소 시너지로 웨이브를 돌파하세요!",
-        ref: "초대 코드 자동 적용:",
-        ctaInstall: "📲 Google Play 바로 설치 (💎150 지급)",
-        ctaLaunch: "🎮 이미 설치했다면 게임 바로 실행",
-        hintAuto: "앱이 설치되어 있지 않으면 잠시 후 Google Play로 이동합니다..."
-      },
-      en: {
-        pill: "🎁 Starter Invite Gift · 💎150 + 🪙1,000",
-        title: "Noejul Defense",
-        sub: "Merge 2 → 4 → 8 → 2048 power gems and unleash 6-element synergies!",
-        ref: "Auto-applied Invite Code:",
-        ctaInstall: "📲 Install on Google Play (+💎150)",
-        ctaLaunch: "🎮 Already Installed? Open Game",
-        hintAuto: "Redirecting to Google Play shortly if not installed..."
-      },
-      ja: {
-        pill: "🎁 フレンド招待ギフト · 💎150 + 🪙1,000",
-        title: "脳絶ディフェンス",
-        sub: "2 → 4 → 8 → 2048 の宝石を合成し、6属性シナジーでウェーブを突破しよう！",
-        ref: "招待コード自動適用:",
-        ctaInstall: "📲 Google Play で無料インストール (💎150)",
-        ctaLaunch: "🎮 インストール済みならゲーム起動",
-        hintAuto: "未インストールの場合はまもなくGoogle Playへ移動します..."
-      },
-      "zh-Hant": {
-        pill: "🎁 好友邀請好禮 · 💎150 + 🪙1,000",
-        title: "腦絕塔防",
-        sub: "合成 2 → 4 → 8 → 2048 寶石，發揮 6 大元素共鳴擊退怪潮！",
-        ref: "已自動套用邀請碼:",
-        ctaInstall: "📲 前往 Google Play 免費安裝 (贈💎150)",
-        ctaLaunch: "🎮 已安裝？立即開啟遊戲",
-        hintAuto: "若尚未安裝，即將自動前往 Google Play..."
-      },
-      "zh-Hans": {
-        pill: "🎁 好友邀请好礼 · 💎150 + 🪙1,000",
-        title: "脑绝塔防",
-        sub: "合成 2 → 4 → 8 → 2048 宝石，激活 6 大元素共鸣守卫防线！",
-        ref: "已自动应用邀请码:",
-        ctaInstall: "📲 前往 Google Play 免费安装 (赠💎150)",
-        ctaLaunch: "🎮 已安装？立即启动游戏",
-        hintAuto: "如未安装，即将自动跳转至 Google Play..."
-      },
-      "pt-BR": {
-        pill: "🎁 Presente de Convite · 💎150 + 🪙1.000",
-        title: "Noejul Defense",
-        sub: "Funda gemas 2 → 4 → 8 → 2048 e domine com sinergias de 6 elementos!",
-        ref: "Código de convite aplicado:",
-        ctaInstall: "📲 Instalar no Google Play (+💎150)",
-        ctaLaunch: "🎮 Já instalou? Abrir Jogo",
-        hintAuto: "Redirecionando para o Google Play se o jogo não estiver instalado..."
-      },
-      es: {
-        pill: "🎁 Regalo de Invitación · 💎150 + 🪙1,000",
-        title: "Noejul Defense",
-        sub: "¡Fusiona gemas 2 → 4 → 8 → 2048 y desata sinergias de 6 elementos!",
-        ref: "Código aplicado automáticamente:",
-        ctaInstall: "📲 Instalar en Google Play (+💎150)",
-        ctaLaunch: "🎮 ¿Ya lo tienes? Abrir Juego",
-        hintAuto: "Redirigiendo a Google Play si no está instalado..."
-      },
-      id: {
-        pill: "🎁 Hadiah Undangan · 💎150 + 🪙1.000",
-        title: "Noejul Defense",
-        sub: "Gabungkan permata 2 → 4 → 8 → 2048 dan aktifkan sinergi 6 elemen!",
-        ref: "Kode undangan diterapkan:",
-        ctaInstall: "📲 Pasang di Google Play (+💎150)",
-        ctaLaunch: "🎮 Sudah terpasang? Buka Game",
-        hintAuto: "Mengalihkan ke Google Play jika game belum terpasang..."
-      },
-      vi: {
-        pill: "🎁 Quà Mời Bạn · 💎150 + 🪙1,000",
-        title: "Noejul Defense",
-        sub: "Ghép ngọc 2 → 4 → 8 → 2048 và kích hoạt cộng hưởng 6 nguyên tố!",
-        ref: "Mã mời tự động áp dụng:",
-        ctaInstall: "📲 Cài đặt trên Google Play (+💎150)",
-        ctaLaunch: "🎮 Đã cài đặt? Mở Game Ngay",
-        hintAuto: "Đang chuyển đến Google Play nếu bạn chưa cài game..."
-      }
-    };
-
-    function pickLocale(raw) {
-      var s = String(raw || "").trim();
-      var low = s.toLowerCase();
-      if (low.indexOf("ko") === 0) return "ko";
-      if (low.indexOf("ja") === 0) return "ja";
-      if (low.indexOf("pt") === 0) return "pt-BR";
-      if (low.indexOf("es") === 0) return "es";
-      if (low.indexOf("id") === 0 || low.indexOf("in") === 0) return "id";
-      if (low.indexOf("vi") === 0) return "vi";
-      if (low.indexOf("zh-hant") === 0 || low.indexOf("zh-tw") === 0 || low.indexOf("zh-hk") === 0) return "zh-Hant";
-      if (low.indexOf("zh") === 0) return "zh-Hans";
-      return "en";
+  
+  var QR = (function () {
+    var EXP = new Array(512), LOG = new Array(256);
+    var x = 1, i;
+    for (i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x <<= 1; if (x & 256) x ^= 285;
     }
-
-    var params = new URLSearchParams(window.location.search || "");
-    var rawCode = String(params.get("ref") || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
-    var lang = pickLocale(params.get("lang") || navigator.language || "ko");
-    var t = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
-
-    document.getElementById("gift-pill").textContent = t.pill;
-    document.getElementById("hero-title").textContent = t.title;
-    document.getElementById("hero-sub").textContent = t.sub;
-    document.getElementById("btn-install").textContent = t.ctaInstall;
-    document.getElementById("btn-launch").textContent = t.ctaLaunch;
-
-    var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence";
-    var deepUrl = "noejuldefense://invite";
-    if (rawCode) {
-      playUrl += "&referrer=" + encodeURIComponent("ref=" + rawCode);
-      deepUrl += "?ref=" + encodeURIComponent(rawCode);
-      var refEl = document.getElementById("ref-box");
-      refEl.textContent = t.ref + " " + rawCode;
-      refEl.classList.add("show");
-    }
-
-    document.getElementById("btn-install").href = playUrl;
-    document.getElementById("btn-launch").href = deepUrl;
-
-    var isAndroid = /Android/i.test(navigator.userAgent || "");
-    if (isAndroid && rawCode && params.get("noauto") !== "1") {
-      document.getElementById("redirect-hint").textContent = t.hintAuto;
-      var cancelled = false;
-      function cancelAuto() { cancelled = true; }
-      document.addEventListener("visibilitychange", function () {
-        if (document.hidden) cancelAuto();
-      });
-      window.addEventListener("pagehide", cancelAuto);
-      window.addEventListener("blur", cancelAuto);
-      try {
-        var ifr = document.createElement("iframe");
-        ifr.style.display = "none";
-        ifr.src = deepUrl;
-        document.body.appendChild(ifr);
-      } catch (_) {}
-      setTimeout(function () {
-        if (!cancelled && document.visibilityState === "visible") {
-          window.location.href = playUrl;
+    for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function rsGen(ecLen) {
+      var g = [1], i, j, ng;
+      for (i = 0; i < ecLen; i++) {
+        ng = new Array(g.length + 1);
+        for (j = 0; j < ng.length; j++) ng[j] = 0;
+        for (j = 0; j < g.length; j++) {
+          ng[j] ^= g[j];
+          ng[j + 1] ^= gmul(g[j], EXP[i]);
         }
-      }, 900);
+        g = ng;
+      }
+      return g;
     }
+    function rsEncode(data, ecLen) {
+      var gen = rsGen(ecLen), res = new Array(ecLen), i, j, factor;
+      for (i = 0; i < ecLen; i++) res[i] = 0;
+      for (i = 0; i < data.length; i++) {
+        factor = data[i] ^ res[0];
+        res.shift(); res.push(0);
+        if (factor !== 0) {
+          for (j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], factor);
+        }
+      }
+      return res;
+    }
+    var VERS = [
+      null,
+      [19, 7, 1, []],
+      [34, 10, 1, [6, 18]],
+      [55, 15, 1, [6, 22]],
+      [80, 20, 1, [6, 26]],
+      [108, 26, 1, [6, 30]],
+      [136, 18, 2, [6, 34]]
+    ];
+    function utf8Bytes(s) {
+      var out = [], k, c;
+      for (k = 0; k < s.length; k++) {
+        c = s.charCodeAt(k);
+        if (c < 128) out.push(c);
+        else if (c < 2048) { out.push(192 | (c >> 6)); out.push(128 | (c & 63)); }
+        else { out.push(224 | (c >> 12)); out.push(128 | ((c >> 6) & 63)); out.push(128 | (c & 63)); }
+      }
+      return out;
+    }
+    function encode(text) {
+      var bytes = utf8Bytes(text), ver = 0, v;
+      for (v = 1; v <= 6; v++) {
+        if (bytes.length + 2 <= VERS[v][0]) { ver = v; break; }
+      }
+      if (!ver) return null;
+      var spec = VERS[ver], totalData = spec[0], ecLen = spec[1], blocks = spec[2], align = spec[3];
+      var bits = [], i, b, p;
+      function pushBits(val, len) { for (b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); }
+      pushBits(4, 4);
+      pushBits(bytes.length, 8);
+      for (i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+      var maxBits = totalData * 8;
+      for (i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var dataCW = [];
+      for (i = 0; i < bits.length; i += 8) {
+        var cw = 0;
+        for (b = 0; b < 8; b++) cw = (cw << 1) | bits[i + b];
+        dataCW.push(cw);
+      }
+      var pads = [236, 17], pi = 0;
+      while (dataCW.length < totalData) { dataCW.push(pads[pi & 1]); pi++; }
+      var cwList = [], ecList = [], blkSz = Math.floor(totalData / blocks), blkData, ec;
+      for (i = 0; i < blocks; i++) {
+        blkData = dataCW.slice(i * blkSz, (i + 1) * blkSz);
+        ec = rsEncode(blkData, ecLen);
+        cwList.push(blkData); ecList.push(ec);
+      }
+      var stream = [];
+      for (i = 0; i < blkSz; i++) for (b = 0; b < blocks; b++) stream.push(cwList[b][i]);
+      for (i = 0; i < ecLen; i++) for (b = 0; b < blocks; b++) stream.push(ecList[b][i]);
+      var streamBits = [];
+      for (i = 0; i < stream.length; i++) for (b = 7; b >= 0; b--) streamBits.push((stream[i] >> b) & 1);
+      var sz = 17 + ver * 4, m = [], resv = [], r, c;
+      for (r = 0; r < sz; r++) { m.push(new Array(sz)); resv.push(new Array(sz)); for (c = 0; c < sz; c++) { m[r][c] = 0; resv[r][c] = 0; } }
+      function setMod(rr, cc, val, lock) { if (rr >= 0 && rr < sz && cc >= 0 && cc < sz) { m[rr][cc] = val ? 1 : 0; if (lock) resv[rr][cc] = 1; } }
+      function finder(r0, c0) {
+        for (r = -1; r <= 7; r++) for (c = -1; c <= 7; c++) {
+          var inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          var dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setMod(r0 + r, c0 + c, dark, true);
+        }
+      }
+      finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+      if (align.length) {
+        for (var ai = 0; ai < align.length; ai++) for (var aj = 0; aj < align.length; aj++) {
+          var ar = align[ai], ac = align[aj];
+          if ((ar === 6 && ac === 6) || (ar === 6 && ac === sz - 7) || (ar === sz - 7 && ac === 6)) continue;
+          for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) {
+            setMod(ar + r, ac + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0), true);
+          }
+        }
+      }
+      for (i = 8; i < sz - 8; i++) { setMod(6, i, (i & 1) === 0, true); setMod(i, 6, (i & 1) === 0, true); }
+      setMod(sz - 8, 8, 1, true);
+      for (i = 0; i < 9; i++) { if (i !== 6) { resv[8][i] = 1; resv[i][8] = 1; } }
+      for (i = 0; i < 8; i++) { resv[8][sz - 1 - i] = 1; resv[sz - 1 - i][8] = 1; }
+      var bi = 0, dir = -1, col = sz - 1;
+      while (col > 0) {
+        if (col === 6) col--;
+        for (p = 0; p < sz; p++) {
+          var row = (dir === -1) ? (sz - 1 - p) : p;
+          for (var dx = 0; dx < 2; dx++) {
+            var cc = col - dx;
+            if (!resv[row][cc]) {
+              var bit = bi < streamBits.length ? streamBits[bi++] : 0;
+              if (((row + cc) & 1) === 0) bit ^= 1;
+              m[row][cc] = bit;
+            }
+          }
+        }
+        dir = -dir; col -= 2;
+      }
+      var fmt = 0x77C4;
+      var fmtPts1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      var fmtPts2 = [[sz-1,8],[sz-2,8],[sz-3,8],[sz-4,8],[sz-5,8],[sz-6,8],[sz-7,8],[8,sz-8],[8,sz-7],[8,sz-6],[8,sz-5],[8,sz-4],[8,sz-3],[8,sz-2],[8,sz-1]];
+      for (i = 0; i < 15; i++) {
+        var fbit = (fmt >> (14 - i)) & 1;
+        m[fmtPts1[i][0]][fmtPts1[i][1]] = fbit;
+        m[fmtPts2[i][0]][fmtPts2[i][1]] = fbit;
+      }
+      return { size: sz, matrix: m };
+    }
+    function toSvg(text, px) {
+      var q = encode(text);
+      if (!q) return "";
+      var sz = q.size, m = q.matrix, quiet = 4, total = sz + quiet * 2, d = "", r, c;
+      for (r = 0; r < sz; r++) {
+        for (c = 0; c < sz; c++) {
+          if (m[r][c]) d += "M" + (c + quiet) + "," + (r + quiet) + "h1v1h-1z";
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges"><rect width="' + total + '" height="' + total + '" fill="#ffffff"/><path d="' + d + '" fill="#050816"/></svg>';
+    }
+    return { encode: encode, toSvg: toSvg };
+  })();
+
+  (function () {
+    try {
+      var SLUG = "ko";
+      var C = {"open":"🎮 게임 실행 & 선물 받기","store":"📲 Google Play에서 설치하기","ext":"🌐 외부 브라우저(Chrome)로 열기","note_android":"설치 후 첫 실행 시 초대코드가 자동으로 적용됩니다.","ios_pill":"🤖 Android (Google Play) 전용 · iOS 준비 중","ios_desc":"현재 아이폰(iOS)에서는 바로 실행할 수 없습니다.<br>초대코드를 복사하거나 안드로이드 친구에게 전달해 주세요!","copy_code":"📋 초대코드 복사","copy_link":"🔗 초대 링크 복사","copied_code":"✅ 초대코드 복사됨!","copied_link":"✅ 링크 복사됨!","forward":"📤 안드로이드 친구에게 전달하기","more_games":"🌐 더 많은 게임 보기","pc_pill":"📱 모바일(Android) 전용 게임","pc_desc":"스마트폰 카메라로 아래 QR 코드를 스캔하면<br><b>Google Play 설치 + 다이아 💎150</b>이 바로 연결됩니다!","pc_store":"📲 Google Play 웹에서 폰으로 원격 설치","qr_cap":"Android 스마트폰 카메라로 스캔","share_title":"뇌절디펜스 — 친구 초대 선물!","share_text":"뇌절디펜스에서 다이아 150개 받고 같이 하자! 초대코드: "};
+      function getParam(name) {
+        var q = window.location.search || "";
+        if (!q) return "";
+        if (window.URLSearchParams) {
+          try { return new URLSearchParams(q).get(name) || ""; } catch (e) {}
+        }
+        var m = q.match(new RegExp("[?&]" + name + "=([^&]*)"));
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+      }
+      function copyText(txt, btn, doneTxt) {
+        var orig = btn ? btn.textContent : "";
+        function ok() {
+          if (btn) {
+            btn.textContent = doneTxt;
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok, function () { fallbackCopy(txt, ok); });
+        } else {
+          fallbackCopy(txt, ok);
+        }
+      }
+      function fallbackCopy(txt, cb) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (cb) cb();
+        } catch (e) {}
+      }
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Zalo|Messenger/i.test(ua);
+
+      var raw = (getParam("ref") || getParam("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var shareUrl = window.location.href.split("#")[0];
+      var refQuery = raw ? ("?ref=" + encodeURIComponent(raw)) : "";
+      var playRef = raw ? ("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw) : "utm_source=invite";
+      var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence&referrer=" + encodeURIComponent(playRef);
+      var intentPath = raw ? ("invite?ref=" + encodeURIComponent(raw)) : "invite";
+      var intentUrl = "intent://" + intentPath + "#Intent;scheme=noejuldefense;package=com.sambong.noejuldefence;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
+
+      var pill = document.getElementById("invite-code-pill");
+      var envPill = document.getElementById("env-pill");
+      var mainDesc = document.getElementById("main-desc");
+      var btnApp = document.getElementById("btn-open-app");
+      var btnStore = document.getElementById("btn-open-store");
+      var btnExt = document.getElementById("btn-ext-browser");
+      var btnCopyCode = document.getElementById("btn-copy-code");
+      var btnForward = document.getElementById("btn-forward");
+      var btnCopyLink = document.getElementById("btn-copy-link");
+      var btnMoreGames = document.getElementById("btn-more-games");
+      var noteLbl = document.getElementById("note-lbl");
+      var qrWrap = document.getElementById("qr-wrap");
+      var qrBox = document.getElementById("qr-box");
+      var qrCap = document.getElementById("qr-cap");
+
+      if (raw) pill.textContent = raw;
+      else pill.style.display = "none";
+
+      pill.addEventListener("click", function () {
+        if (raw) {
+          var prevTxt = pill.textContent;
+          copyText(raw, null, "");
+          pill.textContent = C.copied_code;
+          setTimeout(function () { pill.textContent = prevTxt; }, 1400);
+        }
+      });
+
+      if (isAndroid) {
+        btnApp.href = intentUrl;
+        btnStore.href = playUrl;
+        if (isInApp) {
+          btnExt.style.display = "block";
+          btnExt.href = isKakao
+            ? ("kakaotalk://web/openExternal?url=" + encodeURIComponent(shareUrl))
+            : ("intent://" + shareUrl.replace(/^https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end");
+        }
+        if (raw && getParam("noauto") !== "1" && !isInApp) {
+          setTimeout(function () { window.location.href = intentUrl; }, 220);
+        }
+      } else if (isIOS) {
+        btnApp.style.display = "none";
+        btnStore.style.display = "none";
+        btnExt.style.display = "none";
+        envPill.style.display = "inline-block";
+        envPill.textContent = C.ios_pill;
+        mainDesc.innerHTML = C.ios_desc;
+        noteLbl.style.display = "none";
+        if (raw) {
+          btnCopyCode.style.display = "block";
+          btnCopyCode.addEventListener("click", function () { copyText(raw, btnCopyCode, C.copied_code); });
+        }
+        btnForward.style.display = "block";
+        btnForward.addEventListener("click", function () {
+          var txt = C.share_text + (raw || "");
+          if (navigator.share) {
+            navigator.share({ title: C.share_title, text: txt, url: shareUrl }).catch(function () {});
+          } else {
+            copyText(shareUrl, btnForward, C.copied_link);
+          }
+        });
+        btnMoreGames.style.display = "block";
+      } else {
+        btnApp.style.display = "none";
+        envPill.style.display = "inline-block";
+        envPill.textContent = C.pc_pill;
+        mainDesc.innerHTML = C.pc_desc;
+        btnStore.href = playUrl;
+        btnStore.textContent = C.pc_store;
+        noteLbl.style.display = "none";
+        var qrUrl = "https://studiosambong.com/i/noejul-" + SLUG + refQuery;
+        var svg = QR.toSvg(qrUrl, 176);
+        if (svg) {
+          qrBox.innerHTML = svg;
+          qrCap.textContent = C.qr_cap;
+          qrWrap.style.display = "block";
+        }
+        if (raw) {
+          btnCopyCode.style.display = "block";
+          btnCopyCode.addEventListener("click", function () { copyText(raw, btnCopyCode, C.copied_code); });
+        }
+        btnCopyLink.style.display = "block";
+        btnCopyLink.addEventListener("click", function () { copyText(shareUrl, btnCopyLink, C.copied_link); });
+      }
+    } catch (e) {}
   })();
   </script>
 </body>
