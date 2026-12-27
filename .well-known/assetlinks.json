@@ -11,5 +11,19 @@
         "8B:5D:EB:E5:AA:84:FF:58:62:5C:E8:80:B3:18:AD:21:86:48:97:02:65:46:51:CF:E8:1E:81:18:8F:DE:43:A7"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sambong.noejuldefence",
+      "sha256_cert_fingerprints": [
+        "56:E4:76:D2:10:97:6E:EF:8A:FC:A0:62:C7:08:7A:70:6D:4A:18:25:8F:65:EA:CD:F2:1C:81:C2:D9:14:3F:A9",
+        "4B:C8:A5:FF:92:C5:6F:53:35:1C:8F:EA:23:57:F9:13:82:67:69:EF:40:04:87:E7:CA:2E:9A:26:6C:69:69:19",
+        "17:C3:CC:A7:69:49:D2:1F:CB:09:3D:B6:60:09:30:63:15:68:28:16:80:FE:E9:17:2A:EB:77:65:1B:F4:B4:75"
+      ]
+    }
   }
 ]

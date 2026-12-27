@@ -24,8 +24,53 @@
   <meta name="twitter:description" content="Funda gemas 2→4→8→2048 e domine com sinergias de 6 elementos! Entre pelo convite e ganhe bônus." />
   <meta name="twitter:image" content="https://studiosambong.com/assets/noejul_share_og_pt-br.jpg" />
 
+  <script>
+  (function () {
+    try {
+      var q = window.location.search || "";
+      if (/[?&]noauto=1(&|$)/.test(q)) return;
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (isIOS) return;
+      var rm = q.match(/[?&](?:ref|code|invite)=([^&]*)/i);
+      var raw = "";
+      if (rm && rm[1]) {
+        try { raw = decodeURIComponent(rm[1].replace(/\+/g, " ")); } catch (e) { raw = rm[1]; }
+        raw = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      }
+      var playRef = raw ? ("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw) : "utm_source=invite";
+      var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence&referrer=" + encodeURIComponent(playRef);
+      var intentPath = raw ? ("invite?ref=" + encodeURIComponent(raw)) : "invite";
+      var intentUrl = "intent://" + intentPath + "#Intent;scheme=noejuldefense;package=com.sambong.noejuldefence;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
+      document.documentElement.classList.add("instant-redirect");
+      if (isAndroid) {
+        window.location.replace(intentUrl);
+        setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            try { window.location.replace(playUrl); } catch (e) {}
+          }
+        }, 1200);
+        setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            document.documentElement.classList.remove("instant-redirect");
+          }
+        }, 2400);
+      } else {
+        window.location.replace(playUrl);
+        setTimeout(function () {
+          if (document.visibilityState === "visible") {
+            document.documentElement.classList.remove("instant-redirect");
+          }
+        }, 2200);
+      }
+    } catch (e) {}
+  })();
+  </script>
+
   <style>
     * { box-sizing: border-box; }
+    html.instant-redirect .card { display: none !important; }
     html, body { margin: 0; padding: 0; background: #0c071c !important; color: #f8fafc; }
     body {
       min-height: 100vh;
@@ -416,9 +461,6 @@
           btnExt.href = isKakao
             ? ("kakaotalk://web/openExternal?url=" + encodeURIComponent(shareUrl))
             : ("intent://" + shareUrl.replace(/^https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end");
-        }
-        if (raw && getParam("noauto") !== "1" && !isInApp) {
-          setTimeout(function () { window.location.href = intentUrl; }, 220);
         }
       } else if (isIOS) {
         btnApp.style.display = "none";
