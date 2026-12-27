@@ -1,0 +1,15 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sambong.neondrop",
+      "sha256_cert_fingerprints": [
+        "E1:34:A8:35:02:74:A7:A5:C0:82:82:77:DE:C3:B4:E0:11:20:86:5B:15:A6:1F:6E:F1:F2:71:4D:99:B2:B0:DC",
+        "8B:5D:EB:E5:AA:84:FF:58:62:5C:E8:80:B3:18:AD:21:86:48:97:02:65:46:51:CF:E8:1E:81:18:8F:DE:43:A7"
+      ]
+    }
+  }
+]
