@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>뇌절디펜스 — 친구가 보낸 다이아 150 + 1,000골드 선물!</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="StudioSambong · 뇌절디펜스" />
+  <meta property="og:title" content="💎 뇌절디펜스 — 친구 초대 선물 도착!" />
+  <meta property="og:description" content="아래 링크로 게임에 입장하면 즉시 다이아 +150 &amp; 골드 +1,000 선물 지급!" />
+  <meta property="og:image" content="https://studiosambong.com/assets/noejul_share_og.png" />
+  <meta property="og:url" content="https://studiosambong.com/i/noejul" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #1b2244 0%, #090c18 65%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+    }
+    .card {
+      width: min(420px, 100%);
+      background: #12182d;
+      border: 2px solid rgba(250, 204, 21, 0.55);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; color: #facc15; }
+    p { margin: 0 0 16px; color: #cbd5e1; font-size: 14.5px; line-height: 1.5; }
+    .code-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #0a0f1f;
+      border: 1.5px solid #38bdf8;
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      margin-bottom: 18px;
+    }
+    .btns { display: flex; flex-direction: column; gap: 10px; }
+    a.btn {
+      display: block;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    a.btn-primary { background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); color: #ffffff; }
+    a.btn-store { background: #1e293b; border: 1.5px solid #38bdf8; color: #e0f2fe; }
+    .note { margin-top: 14px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>💎 친구 초대 선물 도착!</h1>
+    <p>지금 아래 버튼으로 <b>뇌절디펜스</b>에 접속하면<br /><b>다이아 +150 · 골드 +1,000</b>이 우편함으로 즉시 지급됩니다.</p>
+    <div class="code-pill" id="invite-code-pill">NOEJUL</div>
+    <div class="btns">
+      <a class="btn btn-primary" id="btn-open-app" href="noejuldefense://invite">🎮 게임 실행 &amp; 선물 받기</a>
+      <a class="btn btn-store" id="btn-open-store" href="https://play.google.com/store/apps/details?id=com.sambong.noejuldefence">📲 Google Play에서 설치하기</a>
+    </div>
+    <p class="note">설치 후 첫 실행 시 초대코드가 자동으로 적용됩니다.</p>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("ref") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var appBtn = document.getElementById("btn-open-app");
+      var storeBtn = document.getElementById("btn-open-store");
+      var pill = document.getElementById("invite-code-pill");
+      if (raw) {
+        pill.textContent = raw;
+        var deepLink = "noejuldefense://invite?ref=" + encodeURIComponent(raw);
+        var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence&referrer=" + encodeURIComponent("ref=" + raw);
+        appBtn.href = deepLink;
+        storeBtn.href = playUrl;
+        if (/Android/i.test(navigator.userAgent || "")) {
+          setTimeout(function () { window.location.href = deepLink; }, 180);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
