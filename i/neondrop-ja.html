@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" style="background:#050816;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="StudioSambong · ボールブレイカー：ネオンドロップ" />
+  <meta property="og:site_name" content="StudioSambong · Ball Breaker: Neon Drop" />
   <meta property="og:title" content="💎 ボールブレイカー — 友達招待プレゼント到着！" />
   <meta property="og:description" content="このリンクから開くとコア破片 +60を即プレゼント！" />
   <meta property="og:image" content="https://studiosambong.com/assets/neondrop_share_og_ja.jpg" />
@@ -26,15 +26,14 @@
 
   <style>
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #050816 !important; color: #f8fafc; }
     body {
-      margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: radial-gradient(circle at top, #0c1f42 0%, #050816 68%);
-      color: #f8fafc;
+      padding: 18px;
+      background: radial-gradient(circle at top, #0c1f42 0%, #050816 68%) !important;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", "Noto Sans JP", "Noto Sans SC", "Noto Sans TC", sans-serif;
     }
     .card {
@@ -51,22 +50,23 @@
       width: 100%;
       aspect-ratio: 1024 / 500;
       object-fit: cover;
+      background: #081228;
       border-bottom: 2px solid rgba(0, 229, 255, 0.35);
     }
-    .body { padding: 20px 22px 24px; }
+    .body { padding: 18px 20px 22px; }
     .eyebrow {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       letter-spacing: 0.14em;
       color: #ff4fa3;
       margin-bottom: 6px;
     }
-    h1 { margin: 0 0 10px; font-size: 22px; color: #fde047; }
-    p { margin: 0 0 14px; color: #cbd5e1; font-size: 14.5px; line-height: 1.55; }
+    h1 { margin: 0 0 8px; font-size: 21px; color: #fde047; line-height: 1.3; }
+    p { margin: 0 0 12px; color: #cbd5e1; font-size: 14px; line-height: 1.52; }
     .gift-badge {
       display: inline-block;
-      margin-bottom: 12px;
-      padding: 6px 14px;
+      margin-bottom: 10px;
+      padding: 5px 13px;
       border-radius: 999px;
       background: rgba(255, 45, 149, 0.18);
       border: 1.5px solid #ff2d95;
@@ -74,76 +74,396 @@
       font-weight: 800;
       font-size: 13px;
     }
+    .env-pill {
+      display: none;
+      margin: 0 auto 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
     .code-pill {
       display: inline-block;
-      padding: 10px 22px;
+      padding: 9px 20px;
       border-radius: 999px;
       background: #04091a;
       border: 1.5px solid #00e5ff;
       color: #67e8f9;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: 0.12em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+      cursor: pointer;
     }
-    .btns { display: flex; flex-direction: column; gap: 10px; }
-    a.btn {
+    .qr-wrap {
+      display: none;
+      margin: 0 auto 14px;
+      padding: 12px;
+      width: fit-content;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+    .qr-wrap svg { display: block; }
+    .qr-cap {
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .btns { display: flex; flex-direction: column; gap: 9px; }
+    a.btn, button.btn {
       display: block;
-      padding: 13px 16px;
+      width: 100%;
+      padding: 13px 15px;
       border-radius: 12px;
+      border: none;
       text-decoration: none;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14.5px;
+      cursor: pointer;
+      font-family: inherit;
     }
-    a.btn-primary {
+    .btn-primary {
       background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
       color: #ffffff;
       box-shadow: 0 6px 18px rgba(0, 180, 255, 0.35);
     }
-    a.btn-store {
+    .btn-store {
       background: #111c36;
-      border: 1.5px solid #facc15;
+      border: 1.5px solid #facc15 !important;
       color: #fef08a;
     }
-    .note { margin-top: 14px; margin-bottom: 0; font-size: 12px; color: #94a3b8; }
+    .btn-subtle {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1.5px solid rgba(125, 211, 252, 0.45) !important;
+      color: #e0f2fe;
+      font-size: 13.5px;
+      padding: 11px 14px;
+    }
+    .note { margin-top: 12px; margin-bottom: 0; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="hero-img" src="../assets/neondrop_share_og_ja.jpg" alt="Ball Breaker: Neon Drop" width="1024" height="500" />
+    <img class="hero-img" src="https://studiosambong.com/assets/neondrop_share_og_ja.jpg" alt="Ball Breaker: Neon Drop" width="1024" height="500" />
     <div class="body">
       <div class="eyebrow">BALL BREAKER · NEON DROP</div>
       <h1>💎 友達招待プレゼント！</h1>
       <div class="gift-badge">⚡ コア破片 +60</div>
-      <p>下のボタンから <b>Ball Breaker: Neon Drop</b> を開くと <b>コア破片 +60</b> を即ゲット！</p>
+      <div class="env-pill" id="env-pill"></div>
+      <p id="main-desc">下のボタンから <b>Ball Breaker: Neon Drop</b> を開くと <b>コア破片 +60</b> を即ゲット！</p>
       <div class="code-pill" id="invite-code-pill">NEON</div>
-      <div class="btns">
-        <a class="btn btn-primary" id="btn-open-app" href="neondrop://invite">🎮 ゲームを起動して受け取る</a>
+      <div class="qr-wrap" id="qr-wrap"><div id="qr-box"></div><div class="qr-cap" id="qr-cap"></div></div>
+      <div class="btns" id="btn-group">
+        <a class="btn btn-primary" id="btn-open-app" href="https://play.google.com/store/apps/details?id=com.sambong.neondrop">🎮 ゲームを起動して受け取る</a>
         <a class="btn btn-store" id="btn-open-store" href="https://play.google.com/store/apps/details?id=com.sambong.neondrop">📲 Google Playでインストール</a>
+        <a class="btn btn-subtle" id="btn-ext-browser" style="display:none;" href="#">🌐 外部ブラウザで開く</a>
+        <button type="button" class="btn btn-primary" id="btn-copy-code" style="display:none;">📋 招待コードをコピー</button>
+        <button type="button" class="btn btn-store" id="btn-forward" style="display:none;">📤 Androidの友達に送る</button>
+        <button type="button" class="btn btn-subtle" id="btn-copy-link" style="display:none;">🔗 招待リンクをコピー</button>
+        <a class="btn btn-subtle" id="btn-studio" style="display:none;" href="https://studiosambong.com/lineup.html?from=neondrop&rating=0&tab=games&lang=ja">🌐 StudioSambongを見る</a>
       </div>
-      <p class="note">インストール後の初回起動時に招待コードが自動適用されます。</p>
+      <p class="note" id="note-lbl">インストール後の初回起動時に招待コードが自動適用されます。</p>
     </div>
   </main>
   <script>
-    (function () {
-      var params = new URLSearchParams(window.location.search);
-      var raw = (params.get("ref") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
-      var appBtn = document.getElementById("btn-open-app");
-      var storeBtn = document.getElementById("btn-open-store");
-      var pill = document.getElementById("invite-code-pill");
-      if (raw) {
-        pill.textContent = raw;
-        var deepLink = "neondrop://invite?ref=" + encodeURIComponent(raw);
-        var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.neondrop&referrer=" + encodeURIComponent("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw);
-        appBtn.href = deepLink;
-        storeBtn.href = playUrl;
-        if (/Android/i.test(navigator.userAgent || "")) {
-          setTimeout(function () { window.location.href = deepLink; }, 180);
+  
+  var QR = (function () {
+    var EXP = new Array(512), LOG = new Array(256);
+    var x = 1, i;
+    for (i = 0; i < 255; i++) {
+      EXP[i] = x; LOG[x] = i;
+      x <<= 1; if (x & 256) x ^= 285;
+    }
+    for (i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+    function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+    function rsGen(ecLen) {
+      var g = [1], i, j, ng;
+      for (i = 0; i < ecLen; i++) {
+        ng = new Array(g.length + 1);
+        for (j = 0; j < ng.length; j++) ng[j] = 0;
+        for (j = 0; j < g.length; j++) {
+          ng[j] ^= g[j];
+          ng[j + 1] ^= gmul(g[j], EXP[i]);
+        }
+        g = ng;
+      }
+      return g;
+    }
+    function rsEncode(data, ecLen) {
+      var gen = rsGen(ecLen), res = new Array(ecLen), i, j, factor;
+      for (i = 0; i < ecLen; i++) res[i] = 0;
+      for (i = 0; i < data.length; i++) {
+        factor = data[i] ^ res[0];
+        res.shift(); res.push(0);
+        if (factor !== 0) {
+          for (j = 0; j < ecLen; j++) res[j] ^= gmul(gen[j + 1], factor);
         }
       }
-    })();
+      return res;
+    }
+    // Version table for ECC-L: [totalDataCodewords, ecCodewordsPerBlock, numBlocks, alignCenters]
+    var VERS = [
+      null,
+      [19, 7, 1, []],
+      [34, 10, 1, [6, 18]],
+      [55, 15, 1, [6, 22]],
+      [80, 20, 1, [6, 26]],
+      [108, 26, 1, [6, 30]],
+      [136, 18, 2, [6, 34]]
+    ];
+    function utf8Bytes(s) {
+      var out = [], k, c;
+      for (k = 0; k < s.length; k++) {
+        c = s.charCodeAt(k);
+        if (c < 128) out.push(c);
+        else if (c < 2048) { out.push(192 | (c >> 6)); out.push(128 | (c & 63)); }
+        else { out.push(224 | (c >> 12)); out.push(128 | ((c >> 6) & 63)); out.push(128 | (c & 63)); }
+      }
+      return out;
+    }
+    function encode(text) {
+      var bytes = utf8Bytes(text), ver = 0, v;
+      for (v = 1; v <= 6; v++) {
+        if (bytes.length + 2 <= VERS[v][0]) { ver = v; break; }
+      }
+      if (!ver) return null;
+      var spec = VERS[ver], totalData = spec[0], ecLen = spec[1], blocks = spec[2], align = spec[3];
+      var bits = [], i, b, p;
+      function pushBits(val, len) { for (b = len - 1; b >= 0; b--) bits.push((val >> b) & 1); }
+      pushBits(4, 4); // byte mode
+      pushBits(bytes.length, 8);
+      for (i = 0; i < bytes.length; i++) pushBits(bytes[i], 8);
+      var maxBits = totalData * 8;
+      for (i = 0; i < 4 && bits.length < maxBits; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      var dataCW = [];
+      for (i = 0; i < bits.length; i += 8) {
+        var cw = 0;
+        for (b = 0; b < 8; b++) cw = (cw << 1) | bits[i + b];
+        dataCW.push(cw);
+      }
+      var pads = [236, 17], pi = 0;
+      while (dataCW.length < totalData) { dataCW.push(pads[pi & 1]); pi++; }
+      var cwList = [], ecList = [], blkSz = Math.floor(totalData / blocks), blkData, ec;
+      for (i = 0; i < blocks; i++) {
+        blkData = dataCW.slice(i * blkSz, (i + 1) * blkSz);
+        ec = rsEncode(blkData, ecLen);
+        cwList.push(blkData); ecList.push(ec);
+      }
+      var stream = [];
+      for (i = 0; i < blkSz; i++) for (b = 0; b < blocks; b++) stream.push(cwList[b][i]);
+      for (i = 0; i < ecLen; i++) for (b = 0; b < blocks; b++) stream.push(ecList[b][i]);
+      var streamBits = [];
+      for (i = 0; i < stream.length; i++) for (b = 7; b >= 0; b--) streamBits.push((stream[i] >> b) & 1);
+      var sz = 17 + ver * 4, m = [], resv = [], r, c;
+      for (r = 0; r < sz; r++) { m.push(new Array(sz)); resv.push(new Array(sz)); for (c = 0; c < sz; c++) { m[r][c] = 0; resv[r][c] = 0; } }
+      function setMod(rr, cc, val, lock) { if (rr >= 0 && rr < sz && cc >= 0 && cc < sz) { m[rr][cc] = val ? 1 : 0; if (lock) resv[rr][cc] = 1; } }
+      function finder(r0, c0) {
+        for (r = -1; r <= 7; r++) for (c = -1; c <= 7; c++) {
+          var inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          var dark = inBox && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setMod(r0 + r, c0 + c, dark, true);
+        }
+      }
+      finder(0, 0); finder(0, sz - 7); finder(sz - 7, 0);
+      if (align.length) {
+        for (var ai = 0; ai < align.length; ai++) for (var aj = 0; aj < align.length; aj++) {
+          var ar = align[ai], ac = align[aj];
+          if ((ar === 6 && ac === 6) || (ar === 6 && ac === sz - 7) || (ar === sz - 7 && ac === 6)) continue;
+          for (r = -2; r <= 2; r++) for (c = -2; c <= 2; c++) {
+            setMod(ar + r, ac + c, Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0), true);
+          }
+        }
+      }
+      for (i = 8; i < sz - 8; i++) { setMod(6, i, (i & 1) === 0, true); setMod(i, 6, (i & 1) === 0, true); }
+      setMod(sz - 8, 8, 1, true);
+      for (i = 0; i < 9; i++) { if (i !== 6) { resv[8][i] = 1; resv[i][8] = 1; } }
+      for (i = 0; i < 8; i++) { resv[8][sz - 1 - i] = 1; resv[sz - 1 - i][8] = 1; }
+      var bi = 0, dir = -1, col = sz - 1;
+      while (col > 0) {
+        if (col === 6) col--;
+        for (p = 0; p < sz; p++) {
+          var row = (dir === -1) ? (sz - 1 - p) : p;
+          for (var dx = 0; dx < 2; dx++) {
+            var cc = col - dx;
+            if (!resv[row][cc]) {
+              var bit = bi < streamBits.length ? streamBits[bi++] : 0;
+              // Mask pattern 0: (row + col) % 2 === 0
+              if (((row + cc) & 1) === 0) bit ^= 1;
+              m[row][cc] = bit;
+            }
+          }
+        }
+        dir = -dir; col -= 2;
+      }
+      // Format info for ECC-L (01) + Mask 0 (000) => 0x77C4 (MSB first bit 14..0)
+      var fmt = 0x77C4;
+      var fmtPts1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      var fmtPts2 = [[sz-1,8],[sz-2,8],[sz-3,8],[sz-4,8],[sz-5,8],[sz-6,8],[sz-7,8],[8,sz-8],[8,sz-7],[8,sz-6],[8,sz-5],[8,sz-4],[8,sz-3],[8,sz-2],[8,sz-1]];
+      for (i = 0; i < 15; i++) {
+        var fbit = (fmt >> (14 - i)) & 1;
+        m[fmtPts1[i][0]][fmtPts1[i][1]] = fbit;
+        m[fmtPts2[i][0]][fmtPts2[i][1]] = fbit;
+      }
+      return { size: sz, matrix: m };
+    }
+    function toSvg(text, px) {
+      var q = encode(text);
+      if (!q) return "";
+      var sz = q.size, m = q.matrix, quiet = 4, total = sz + quiet * 2, d = "", r, c;
+      for (r = 0; r < sz; r++) {
+        for (c = 0; c < sz; c++) {
+          if (m[r][c]) d += "M" + (c + quiet) + "," + (r + quiet) + "h1v1h-1z";
+        }
+      }
+      return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" width="' + px + '" height="' + px + '" shape-rendering="crispEdges"><rect width="' + total + '" height="' + total + '" fill="#ffffff"/><path d="' + d + '" fill="#050816"/></svg>';
+    }
+    return { encode: encode, toSvg: toSvg };
+  })();
+
+  (function () {
+    try {
+      var C = {"open": "🎮 ゲームを起動して受け取る", "store": "📲 Google Playでインストール", "ext": "🌐 外部ブラウザで開く", "note_android": "インストール後の初回起動時に招待コードが自動適用されます。", "ios_pill": "🤖 Android (Google Play) 専用・iOS準備中", "ios_desc": "現在iPhone/iPadでは直接起動できません。<br>招待コードをコピーするか、Androidのお友達に送ってください！", "copy_code": "📋 招待コードをコピー", "copy_link": "🔗 招待リンクをコピー", "copied_code": "✅ コピーしました！", "copied_link": "✅ リンクをコピーしました！", "forward": "📤 Androidの友達に送る", "studio": "🌐 StudioSambongを見る", "pc_pill": "📱 Androidスマートフォン専用", "pc_desc": "下のQRコードをAndroidスマホのカメラでスキャンすると<br><b>インストール＆コア破片+60</b>にすぐアクセスできます！", "pc_store": "📲 Google Play Webで遠隔インストール", "qr_cap": "Androidスマホのカメラでスキャン", "share_title": "ボールブレイカー — 友達招待プレゼント！", "share_text": "コア破片+60がもらえる招待リンク！コード: "};
+      function getParam(name) {
+        var q = window.location.search || "";
+        if (!q) return "";
+        if (window.URLSearchParams) {
+          try { return new URLSearchParams(q).get(name) || ""; } catch (e) {}
+        }
+        var m = q.match(new RegExp("[?&]" + name + "=([^&]*)"));
+        return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
+      }
+      function copyText(txt, btn, doneTxt) {
+        var orig = btn ? btn.textContent : "";
+        function ok() {
+          if (btn) {
+            btn.textContent = doneTxt;
+            setTimeout(function () { btn.textContent = orig; }, 1800);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(ok, function () { fallbackCopy(txt, ok); });
+        } else {
+          fallbackCopy(txt, ok);
+        }
+      }
+      function fallbackCopy(txt, cb) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = txt;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (cb) cb();
+        } catch (e) {}
+      }
+
+      var ua = navigator.userAgent || "";
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isKakao = /KAKAOTALK/i.test(ua);
+      var isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Zalo|Messenger/i.test(ua);
+
+      var raw = (getParam("ref") || getParam("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var shareUrl = window.location.href.split("#")[0];
+      var refQuery = raw ? ("?ref=" + encodeURIComponent(raw)) : "";
+      var playRef = raw ? ("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw) : "utm_source=invite";
+      var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.neondrop&referrer=" + encodeURIComponent(playRef);
+      var intentPath = raw ? ("invite?ref=" + encodeURIComponent(raw)) : "invite";
+      var intentUrl = "intent://" + intentPath + "#Intent;scheme=neondrop;package=com.sambong.neondrop;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
+
+      var pill = document.getElementById("invite-code-pill");
+      var envPill = document.getElementById("env-pill");
+      var mainDesc = document.getElementById("main-desc");
+      var btnApp = document.getElementById("btn-open-app");
+      var btnStore = document.getElementById("btn-open-store");
+      var btnExt = document.getElementById("btn-ext-browser");
+      var btnCopyCode = document.getElementById("btn-copy-code");
+      var btnForward = document.getElementById("btn-forward");
+      var btnCopyLink = document.getElementById("btn-copy-link");
+      var btnStudio = document.getElementById("btn-studio");
+      var noteLbl = document.getElementById("note-lbl");
+      var qrWrap = document.getElementById("qr-wrap");
+      var qrBox = document.getElementById("qr-box");
+      var qrCap = document.getElementById("qr-cap");
+
+      if (raw) pill.textContent = raw;
+      else pill.style.display = "none";
+
+      pill.addEventListener("click", function () {
+        if (raw) copyText(raw, null, "");
+      });
+
+      if (isAndroid) {
+        btnApp.href = intentUrl;
+        btnStore.href = playUrl;
+        if (isInApp) {
+          btnExt.style.display = "block";
+          btnExt.href = isKakao
+            ? ("kakaotalk://web/openExternal?url=" + encodeURIComponent(shareUrl))
+            : ("intent://" + shareUrl.replace(/^https?:\/\//i, "") + "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end");
+        }
+        if (raw && getParam("noauto") !== "1" && !isInApp) {
+          setTimeout(function () { window.location.href = intentUrl; }, 220);
+        }
+      } else if (isIOS) {
+        btnApp.style.display = "none";
+        btnStore.style.display = "none";
+        btnExt.style.display = "none";
+        envPill.style.display = "inline-block";
+        envPill.textContent = C.ios_pill;
+        mainDesc.innerHTML = C.ios_desc;
+        noteLbl.style.display = "none";
+        if (raw) {
+          btnCopyCode.style.display = "block";
+          btnCopyCode.addEventListener("click", function () { copyText(raw, btnCopyCode, C.copied_code); });
+        }
+        btnForward.style.display = "block";
+        btnForward.addEventListener("click", function () {
+          var txt = C.share_text + (raw || "");
+          if (navigator.share) {
+            navigator.share({ title: C.share_title, text: txt, url: shareUrl }).catch(function () {});
+          } else {
+            copyText(shareUrl, btnForward, C.copied_link);
+          }
+        });
+        btnStudio.style.display = "block";
+      } else {
+        // Desktop (Windows/Mac KakaoTalk, Discord, Telegram, Web)
+        btnApp.style.display = "none";
+        envPill.style.display = "inline-block";
+        envPill.textContent = C.pc_pill;
+        mainDesc.innerHTML = C.pc_desc;
+        btnStore.href = playUrl;
+        btnStore.textContent = C.pc_store;
+        noteLbl.style.display = "none";
+        var qrUrl = "https://studiosambong.com/i/neondrop-ja" + refQuery;
+        var svg = QR.toSvg(qrUrl, 176);
+        if (svg) {
+          qrBox.innerHTML = svg;
+          qrCap.textContent = C.qr_cap;
+          qrWrap.style.display = "block";
+        }
+        if (raw) {
+          btnCopyCode.style.display = "block";
+          btnCopyCode.addEventListener("click", function () { copyText(raw, btnCopyCode, C.copied_code); });
+        }
+        btnCopyLink.style.display = "block";
+        btnCopyLink.addEventListener("click", function () { copyText(shareUrl, btnCopyLink, C.copied_link); });
+      }
+    } catch (e) {}
+  })();
   </script>
 </body>
 </html>
