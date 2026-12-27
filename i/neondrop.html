@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ball Breaker: Neon Drop — +60 Core Shards Invite Gift!</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="StudioSambong · Ball Breaker: Neon Drop" />
+  <meta property="og:title" content="💎 Ball Breaker: Neon Drop — Friend Invite Gift!" />
+  <meta property="og:description" content="Open via this link to claim +60 Core Shards instantly!" />
+  <meta property="og:image" content="https://studiosambong.com/assets/neondrop_share_og.png" />
+  <meta property="og:url" content="https://studiosambong.com/i/neondrop" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at top, #0c1f42 0%, #050816 68%);
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    }
+    .card {
+      width: min(430px, 100%);
+      background: rgba(9, 17, 38, 0.96);
+      border: 2px solid rgba(0, 229, 255, 0.65);
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(0, 229, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #ff4fa3;
+      margin-bottom: 6px;
+    }
+    h1 { margin: 0 0 10px; font-size: 23px; color: #fde047; }
+    p { margin: 0 0 16px; color: #cbd5e1; font-size: 14.5px; line-height: 1.55; }
+    .gift-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 45, 149, 0.18);
+      border: 1.5px solid #ff2d95;
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .code-pill {
+      display: inline-block;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #04091a;
+      border: 1.5px solid #00e5ff;
+      color: #67e8f9;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      margin-bottom: 18px;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.22);
+    }
+    .btns { display: flex; flex-direction: column; gap: 10px; }
+    a.btn {
+      display: block;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    a.btn-primary {
+      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 180, 255, 0.35);
+    }
+    a.btn-store {
+      background: #111c36;
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+    }
+    .note { margin-top: 14px; font-size: 12px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">BALL BREAKER · NEON DROP</div>
+    <h1 id="t-title">💎 Friend Invite Gift!</h1>
+    <div class="gift-badge" id="t-badge">⚡ +60 CORE SHARDS</div>
+    <p id="t-desc">Launch <b>Ball Breaker: Neon Drop</b> below to claim <b>+60 Core Shards</b> immediately!</p>
+    <div class="code-pill" id="invite-code-pill">NEON</div>
+    <div class="btns">
+      <a class="btn btn-primary" id="btn-open-app" href="neondrop://invite">🎮 Open Game &amp; Claim Gift</a>
+      <a class="btn btn-store" id="btn-open-store" href="https://play.google.com/store/apps/details?id=com.sambong.neondrop">📲 Install on Google Play</a>
+    </div>
+    <p class="note" id="t-note">Invite code applies automatically on first launch after install.</p>
+  </main>
+  <script>
+    (function () {
+      var I18N = {
+        ko: {
+          title: "💎 친구 초대 선물 도착!",
+          badge: "⚡ 코어 파편 +60",
+          desc: "지금 아래 버튼으로 <b>볼 브레이커: 네온 드롭</b>에 접속하면 <b>코어 파편 +60개</b>를 즉시 드립니다!",
+          open: "🎮 게임 실행 & 선물 받기",
+          store: "📲 Google Play에서 설치하기",
+          note: "설치 후 첫 실행 시 초대코드가 자동으로 적용됩니다."
+        },
+        ja: {
+          title: "💎 友達招待プレゼント！",
+          badge: "⚡ コア破片 +60",
+          desc: "下のボタンから <b>Ball Breaker: Neon Drop</b> を開くと <b>コア破片 +60</b> を即ゲット！",
+          open: "🎮 ゲームを起動して受け取る",
+          store: "📲 Google Playでインストール",
+          note: "インストール後の初回起動時に招待コードが自動適用されます。"
+        },
+        "zh-TW": {
+          title: "💎 好友邀請好禮送達！",
+          badge: "⚡ 核心碎片 +60",
+          desc: "點擊下方按鈕開啟 <b>Ball Breaker: Neon Drop</b>，立即領取 <b>核心碎片 +60</b>！",
+          open: "🎮 開啟遊戲並領取獎勵",
+          store: "📲 前往 Google Play 安裝",
+          note: "安裝後首次啟動將自動套用邀請碼。"
+        },
+        "pt-BR": {
+          title: "💎 Presente de Convite!",
+          badge: "⚡ +60 FRAGMENTOS",
+          desc: "Abra <b>Ball Breaker: Neon Drop</b> abaixo e ganhe <b>+60 Fragmentos de Núcleo</b> na hora!",
+          open: "🎮 Abrir Jogo e Resgatar",
+          store: "📲 Instalar no Google Play",
+          note: "O código é aplicado automaticamente ao abrir pela primeira vez."
+        },
+        es: {
+          title: "💎 ¡Regalo de Invitación!",
+          badge: "⚡ +60 FRAGMENTOS",
+          desc: "Abre <b>Ball Breaker: Neon Drop</b> abajo y recibe <b>+60 Fragmentos de Núcleo</b> al instante.",
+          open: "🎮 Abrir Juego y Reclamar",
+          store: "📲 Instalar en Google Play",
+          note: "El código se aplica automáticamente al iniciar por primera vez."
+        },
+        id: {
+          title: "💎 Hadiah Undangan Teman!",
+          badge: "⚡ +60 SHARD INTI",
+          desc: "Buka <b>Ball Breaker: Neon Drop</b> di bawah untuk langsung klaim <b>+60 Shard Inti</b>!",
+          open: "🎮 Buka Game & Klaim Hadiah",
+          store: "📲 Pasang di Google Play",
+          note: "Kode undangan otomatis diterapkan saat pertama kali dibuka."
+        },
+        vi: {
+          title: "💎 Quà Mời Bạn Bè!",
+          badge: "⚡ +60 MẢNH LÕI",
+          desc: "Mở <b>Ball Breaker: Neon Drop</b> bên dưới để nhận ngay <b>+60 Mảnh Lõi</b>!",
+          open: "🎮 Mở Game & Nhận Quà",
+          store: "📲 Cài đặt trên Google Play",
+          note: "Mã mời tự động áp dụng ở lần mở đầu tiên sau khi cài đặt."
+        }
+      };
+      var navLang = String((navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
+      var key = "en";
+      if (navLang.indexOf("ko") === 0) key = "ko";
+      else if (navLang.indexOf("ja") === 0) key = "ja";
+      else if (navLang.indexOf("zh") === 0) key = "zh-TW";
+      else if (navLang.indexOf("pt") === 0) key = "pt-BR";
+      else if (navLang.indexOf("es") === 0) key = "es";
+      else if (navLang.indexOf("id") === 0) key = "id";
+      else if (navLang.indexOf("vi") === 0) key = "vi";
+      if (I18N[key]) {
+        document.documentElement.lang = key;
+        document.getElementById("t-title").textContent = I18N[key].title;
+        document.getElementById("t-badge").textContent = I18N[key].badge;
+        document.getElementById("t-desc").innerHTML = I18N[key].desc;
+        document.getElementById("btn-open-app").textContent = I18N[key].open;
+        document.getElementById("btn-open-store").textContent = I18N[key].store;
+        document.getElementById("t-note").textContent = I18N[key].note;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("ref") || params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var appBtn = document.getElementById("btn-open-app");
+      var storeBtn = document.getElementById("btn-open-store");
+      var pill = document.getElementById("invite-code-pill");
+      if (raw) {
+        pill.textContent = raw;
+        var deepLink = "neondrop://invite?ref=" + encodeURIComponent(raw);
+        var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.neondrop&referrer=" + encodeURIComponent("ref=" + raw);
+        appBtn.href = deepLink;
+        storeBtn.href = playUrl;
+        if (/Android/i.test(navigator.userAgent || "")) {
+          setTimeout(function () { window.location.href = deepLink; }, 180);
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
