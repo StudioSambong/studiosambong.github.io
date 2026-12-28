@@ -7,14 +7,16 @@
   <meta name="description" content="Merge 2→4→8→2048 power gems &amp; unleash 6-element synergies! Join via friend invite for free gems." />
   <meta name="theme-color" content="#0c071c" />
   <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
+  <link rel="canonical" href="https://studiosambong.com/i/noejul-en" />
 
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Noejul Defense" />
   <meta property="og:title" content="💎 Noejul Defense — Install &amp; Claim 💎150 Starter Gift!" />
   <meta property="og:description" content="Merge 2→4→8→2048 power gems &amp; unleash 6-element synergies! Join via friend invite for free gems." />
   <meta property="og:url" content="https://studiosambong.com/i/noejul-en" />
-  <meta property="og:image" content="https://studiosambong.com/assets/noejul_share_og_en.jpg" />
-  <meta property="og:image:secure_url" content="https://studiosambong.com/assets/noejul_share_og_en.jpg" />
+  <meta property="og:image" content="https://studiosambong.com/assets/noejul_share_og_en.jpg?v=2" />
+  <meta property="og:image:secure_url" content="https://studiosambong.com/assets/noejul_share_og_en.jpg?v=2" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -22,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="💎 Noejul Defense — Install &amp; Claim 💎150 Starter Gift!" />
   <meta name="twitter:description" content="Merge 2→4→8→2048 power gems &amp; unleash 6-element synergies! Join via friend invite for free gems." />
-  <meta name="twitter:image" content="https://studiosambong.com/assets/noejul_share_og_en.jpg" />
+  <meta name="twitter:image" content="https://studiosambong.com/assets/noejul_share_og_en.jpg?v=2" />
 
   <script>
   (function () {
@@ -30,40 +32,62 @@
       var q = window.location.search || "";
       if (/[?&]noauto=1(&|$)/.test(q)) return;
       var ua = navigator.userAgent || "";
+      if (/bot|crawler|spider|facebookexternalhit|kakaotalk-scrap|slackbot|twitterbot|discordbot|whatsapp|telegrambot|googlebot|bingbot|applebot|preview/i.test(ua)) return;
       var isAndroid = /Android/i.test(ua);
       var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (isIOS) return;
+      if (!isAndroid || isIOS) return;
       var rm = q.match(/[?&](?:ref|code|invite)=([^&]*)/i);
       var raw = "";
       if (rm && rm[1]) {
         try { raw = decodeURIComponent(rm[1].replace(/\+/g, " ")); } catch (e) { raw = rm[1]; }
         raw = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
       }
-      var playRef = raw ? ("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw) : "utm_source=invite";
+      var refParts = [];
+      var utmKeys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+      for (var ui = 0; ui < utmKeys.length; ui++) {
+        var uk = utmKeys[ui];
+        var um = q.match(new RegExp("[?&]" + uk + "=([^&]*)", "i"));
+        if (um && um[1]) {
+          try { refParts.push(uk + "=" + decodeURIComponent(um[1].replace(/\+/g, " "))); } catch (e) { refParts.push(uk + "=" + um[1]); }
+        }
+      }
+      if (!refParts.some(function (p) { return p.indexOf("utm_source=") === 0; })) {
+        refParts.unshift("utm_source=invite");
+      }
+      if (raw) {
+        if (!refParts.some(function (p) { return p.indexOf("utm_content=") === 0; })) {
+          refParts.push("utm_content=ref_" + raw);
+        }
+        refParts.push("ref=" + raw);
+      }
+      var playRef = refParts.join("&");
       var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence&referrer=" + encodeURIComponent(playRef);
       var intentPath = raw ? ("invite?ref=" + encodeURIComponent(raw)) : "invite";
       var intentUrl = "intent://" + intentPath + "#Intent;scheme=noejuldefense;package=com.sambong.noejuldefence;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
       document.documentElement.classList.add("instant-redirect");
-      if (isAndroid) {
-        window.location.replace(intentUrl);
-        setTimeout(function () {
-          if (document.visibilityState === "visible") {
-            try { window.location.replace(playUrl); } catch (e) {}
-          }
-        }, 1200);
-        setTimeout(function () {
-          if (document.visibilityState === "visible") {
-            document.documentElement.classList.remove("instant-redirect");
-          }
-        }, 2400);
+      var isNonIntentWebView = /Instagram|FBAN|FBAV|FB_IAB|MicroMessenger|Zalo|Messenger|Line\//i.test(ua);
+      if (isNonIntentWebView) {
+        try {
+          var _a = document.createElement("a");
+          _a.href = intentUrl;
+          _a.style.display = "none";
+          (document.head || document.documentElement).appendChild(_a);
+          _a.click();
+          (document.head || document.documentElement).removeChild(_a);
+        } catch (e) {}
       } else {
-        window.location.replace(playUrl);
-        setTimeout(function () {
-          if (document.visibilityState === "visible") {
-            document.documentElement.classList.remove("instant-redirect");
-          }
-        }, 2200);
+        window.location.replace(intentUrl);
       }
+      setTimeout(function () {
+        if (document.visibilityState === "visible") {
+          try { window.location.replace(playUrl); } catch (e) {}
+        }
+      }, 1200);
+      setTimeout(function () {
+        if (document.visibilityState === "visible") {
+          document.documentElement.classList.remove("instant-redirect");
+        }
+      }, 2400);
     } catch (e) {}
   })();
   </script>
@@ -93,6 +117,7 @@
     .hero-img {
       display: block;
       width: 100%;
+      height: auto;
       aspect-ratio: 1200 / 630;
       object-fit: cover;
       background: #140c2c;
@@ -196,7 +221,7 @@
 </head>
 <body>
   <main class="card">
-    <img class="hero-img" src="https://studiosambong.com/assets/noejul_share_og_en.jpg" alt="Noejul Defense" width="1200" height="630" />
+    <img class="hero-img" src="https://studiosambong.com/assets/noejul_share_og_en.jpg?v=2" alt="Noejul Defense" width="1200" height="630" />
     <div class="body">
       <div class="eyebrow">NOEJUL DEFENSE · 2→2048 GEM MERGE</div>
       <h1>💎 Friend Invite Gift Arrived!</h1>
@@ -380,7 +405,7 @@
         if (window.URLSearchParams) {
           try { return new URLSearchParams(q).get(name) || ""; } catch (e) {}
         }
-        var m = q.match(new RegExp("[?&]" + name + "=([^&]*)"));
+        var m = q.match(new RegExp("[?&]" + name + "=([^&]*)", "i"));
         return m ? decodeURIComponent(m[1].replace(/\+/g, " ")) : "";
       }
       function copyText(txt, btn, doneTxt) {
@@ -418,10 +443,20 @@
       var isKakao = /KAKAOTALK/i.test(ua);
       var isInApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|FB_IAB|Line\/|MicroMessenger|Zalo|Messenger/i.test(ua);
 
-      var raw = (getParam("ref") || getParam("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      var raw = (getParam("ref") || getParam("code") || getParam("invite") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
       var shareUrl = window.location.href.split("#")[0];
       var refQuery = raw ? ("?ref=" + encodeURIComponent(raw)) : "";
-      var playRef = raw ? ("utm_source=invite&utm_content=ref_" + raw + "&ref=" + raw) : "utm_source=invite";
+      var bRefParts = [];
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (uk) {
+        var uv = getParam(uk);
+        if (uv) bRefParts.push(uk + "=" + uv);
+      });
+      if (!bRefParts.some(function (p) { return p.indexOf("utm_source=") === 0; })) bRefParts.unshift("utm_source=invite");
+      if (raw) {
+        if (!bRefParts.some(function (p) { return p.indexOf("utm_content=") === 0; })) bRefParts.push("utm_content=ref_" + raw);
+        bRefParts.push("ref=" + raw);
+      }
+      var playRef = bRefParts.join("&");
       var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.noejuldefence&referrer=" + encodeURIComponent(playRef);
       var intentPath = raw ? ("invite?ref=" + encodeURIComponent(raw)) : "invite";
       var intentUrl = "intent://" + intentPath + "#Intent;scheme=noejuldefense;package=com.sambong.noejuldefence;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";

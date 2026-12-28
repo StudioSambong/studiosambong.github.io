@@ -36,6 +36,7 @@
     if (v.startsWith("fr")) return "fr";
     if (v.startsWith("es")) return "es";
     if (v.startsWith("pt")) return "pt-BR";
+    if (v.startsWith("id") || v.startsWith("in") || v.startsWith("vi")) return "en";
     if (v.startsWith("en")) return "en";
     if (v.startsWith("ko")) return "ko";
     return null;
