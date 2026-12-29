@@ -1257,7 +1257,7 @@
         if (!fromSlug) return base;
         const safeFrom = fromSlug.replace(/[^a-z0-9_-]/g, "");
         if (!safeFrom) return base;
-        const ref = `utm_source=cross_promo&utm_campaign=from_${safeFrom}`;
+        const ref = `utm_source=cross_promo&utm_medium=lounge&utm_campaign=from_${safeFrom}`;
         return `${base}&referrer=${encodeURIComponent(ref)}`;
       }
 
@@ -1312,6 +1312,20 @@
           a.href = buildStoreUrl(item);
           a.target = "_blank";
           a.rel = "noopener noreferrer";
+          a.addEventListener("click", () => {
+            try {
+              const payload = JSON.stringify({
+                from: (fromSlug || "direct").replace(/[^a-z0-9_-]/g, "") || "direct",
+                target: String(item.slug || "").toLowerCase(),
+              });
+              if (navigator.sendBeacon) {
+                navigator.sendBeacon(
+                  "https://sambong-studio.web.app/api/lounge-click",
+                  new Blob([payload], { type: "text/plain" })
+                );
+              }
+            } catch (_) {}
+          });
           return a;
         }
         if (item.status === "review") return createEl("span", "cta-upcoming", t.review);
