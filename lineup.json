@@ -208,6 +208,108 @@
         "deleteAccountUrl": "./delete-account.html",
         "hasIap": true
       }
+    },
+    {
+      "slug": "cat-bistro",
+      "category": "games",
+      "packageId": "com.sambong.catbistro",
+      "icon": "./assets/lineup/cat-bistro.webp",
+      "status": "upcoming",
+      "featured": false,
+      "minRating": 0,
+      "accent": "#e88a42",
+      "title": {
+        "ko": "고양이식당",
+        "en": "Cat Bistro",
+        "ja": "ねこ食堂",
+        "zh-TW": "貓咪食堂",
+        "de": "Cat Bistro",
+        "fr": "Cat Bistro",
+        "es": "Cat Bistro",
+        "pt-BR": "Cat Bistro"
+      },
+      "genre": {
+        "ko": "힐링 고양이 요리·식당 경영",
+        "en": "Cozy Cat Cooking & Bistro Sim",
+        "ja": "癒し系ねこ料理・レストラン経営",
+        "zh-TW": "療癒系貓咪料理餐廳經營",
+        "de": "Gemütliche Katzen-Kochsimulation",
+        "fr": "Simulation de Bistro & Cuisine Chats",
+        "es": "Simulación de Cocina y Restaurante de Gatos",
+        "pt-BR": "Simulação de Restaurante e Culinária de Gatos"
+      },
+      "pitch": {
+        "ko": "귀여운 고양이 셰프와 16개 테마 식당·옥탑 텃밭을 꾸미고 320가지 실제 요리를 손맛 있게 만들어보세요!",
+        "en": "Cook 320 real-inspired dishes with adorable cat chefs across 16 cozy themed bistros and your rooftop garden.",
+        "ja": "可愛いねこシェフと一緒に16のテーマ食堂と屋上菜園を育て、320種類の料理を手作りしよう！",
+        "zh-TW": "與可愛貓咪主廚一同經營16間主題食堂與屋頂小菜園，親手料理320道暖心美食並探索居家料理與好物靈感！",
+        "de": "Koche 320 Gerichte mit niedlichen Katzenköchen in 16 gemütlichen Themen-Bistros und deinem Dachgarten.",
+        "fr": "Cuisinez 320 plats chaleureux avec d'adorables chats chefs dans 16 bistrots thématiques et votre potager sur le toit.",
+        "es": "Cocina 320 platos deliciosos con adorables chefs gatunos en 16 restaurantes temáticos y tu huerto en la azotea.",
+        "pt-BR": "Cozinhe 320 pratos deliciosos com adoráveis chefs gatos em 16 bistrôs temáticos e sua horta no terraço."
+      },
+      "highlights": {
+        "ko": [
+          "320종 리얼 요리",
+          "16개 테마 식당",
+          "옥탑 텃밭·집꾸미기"
+        ],
+        "en": [
+          "320 Real Dishes",
+          "16 Themed Bistros",
+          "Rooftop Garden & Decor"
+        ],
+        "ja": [
+          "320種の料理",
+          "16のテーマ食堂",
+          "屋上菜園・模様替え"
+        ],
+        "zh-TW": [
+          "320道人氣料理",
+          "16間主題食堂",
+          "屋頂菜園與溫馨佈置"
+        ],
+        "de": [
+          "320 Gerichte",
+          "16 Themen-Bistros",
+          "Dachgarten & Deko"
+        ],
+        "fr": [
+          "320 Plats",
+          "16 Bistrots",
+          "Potager & Déco"
+        ],
+        "es": [
+          "320 Platos",
+          "16 Restaurantes",
+          "Huerto y Decoración"
+        ],
+        "pt-BR": [
+          "320 Pratos",
+          "16 Bistrôs",
+          "Horta e Decoração"
+        ]
+      },
+      "dailyReward": {
+        "scheme": "catbistro://studio-daily",
+        "emoji": "⭐",
+        "amount": {
+          "ko": "별사탕 +30★",
+          "en": "+30 Star Candy",
+          "ja": "こんぺいとう +30★",
+          "zh-TW": "星星糖 +30★",
+          "de": "+30 Sternbonbons",
+          "fr": "+30 Bonbons Étoile",
+          "es": "+30 Caramelos Estrella",
+          "pt-BR": "+30 Balas Estrela"
+        }
+      },
+      "support": {
+        "hasProbabilities": false,
+        "hasCloudAccount": true,
+        "deleteAccountUrl": "./delete-account.html",
+        "hasIap": true
+      }
     }
   ],
   "apps": [

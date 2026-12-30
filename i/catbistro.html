@@ -169,10 +169,10 @@
       <p class="sub" id="shopMeta">따끈한 야식 영수증과 보석 선물이 도착했어요</p>
 
       <hr class="dash" />
-      <div class="row"><span>초대 지점</span><b id="branchName">달빛 분식포차</b></div>
-      <div class="row"><span>오늘의 요리</span><b id="dishName">국물떡볶이</b></div>
-      <div class="row"><span>자취 배달비 절약</span><b>-6,000원</b></div>
-      <div class="row"><span>초대 코드 자동 적용</span><b id="codePreview">준비됨</b></div>
+      <div class="row"><span id="lblBranch">초대 지점</span><b id="branchName">달빛 분식포차</b></div>
+      <div class="row"><span id="lblDish">오늘의 요리</span><b id="dishName">국물떡볶이</b></div>
+      <div class="row"><span id="lblMenuCnt">320종 리얼 요리</span><b id="menuBadge">무료 체험 가능</b></div>
+      <div class="row"><span id="lblCode">초대 코드 자동 적용</span><b id="codePreview">준비됨</b></div>
 
       <div class="roast" id="roastLine">🐾 마루 셰프 한줄평: “오늘 야식 뭐 먹을지 고민 끝! 우리 가게 놀러 와서 보석 반띵하자냥~”</div>
 
@@ -203,12 +203,15 @@
       mayo_lover: "🐾 마루 셰프: “마요네즈 폭주율 142%… 근데 그게 제일 맛있냥!”",
       topping_mountain: "🐾 마루 셰프: “고명 산사태 경보 발령! 밑에 요리 아직 살아있냥?”",
       chaos_survivor: "🐾 마루 셰프: “우당탕탕 대참사 끝에 기적의 야식 완성이다냥~”",
-      speed_chef: "🐾 마루 셰프: “퇴근 후 10분 컷 천재 셰프 강림! 배달비 6천원 아꼈냥!”",
+      speed_chef: "🐾 마루 셰프: “퇴근 후 10분 컷 천재 셰프 강림! 혼밥 만렙 인정이다냥!”",
       perfectionist: "🐾 마루 셰프: “오늘 야식 비주얼 미쳤다냥… 같이 한 그릇 하자!”"
     };
 
     var params = new URLSearchParams(window.location.search || "");
     var rawCode = (params.get("c") || params.get("code") || "").trim();
+    var reqLang = (params.get("lang") || "").trim().toLowerCase();
+    var navLang = ((navigator.language || "") + "").toLowerCase();
+    var isZhTw = reqLang === "zh-tw" || reqLang === "zh" || (!reqLang && (navLang.indexOf("zh-tw") === 0 || navLang.indexOf("zh-hk") === 0 || navLang.indexOf("zh-hant") === 0));
     var recipe = (params.get("r") || "").trim();
     var storyId = (params.get("s") || "").trim();
     var vibe = (params.get("v") || "").trim();
@@ -234,13 +237,35 @@
       } catch (e) {}
     }
 
-    document.getElementById("shopTitle").textContent = shopName + "의 야식 영수증";
-    document.getElementById("shopMeta").textContent = "해금 레시피 " + unlockedCnt + "종 · 방명록 발도장 환영!";
-    document.getElementById("branchName").textContent = BRANCH_MAP[branchKey] || "달빛 분식포차";
-    document.getElementById("dishName").textContent = recipe ? recipe.replace(/_/g, " ") : "오늘의 추천 야식";
-    document.getElementById("codePreview").textContent = rawCode ? (rawCode.slice(0, 16) + "…") : "설치 후 자동 연결";
-    if (ROAST_MAP[meme]) {
-      document.getElementById("roastLine").textContent = ROAST_MAP[meme];
+    if (isZhTw) {
+      document.documentElement.lang = "zh-TW";
+      document.title = "貓咪食堂 Cat Bistro — 好友邀請與療癒料理餐廳手遊";
+      document.querySelector(".brand").textContent = "CAT BISTRO · 貓咪食堂";
+      document.getElementById("shopTitle").textContent = "好友的貓咪食堂邀請函";
+      document.getElementById("shopMeta").textContent = "解鎖食譜 " + unlockedCnt + " 道 · 歡迎來店裡作客！";
+      document.getElementById("lblBranch").textContent = "邀請分店";
+      document.getElementById("branchName").textContent = "月光小吃攤";
+      document.getElementById("lblDish").textContent = "今日推薦料理";
+      document.getElementById("dishName").textContent = recipe ? recipe.replace(/_/g, " ") : "人氣宵夜料理";
+      document.getElementById("lblMenuCnt").textContent = "320道療癒料理";
+      document.getElementById("menuBadge").textContent = "免費下載遊玩";
+      document.getElementById("lblCode").textContent = "好友邀請碼";
+      document.getElementById("codePreview").textContent = rawCode ? (rawCode.slice(0, 16) + "…") : "安裝後自動套用";
+      document.getElementById("roastLine").textContent = "🐾 主廚麻糬留言：「今晚想吃什麼呢？一起在貓咪食堂料理美食、領取免費星星糖吧！」";
+      document.querySelector(".g1").textContent = "🎁 雙向好友禮（安裝後自動發放）";
+      document.querySelector(".g2").textContent = "你拿星星糖 +50★ · 我拿 +50★";
+      document.getElementById("openAppBtn").textContent = "🐾 開啟《貓咪食堂》領取禮物";
+      document.getElementById("copyBtn").textContent = "📋 複製好友邀請碼";
+      document.querySelector(".foot").textContent = "STUDIOSAMBONG · 貓咪食堂 · 療癒系料理餐廳手遊";
+    } else {
+      document.getElementById("shopTitle").textContent = shopName + "의 야식 영수증";
+      document.getElementById("shopMeta").textContent = "해금 레시피 " + unlockedCnt + "종 · 방명록 발도장 환영!";
+      document.getElementById("branchName").textContent = BRANCH_MAP[branchKey] || "달빛 분식포차";
+      document.getElementById("dishName").textContent = recipe ? recipe.replace(/_/g, " ") : "오늘의 추천 야식";
+      document.getElementById("codePreview").textContent = rawCode ? (rawCode.slice(0, 16) + "…") : "설치 후 자동 연결";
+      if (ROAST_MAP[meme]) {
+        document.getElementById("roastLine").textContent = ROAST_MAP[meme];
+      }
     }
 
     var refParts = [
