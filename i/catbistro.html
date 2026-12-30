@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>고양이식당 — 친구가 보낸 야식 초대장 &amp; 보석 +50★ 선물</title>
+  <meta name="description" content="20~40대 힐링 자취요리 &amp; 고양이식당! 친구 초대 선물(보석 +50★ · 3,000원)과 함께 우리 가게에 놀러오세요." />
+  <meta name="theme-color" content="#fff7e8" />
+  <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
+  <link rel="canonical" href="https://studiosambong.com/i/catbistro" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="고양이식당 · CAT BISTRO" />
+  <meta property="og:title" content="🧾 고양이식당 — 친구의 야식 영수증 &amp; 보석 +50★ 선물 도착!" />
+  <meta property="og:description" content="너도 보석 50★ · 나도 50★! 친구가 만든 야식 영수증 구경하고 내 작은 고양이식당을 열어보세요." />
+  <meta property="og:url" content="https://studiosambong.com/i/catbistro" />
+  <meta property="og:image" content="https://studiosambong.com/assets/studio-symbol.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="🧾 고양이식당 — 친구의 야식 영수증 &amp; 보석 +50★ 선물!" />
+  <meta name="twitter:description" content="친구가 보낸 고양이식당 초대장! 설치 시 보석 +50★ 자동 지급." />
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: linear-gradient(165deg, #fff8ec 0%, #f7e8d0 55%, #f0d8b6 100%);
+      color: #3d2112;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+    }
+    .wrap {
+      width: min(420px, 100%);
+    }
+    .receipt {
+      background: #fffdf7;
+      border-radius: 20px 20px 6px 6px;
+      padding: 24px 22px 26px;
+      box-shadow: 0 18px 44px rgba(84, 48, 22, 0.14);
+      border: 1.5px solid #e7d4b5;
+      position: relative;
+    }
+    .receipt::after {
+      content: "";
+      display: block;
+      position: absolute;
+      left: 0; right: 0; bottom: -10px;
+      height: 10px;
+      background: radial-gradient(circle at 10px 0, transparent 7px, #fffdf7 7.5px) repeat-x;
+      background-size: 20px 10px;
+    }
+    .brand {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 2.2px;
+      color: #8c6244;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      color: #3d2112;
+    }
+    .sub {
+      text-align: center;
+      font-size: 13px;
+      color: #7a543b;
+      margin: 0 0 16px;
+    }
+    .dash {
+      border: 0;
+      border-top: 1.5px dashed #d7be9b;
+      margin: 14px 0;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 7px 0;
+      color: #4d2f1c;
+    }
+    .row b { color: #2f170b; }
+    .roast {
+      background: #fff3da;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.48;
+      color: #5b3116;
+      margin: 14px 0;
+      border: 1px solid #f0d39a;
+    }
+    .gift-pill {
+      background: linear-gradient(135deg, #ffe7c2 0%, #ffd59e 100%);
+      border: 1.5px solid #e79e4f;
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: center;
+      margin: 14px 0 18px;
+    }
+    .gift-pill .g1 { font-size: 12px; font-weight: 700; color: #8c4716; }
+    .gift-pill .g2 { font-size: 17px; font-weight: 800; color: #3d2112; margin-top: 3px; }
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 15px 16px;
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(180deg, #ef7552 0%, #db5b39 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(219, 91, 57, 0.30);
+      cursor: pointer;
+    }
+    .cta:active { transform: translateY(1px); }
+    .copy-btn {
+      display: block;
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #d9bf9c;
+      background: #faf1e2;
+      color: #5a3821;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .barcode {
+      margin: 16px auto 4px;
+      height: 28px;
+      width: 72%;
+      background: repeating-linear-gradient(90deg, #3d2112 0 2px, transparent 2px 5px, #3d2112 5px 6px, transparent 6px 9px);
+      opacity: 0.72;
+    }
+    .foot {
+      text-align: center;
+      font-size: 11px;
+      color: #9b7a5e;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+    .toast {
+      text-align: center;
+      font-size: 13px;
+      color: #2f7d4d;
+      font-weight: 700;
+      min-height: 20px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="receipt" aria-label="고양이식당 친구 초대 영수증">
+      <div class="brand">CAT BISTRO · 고양이식당</div>
+      <h1 class="title" id="shopTitle">친구의 고양이식당 초대장</h1>
+      <p class="sub" id="shopMeta">따끈한 야식 영수증과 보석 선물이 도착했어요</p>
+
+      <hr class="dash" />
+      <div class="row"><span>초대 지점</span><b id="branchName">달빛 분식포차</b></div>
+      <div class="row"><span>오늘의 요리</span><b id="dishName">국물떡볶이</b></div>
+      <div class="row"><span>자취 배달비 절약</span><b>-6,000원</b></div>
+      <div class="row"><span>초대 코드 자동 적용</span><b id="codePreview">준비됨</b></div>
+
+      <div class="roast" id="roastLine">🐾 마루 셰프 한줄평: “오늘 야식 뭐 먹을지 고민 끝! 우리 가게 놀러 와서 보석 반띵하자냥~”</div>
+
+      <div class="gift-pill">
+        <div class="g1">🎁 쌍방 친구 초대 선물 (설치 후 자동 지급)</div>
+        <div class="g2">너도 보석 +50★ · 나도 +50★ (웰컴 3,000원)</div>
+      </div>
+
+      <a class="cta" id="openAppBtn" href="#">🐾 고양이식당 열고 선물 받기</a>
+      <button class="copy-btn" id="copyBtn" type="button">📋 초대 코드 복사하기</button>
+      <div class="toast" id="toastMsg"></div>
+
+      <div class="barcode" aria-hidden="true"></div>
+      <div class="foot">STUDIOSAMBONG · CAT BISTRO · ZERO AD-SPAM</div>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    var BRANCH_MAP = {
+      bunsik: "달빛 분식포차", hansik: "한옥 밥상", yasik: "심야 야식포차", ilsik: "골목 이자카야",
+      jungsik: "홍등 중식당", yangsik: "양식 비스트로", asian: "향신료 아시안", dessert: "파스텔 디저트",
+      gukbap: "뜨끈 국밥집", brunch: "햇살 브런치", noodle: "면요리 공방", solo: "1인 혼밥집",
+      bbq: "화로 구이집", seafood: "항구 해물포차", bakery: "버터 베이커리", midnight: "별빛 심야식당"
+    };
+    var ROAST_MAP = {
+      sauce_flood: "🐾 마루 셰프: “사장님, 이건 요리가 아니라 소스 수영장인데요?!”",
+      mayo_lover: "🐾 마루 셰프: “마요네즈 폭주율 142%… 근데 그게 제일 맛있냥!”",
+      topping_mountain: "🐾 마루 셰프: “고명 산사태 경보 발령! 밑에 요리 아직 살아있냥?”",
+      chaos_survivor: "🐾 마루 셰프: “우당탕탕 대참사 끝에 기적의 야식 완성이다냥~”",
+      speed_chef: "🐾 마루 셰프: “퇴근 후 10분 컷 천재 셰프 강림! 배달비 6천원 아꼈냥!”",
+      perfectionist: "🐾 마루 셰프: “오늘 야식 비주얼 미쳤다냥… 같이 한 그릇 하자!”"
+    };
+
+    var params = new URLSearchParams(window.location.search || "");
+    var rawCode = (params.get("c") || params.get("code") || "").trim();
+    var recipe = (params.get("r") || "").trim();
+    var storyId = (params.get("s") || "").trim();
+    var vibe = (params.get("v") || "").trim();
+    var meme = (params.get("m") || "").trim();
+    var ch = (params.get("ch") || "web_bridge").trim();
+
+    var shopName = "친구의 고양이식당";
+    var branchKey = "bunsik";
+    var unlockedCnt = 1;
+
+    if (rawCode.indexOf("CAT1-") === 0) {
+      try {
+        var b64 = rawCode.slice(5).split(".")[0].replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4 !== 0) b64 += "=";
+        var bin = atob(b64);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        var decoded = new TextDecoder("utf-8").decode(bytes);
+        var obj = JSON.parse(decoded);
+        if (obj && obj.n) shopName = String(obj.n).slice(0, 14);
+        if (obj && obj.b) branchKey = String(obj.b);
+        if (obj && obj.r) unlockedCnt = Math.max(1, parseInt(obj.r, 10) || 1);
+      } catch (e) {}
+    }
+
+    document.getElementById("shopTitle").textContent = shopName + "의 야식 영수증";
+    document.getElementById("shopMeta").textContent = "해금 레시피 " + unlockedCnt + "종 · 방명록 발도장 환영!";
+    document.getElementById("branchName").textContent = BRANCH_MAP[branchKey] || "달빛 분식포차";
+    document.getElementById("dishName").textContent = recipe ? recipe.replace(/_/g, " ") : "오늘의 추천 야식";
+    document.getElementById("codePreview").textContent = rawCode ? (rawCode.slice(0, 16) + "…") : "설치 후 자동 연결";
+    if (ROAST_MAP[meme]) {
+      document.getElementById("roastLine").textContent = ROAST_MAP[meme];
+    }
+
+    var refParts = [
+      "utm_source=friend_invite",
+      "utm_medium=" + encodeURIComponent(ch),
+      "utm_campaign=" + encodeURIComponent(vibe || "viral_bridge")
+    ];
+    if (storyId) refParts.push("utm_term=" + encodeURIComponent(storyId));
+    if (rawCode) refParts.push("c=" + encodeURIComponent(rawCode));
+    if (recipe) refParts.push("r=" + encodeURIComponent(recipe));
+
+    var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.catbistro&referrer=" + encodeURIComponent(refParts.join("&"));
+    var intentPath = rawCode ? ("invite?c=" + encodeURIComponent(rawCode)) : "invite";
+    var intentUrl = "intent://" + intentPath + "#Intent;scheme=catbistro;package=com.sambong.catbistro;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
+
+    var openBtn = document.getElementById("openAppBtn");
+    var isAndroid = /Android/i.test(navigator.userAgent || "");
+    openBtn.href = isAndroid ? intentUrl : playUrl;
+    openBtn.addEventListener("click", function () {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "viral_web_bridge_cta_click", { channel: ch, meme: meme, has_code: rawCode ? 1 : 0 });
+      }
+      if (isAndroid) {
+        setTimeout(function () {
+          if (document.visibilityState === "visible") window.location.href = playUrl;
+        }, 1200);
+      }
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      var val = rawCode || window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          document.getElementById("toastMsg").textContent = "초대 코드가 복사되었어요! 게임 내 이웃 가게에 붙여넣어 주세요.";
+        }).catch(function () {});
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
