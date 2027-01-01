@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>金幣破壞者：獎牌掉落 — 好友雙向好禮 (+500G &amp; 跳過券 2張)</title>
+  <meta name="description" content="全 3D 推幣機街機手遊！領取好友邀請禮（+500G 與 2張跳過券），收集 100款 3D 硬幣瀑布。" />
+  <meta name="theme-color" content="#140c2b" />
+  <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
+  <link rel="canonical" href="https://studiosambong.com/i/coinbreaker-zh-tw" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="金幣破壞者：獎牌掉落 · StudioSambong" />
+  <meta property="og:title" content="金幣破壞者：獎牌掉落 — 好友雙向邀請好禮送達！" />
+  <meta property="og:description" content="雙方同享 +500G &amp; 2張跳過券！安裝開啟後自動套用邀請碼。" />
+  <meta property="og:url" content="https://studiosambong.com/i/coinbreaker-zh-tw" />
+  <meta property="og:image" content="https://studiosambong.com/assets/studio-symbol.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px 16px; background: radial-gradient(circle at 50% 0%, #2e1958 0%, #140c2b 58%, #090616 100%); color: #fffdf5; font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; }
+    .wrap { width: min(430px, 100%); }
+    .card { background: linear-gradient(180deg, #21164a 0%, #140d33 100%); border-radius: 24px; padding: 26px 22px 24px; border: 2px solid #f5c451; box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 245, 200, 0.35); }
+    .brand { text-align: center; font-size: 12px; letter-spacing: 2.4px; color: #f5c451; font-weight: 800; margin-bottom: 6px; }
+    .title { text-align: center; font-size: 23px; font-weight: 900; margin: 0 0 6px; color: #fff8d6; }
+    .sub { text-align: center; font-size: 14px; color: #c7d2fe; margin: 0 0 18px; }
+    .gift-box { background: linear-gradient(135deg, rgba(245, 196, 81, 0.22) 0%, rgba(217, 119, 6, 0.16) 100%); border: 1.5px solid #f5c451; border-radius: 16px; padding: 14px 16px; text-align: center; margin: 0 0 16px; }
+    .gift-box .g1 { font-size: 12px; font-weight: 800; color: #fde68a; letter-spacing: 0.6px; }
+    .gift-box .g2 { font-size: 19px; font-weight: 900; color: #ffffff; margin-top: 4px; }
+    .code-row { display: flex; justify-content: space-between; align-items: center; background: rgba(9, 6, 22, 0.62); border: 1px solid rgba(245, 196, 81, 0.45); border-radius: 14px; padding: 12px 16px; margin-bottom: 18px; font-size: 14px; color: #cbd5e1; }
+    .code-row b { font-size: 18px; letter-spacing: 1.6px; color: #fde047; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .cta { display: block; width: 100%; padding: 16px; border: 0; border-radius: 16px; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); color: #ffffff; font-size: 17px; font-weight: 900; text-align: center; text-decoration: none; box-shadow: 0 8px 22px rgba(21, 128, 61, 0.42); }
+    .copy-btn { display: block; width: 100%; margin-top: 10px; padding: 13px 16px; border-radius: 14px; border: 1.5px solid rgba(245, 196, 81, 0.65); background: rgba(245, 196, 81, 0.12); color: #fff8d6; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .toast { text-align: center; font-size: 13px; color: #86efac; font-weight: 700; min-height: 20px; margin-top: 10px; }
+    .foot { text-align: center; font-size: 11px; color: #94a3b8; margin-top: 12px; letter-spacing: 1.2px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" aria-label="好友邀請">
+      <div class="brand">COIN BREAKER : MEDAL DROP</div>
+      <h1 class="title">好友的皇家推幣機邀請函</h1>
+      <p class="sub">100款 3D 硬幣瀑布與首領核心爆破!</p>
+      <div class="gift-box">
+        <div class="g1">雙向好友邀請禮 (安裝後自動發放)</div>
+        <div class="g2">+500G &amp; 跳過券 2張!</div>
+      </div>
+      <div class="code-row"><span>好友邀請碼</span><b id="codePreview">自動套用</b></div>
+      <a class="cta" id="openAppBtn" href="#">開啟遊戲並領取好禮</a>
+      <button class="copy-btn" id="copyBtn" type="button">複製好友邀請碼</button>
+      <div class="toast" id="toastMsg"></div>
+      <div class="foot">STUDIOSAMBONG · FULL-3D COIN PUSHER ARCADE</div>
+    </section>
+  </main>
+  <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search || "");
+    var ref = (params.get("ref") || params.get("c") || params.get("code") || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 16);
+    var ch = (params.get("ch") || "web_bridge").trim();
+    if (ref) document.getElementById("codePreview").textContent = ref;
+    var refParts = ["utm_source=friend_invite", "utm_medium=" + encodeURIComponent(ch)];
+    if (ref) refParts.push("utm_content=ref_" + encodeURIComponent(ref));
+    var playUrl = "https://play.google.com/store/apps/details?id=com.sambong.coinbreaker&referrer=" + encodeURIComponent(refParts.join("&"));
+    var intentPath = ref ? ("invite?ref=" + encodeURIComponent(ref)) : "invite";
+    var intentUrl = "intent://" + intentPath + "#Intent;scheme=coinbreaker;package=com.sambong.coinbreaker;S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end";
+    var isAndroid = /Android/i.test(navigator.userAgent || "");
+    var btn = document.getElementById("openAppBtn");
+    btn.href = isAndroid ? intentUrl : playUrl;
+    btn.addEventListener("click", function () {
+      if (isAndroid) {
+        setTimeout(function () { if (document.visibilityState === "visible") window.location.href = playUrl; }, 1200);
+      }
+    });
+    document.getElementById("copyBtn").addEventListener("click", function () {
+      var val = ref || window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(function () {
+          document.getElementById("toastMsg").textContent = "邀請碼已複製！請在遊戲內「邀請進度」貼上套用。";
+        }).catch(function () {});
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
