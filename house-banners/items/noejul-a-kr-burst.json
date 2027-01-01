@@ -1,0 +1,198 @@
+{
+  "id": "noejul-a-kr-burst",
+  "rev": 1,
+  "slug": "noejul-defense",
+  "variant": "A",
+  "angle": "urgency_burst",
+  "layout": {
+    "accent": "#f5c451",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "noejul_bg.webp",
+    "billboard": "noejul_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "hero_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        132,
+        132
+      ],
+      "color": "#f5c451",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.28,
+          "max": 0.62,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "hero_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.68
+      ],
+      "src": "noejul_a_overhang.webp",
+      "sheet": {
+        "src": "noejul_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 2.4,
+          "hz": 0.42
+        },
+        "sway": {
+          "deg": 2.5,
+          "hz": 0.3
+        }
+      }
+    },
+    {
+      "id": "glint_1",
+      "kind": "glint",
+      "anchor": [
+        0.09,
+        0.35
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#fff7d6",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 36,
+          "ry": 18,
+          "hz": 0.48,
+          "phase": 0.0
+        },
+        "opacity": {
+          "min": 0.25,
+          "max": 1.0,
+          "hz": 0.85
+        }
+      }
+    },
+    {
+      "id": "glint_2",
+      "kind": "glint",
+      "anchor": [
+        0.09,
+        0.35
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        5,
+        5
+      ],
+      "color": "#f5c451",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 34,
+          "ry": 16,
+          "hz": 0.48,
+          "phase": 3.1416
+        },
+        "opacity": {
+          "min": 0.25,
+          "max": 0.95,
+          "hz": 0.72,
+          "phase": 1.5
+        }
+      }
+    },
+    {
+      "id": "sheen",
+      "kind": "sheen",
+      "color": "#ffffff",
+      "alpha": 0.16,
+      "widthPx": 56,
+      "periodSec": 4.2,
+      "sweepSec": 1.1,
+      "angleDeg": 18,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "즉시 폭딜",
+      "title": "뇌절디펜스",
+      "tagline": "합칠수록 터지는 극딜 픽셀 방어!",
+      "cta": "설치"
+    },
+    "zh-TW": {
+      "badge": "極速暴擊",
+      "title": "腦折塔防",
+      "tagline": "越合越炸！極速連鎖像素暴擊",
+      "cta": "安裝"
+    },
+    "zh-CN": {
+      "badge": "极速暴击",
+      "title": "脑折塔防",
+      "tagline": "越合越炸！极速连锁像素暴击",
+      "cta": "安装"
+    },
+    "ja": {
+      "badge": "爽快コンボ",
+      "title": "ノエジュルディフェンス",
+      "tagline": "合成するほど爆発！爽快ドット防衛",
+      "cta": "遊ぶ"
+    },
+    "en": {
+      "badge": "MERGE CRIT",
+      "title": "Noejul Defense",
+      "tagline": "Merge fast, unleash pixel chain crits!",
+      "cta": "PLAY"
+    }
+  }
+}

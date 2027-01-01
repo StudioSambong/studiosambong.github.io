@@ -1,0 +1,159 @@
+{
+  "id": "noise-a-curiosity",
+  "rev": 1,
+  "slug": "noise-detector",
+  "variant": "A",
+  "angle": "curiosity_alert",
+  "layout": {
+    "accent": "#2dd4bf",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 15,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "noise_a_bg.webp",
+    "billboard": "noise_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "alert_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -12
+      ],
+      "sizePx": [
+        134,
+        134
+      ],
+      "color": "#2dd4bf",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.62,
+          "hz": 0.62
+        }
+      }
+    },
+    {
+      "id": "wave_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -15
+      ],
+      "sizePx": [
+        110,
+        110
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "noise_a_overhang.webp",
+      "sheet": {
+        "src": "noise_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 2.0,
+          "hz": 0.26
+        }
+      }
+    },
+    {
+      "id": "ping_glint",
+      "kind": "glint",
+      "anchor": [
+        0.14,
+        0.2
+      ],
+      "offsetPx": [
+        0,
+        -8
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#99f6e4",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.35,
+          "hz": 0.7
+        },
+        "opacity": {
+          "min": 0.15,
+          "max": 1.0,
+          "hz": 0.7
+        }
+      }
+    },
+    {
+      "id": "sheen",
+      "kind": "sheen",
+      "color": "#5eead4",
+      "alpha": 0.12,
+      "widthPx": 48,
+      "periodSec": 5.0,
+      "sweepSec": 1.2,
+      "angleDeg": 20,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "03:14 감지",
+      "title": "새벽소리 감지기",
+      "tagline": "어젯밤 3시 14분, 무슨 소리였을까?",
+      "cta": "설치"
+    },
+    "zh-TW": {
+      "badge": "03:14 偵測",
+      "title": "深夜噪音偵測器",
+      "tagline": "昨晚凌晨 3:14，是什麼聲音吵醒你？",
+      "cta": "安裝"
+    },
+    "zh-CN": {
+      "badge": "03:14 侦测",
+      "title": "深夜噪音侦测器",
+      "tagline": "昨晚凌晨 3:14，是什么声音吵醒你？",
+      "cta": "安装"
+    },
+    "ja": {
+      "badge": "夜間検知",
+      "title": "深夜の騒音レコーダー",
+      "tagline": "昨夜3時14分の物音、自動で記録",
+      "cta": "入手"
+    },
+    "en": {
+      "badge": "03:14 AM",
+      "title": "DawnSoundGuard",
+      "tagline": "Did you talk or hear noise at 3:14 AM?",
+      "cta": "GET"
+    }
+  }
+}

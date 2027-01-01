@@ -1,9 +1,12 @@
 {
-  "version": "2026-12-30.tw.v538",
+  "version": "2027-01-01.tw.v540",
   "region": "TW",
-  "data_url": "https://studiosambong.com/data/cat-bistro/commerce-tw.min.json",
+  "env": "live",
+  "data_url": "https://catbistro-cdn.pages.dev/commerce/commerce-tw.min.json",
   "recipe_count": 320,
   "lifestyle_count": 40,
   "seed_count": 12,
-  "total_links": 2001
+  "total_links": 2001,
+  "direct_links": 804,
+  "search_fallback_links": 1197
 }

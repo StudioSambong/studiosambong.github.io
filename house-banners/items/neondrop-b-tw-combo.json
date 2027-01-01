@@ -1,0 +1,155 @@
+{
+  "id": "neondrop-b-tw-combo",
+  "rev": 1,
+  "slug": "neondrop",
+  "variant": "B",
+  "angle": "value_combo",
+  "layout": {
+    "accent": "#f472b6",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "neondrop_b_bg.webp",
+    "billboard": "neondrop_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "combo_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        132,
+        132
+      ],
+      "color": "#f472b6",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.28,
+          "max": 0.62,
+          "hz": 0.58
+        }
+      }
+    },
+    {
+      "id": "multiball_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ],
+      "src": "neondrop_b_overhang.webp",
+      "sheet": {
+        "src": "neondrop_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 3.0,
+          "hz": 0.44
+        },
+        "pulseScale": {
+          "amp": 0.05,
+          "hz": 0.44
+        }
+      }
+    },
+    {
+      "id": "bounce_spark",
+      "kind": "glint",
+      "anchor": [
+        0.2,
+        0.84
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#fbcfe8",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "patrol": {
+          "from": [
+            0.16,
+            0.84
+          ],
+          "to": [
+            0.76,
+            0.84
+          ],
+          "periodSec": 3.2,
+          "pingPong": true,
+          "flipX": true
+        }
+      }
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "무한 콤보",
+      "title": "볼 브레이커 : 네온 드롭",
+      "tagline": "튕길수록 배수 폭발! 연쇄 네온 콤보",
+      "cta": "무료"
+    },
+    "zh-TW": {
+      "badge": "免費暢玩",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "彈珠連擊倍率爆衝！免費暢玩爽感",
+      "cta": "開玩"
+    },
+    "zh-CN": {
+      "badge": "免费畅玩",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "弹珠连击倍率爆冲！免费畅玩爽感",
+      "cta": "开玩"
+    },
+    "ja": {
+      "badge": "無料プレイ",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "弾むたび倍率爆発！無限チェーン快感",
+      "cta": "無料"
+    },
+    "en": {
+      "badge": "100+ COMBO",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "Multiply every bounce into chain frenzy!",
+      "cta": "FREE"
+    }
+  }
+}

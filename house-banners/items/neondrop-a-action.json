@@ -1,0 +1,187 @@
+{
+  "id": "neondrop-a-action",
+  "rev": 1,
+  "slug": "neondrop",
+  "variant": "A",
+  "angle": "urgency_burst",
+  "layout": {
+    "accent": "#38bdf8",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "neondrop_a_bg.webp",
+    "billboard": "neondrop_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "orb_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        132,
+        132
+      ],
+      "color": "#38bdf8",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.3,
+          "max": 0.66,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "orb_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ],
+      "src": "neondrop_a_overhang.webp",
+      "sheet": {
+        "src": "neondrop_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 2.6,
+          "hz": 0.48
+        },
+        "sway": {
+          "deg": 3.2,
+          "hz": 0.4
+        }
+      }
+    },
+    {
+      "id": "orbit_spark_a",
+      "kind": "glint",
+      "anchor": [
+        0.09,
+        0.42
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#e0f2fe",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 36,
+          "ry": 20,
+          "hz": 0.55,
+          "phase": 0.0
+        }
+      }
+    },
+    {
+      "id": "orbit_spark_b",
+      "kind": "glint",
+      "anchor": [
+        0.09,
+        0.42
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        6,
+        6
+      ],
+      "color": "#38bdf8",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 36,
+          "ry": 20,
+          "hz": 0.55,
+          "phase": 3.1416
+        }
+      }
+    },
+    {
+      "id": "sheen",
+      "kind": "sheen",
+      "color": "#e0f2fe",
+      "alpha": 0.18,
+      "widthPx": 52,
+      "periodSec": 3.4,
+      "sweepSec": 0.9,
+      "angleDeg": 20,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "핀볼 폭주",
+      "title": "볼 브레이커 : 네온 드롭",
+      "tagline": "100개 방화벽, 한 번에 박살내라!",
+      "cta": "플레이"
+    },
+    "zh-TW": {
+      "badge": "霓虹狂潮",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "一口氣轟碎 100 道霓虹防火牆！",
+      "cta": "遊玩"
+    },
+    "zh-CN": {
+      "badge": "霓虹狂潮",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "一口气轰碎 100 道霓虹防火墙！",
+      "cta": "游玩"
+    },
+    "ja": {
+      "badge": "爽快連撃",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "100枚のネオン壁を一気に粉砕せよ！",
+      "cta": "遊ぶ"
+    },
+    "en": {
+      "badge": "OVERDRIVE",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "Can you shatter 100 neon firewalls?",
+      "cta": "PLAY"
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "noejul-b-tw-combo",
+  "rev": 1,
+  "slug": "noejul-defense",
+  "variant": "B",
+  "angle": "value_combo",
+  "layout": {
+    "accent": "#fb923c",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "noejul_b_bg.webp",
+    "billboard": "noejul_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "combo_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        132,
+        132
+      ],
+      "color": "#fb923c",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.3,
+          "max": 0.65,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "combo_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.68
+      ],
+      "src": "noejul_b_overhang.webp",
+      "sheet": {
+        "src": "noejul_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 3.0,
+          "hz": 0.5
+        },
+        "pulseScale": {
+          "amp": 0.04,
+          "hz": 0.5
+        }
+      }
+    },
+    {
+      "id": "patrol_spark",
+      "kind": "glint",
+      "anchor": [
+        0.14,
+        0.16
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        6,
+        6
+      ],
+      "color": "#fed7aa",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "patrol": {
+          "from": [
+            0.14,
+            0.16
+          ],
+          "to": [
+            0.76,
+            0.16
+          ],
+          "periodSec": 3.6,
+          "pingPong": false,
+          "flipX": false
+        },
+        "opacity": {
+          "min": 0.25,
+          "max": 0.95,
+          "hz": 0.9
+        }
+      }
+    },
+    {
+      "id": "sheen",
+      "kind": "sheen",
+      "color": "#ffedd5",
+      "alpha": 0.16,
+      "widthPx": 60,
+      "periodSec": 3.8,
+      "sweepSec": 1.0,
+      "angleDeg": 16,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "무한 합성",
+      "title": "뇌절디펜스",
+      "tagline": "끝없는 웨이브, 무한 합체 콤보!",
+      "cta": "무료"
+    },
+    "zh-TW": {
+      "badge": "免費暢玩",
+      "title": "腦折塔防",
+      "tagline": "免費暢玩！無限合成連鎖清場",
+      "cta": "開玩"
+    },
+    "zh-CN": {
+      "badge": "免费畅玩",
+      "title": "脑折塔防",
+      "tagline": "免费畅玩！无限合成连锁清场",
+      "cta": "开玩"
+    },
+    "ja": {
+      "badge": "無料プレイ",
+      "title": "ノエジュルディフェンス",
+      "tagline": "無制限合成コンボで敵波を撃破！",
+      "cta": "無料"
+    },
+    "en": {
+      "badge": "FREE PLAY",
+      "title": "Noejul Defense",
+      "tagline": "Endless waves, free pixel merge combos!",
+      "cta": "FREE"
+    }
+  }
+}

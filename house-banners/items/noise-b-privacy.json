@@ -1,0 +1,129 @@
+{
+  "id": "noise-b-privacy",
+  "rev": 1,
+  "slug": "noise-detector",
+  "variant": "B",
+  "angle": "privacy_trust",
+  "layout": {
+    "accent": "#38bdf8",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 15,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "noise_b_bg.webp",
+    "billboard": "noise_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "shield_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -12
+      ],
+      "sizePx": [
+        130,
+        130
+      ],
+      "color": "#38bdf8",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.22,
+          "max": 0.46,
+          "hz": 0.28
+        }
+      }
+    },
+    {
+      "id": "shield_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -15
+      ],
+      "sizePx": [
+        108,
+        108
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "noise_b_overhang.webp",
+      "sheet": {
+        "src": "noise_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 5,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 1.6,
+          "hz": 0.24
+        }
+      }
+    },
+    {
+      "id": "sheen",
+      "kind": "sheen",
+      "color": "#bae6fd",
+      "alpha": 0.14,
+      "widthPx": 54,
+      "periodSec": 4.8,
+      "sweepSec": 1.2,
+      "angleDeg": 18,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "100% 기기저장",
+      "title": "새벽소리 감지기",
+      "tagline": "서버 전송 제로, 내 폰에만 안전 보관",
+      "cta": "확인"
+    },
+    "zh-TW": {
+      "badge": "100% 本機保存",
+      "title": "深夜噪音偵測器",
+      "tagline": "絕不上傳雲端，音檔僅安全留存本機",
+      "cta": "查看"
+    },
+    "zh-CN": {
+      "badge": "100% 本地保存",
+      "title": "深夜噪音侦测器",
+      "tagline": "绝不上传云端，音频仅安全留存本地",
+      "cta": "查看"
+    },
+    "ja": {
+      "badge": "完全オフライン",
+      "title": "深夜の騒音レコーダー",
+      "tagline": "外部送信ゼロ。端末内だけに安心保存",
+      "cta": "詳細"
+    },
+    "en": {
+      "badge": "100% PRIVATE",
+      "title": "DawnSoundGuard",
+      "tagline": "Zero cloud upload. Saved only on phone.",
+      "cta": "TRY"
+    }
+  }
+}

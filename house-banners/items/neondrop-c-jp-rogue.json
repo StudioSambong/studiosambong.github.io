@@ -1,0 +1,173 @@
+{
+  "id": "neondrop-c-jp-rogue",
+  "rev": 1,
+  "slug": "neondrop",
+  "variant": "C",
+  "angle": "character_charm",
+  "layout": {
+    "accent": "#34d399",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "neondrop_c_bg.webp",
+    "billboard": "neondrop_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "emerald_glow",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        132,
+        132
+      ],
+      "color": "#34d399",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.24,
+          "max": 0.54,
+          "hz": 0.4
+        }
+      }
+    },
+    {
+      "id": "turret_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.62
+      ],
+      "src": "neondrop_c_overhang.webp",
+      "sheet": {
+        "src": "neondrop_c_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.04,
+          "hz": 0.42
+        },
+        "sway": {
+          "deg": 1.6,
+          "hz": 0.26
+        }
+      }
+    },
+    {
+      "id": "glint_l",
+      "kind": "glint",
+      "anchor": [
+        0.04,
+        0.2
+      ],
+      "offsetPx": [
+        0,
+        -10
+      ],
+      "sizePx": [
+        6,
+        6
+      ],
+      "color": "#d1fae5",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.2,
+          "max": 1.0,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "glint_r",
+      "kind": "glint",
+      "anchor": [
+        0.15,
+        0.26
+      ],
+      "offsetPx": [
+        0,
+        -8
+      ],
+      "sizePx": [
+        5,
+        5
+      ],
+      "color": "#34d399",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.2,
+          "max": 1.0,
+          "hz": 0.55,
+          "phase": 2.4
+        }
+      }
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "로그라이크",
+      "title": "볼 브레이커 : 네온 드롭",
+      "tagline": "핀볼 물리 × 전략 증강체 융합 슈팅",
+      "cta": "플레이"
+    },
+    "zh-TW": {
+      "badge": "肉鴿砲塔",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "彈珠物理 × 融合增幅砲塔策略！",
+      "cta": "遊玩"
+    },
+    "zh-CN": {
+      "badge": "肉鸽炮塔",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "弹珠物理 × 融合增幅炮塔策略！",
+      "cta": "游玩"
+    },
+    "ja": {
+      "badge": "ローグライク",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "ピンボール物理×融合ビルド砲台RPG",
+      "cta": "遊ぶ"
+    },
+    "en": {
+      "badge": "ROGUELIKE",
+      "title": "Ball Breaker: Neon Drop",
+      "tagline": "Pinball physics meets fusion turret builds!",
+      "cta": "PLAY"
+    }
+  }
+}

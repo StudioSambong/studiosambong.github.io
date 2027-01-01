@@ -1,0 +1,173 @@
+{
+  "id": "noejul-c-jp-pixel",
+  "rev": 1,
+  "slug": "noejul-defense",
+  "variant": "C",
+  "angle": "character_charm",
+  "layout": {
+    "accent": "#a78bfa",
+    "scrimAlpha": 0.58,
+    "textLeftPx": 124,
+    "textRightPx": 14,
+    "overhangMaxPx": 16,
+    "adBadgeCorner": "top_left"
+  },
+  "bg": {
+    "path": "noejul_c_bg.webp",
+    "billboard": "noejul_billboard.webp"
+  },
+  "layers": [
+    {
+      "id": "aura",
+      "kind": "glow",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -14
+      ],
+      "sizePx": [
+        134,
+        134
+      ],
+      "color": "#a78bfa",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.24,
+          "max": 0.52,
+          "hz": 0.35
+        }
+      }
+    },
+    {
+      "id": "pixel_hero",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        -16
+      ],
+      "sizePx": [
+        112,
+        112
+      ],
+      "pivot": [
+        0.5,
+        0.68
+      ],
+      "src": "noejul_c_overhang.webp",
+      "sheet": {
+        "src": "noejul_c_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.045,
+          "hz": 0.36
+        },
+        "sway": {
+          "deg": 1.8,
+          "hz": 0.24
+        }
+      }
+    },
+    {
+      "id": "corner_star_a",
+      "kind": "glint",
+      "anchor": [
+        0.04,
+        0.14
+      ],
+      "offsetPx": [
+        0,
+        -10
+      ],
+      "sizePx": [
+        6,
+        6
+      ],
+      "color": "#ede9fe",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.15,
+          "max": 0.95,
+          "hz": 0.5
+        }
+      }
+    },
+    {
+      "id": "corner_star_b",
+      "kind": "glint",
+      "anchor": [
+        0.15,
+        0.22
+      ],
+      "offsetPx": [
+        0,
+        -8
+      ],
+      "sizePx": [
+        5,
+        5
+      ],
+      "color": "#a78bfa",
+      "clip": false,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.15,
+          "max": 0.95,
+          "hz": 0.5,
+          "phase": 2.1
+        }
+      }
+    }
+  ],
+  "copy": {
+    "ko": {
+      "badge": "도트 감성",
+      "title": "뇌절디펜스",
+      "tagline": "손맛 가득 레트로 도트 영웅 수호단",
+      "cta": "설치"
+    },
+    "zh-TW": {
+      "badge": "像素英雄",
+      "title": "腦折塔防",
+      "tagline": "經典 16-bit 像素英雄守護戰！",
+      "cta": "安裝"
+    },
+    "zh-CN": {
+      "badge": "像素英雄",
+      "title": "脑折塔防",
+      "tagline": "经典 16-bit 像素英雄守护战！",
+      "cta": "安装"
+    },
+    "ja": {
+      "badge": "公式ドット絵",
+      "title": "ノエジュルディフェンス",
+      "tagline": "王道ドット絵×安心設計の防衛RPG",
+      "cta": "遊ぶ"
+    },
+    "en": {
+      "badge": "PIXEL RPG",
+      "title": "Noejul Defense",
+      "tagline": "Cozy 16-bit heroes, deep merge tactics!",
+      "cta": "PLAY"
+    }
+  }
+}
