@@ -215,6 +215,18 @@
       font-size: 13.5px;
       padding: 11px 14px;
     }
+    .rival-pill {
+      display: none;
+      margin: 10px 0 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(250,204,21,0.16), rgba(0,245,255,0.14));
+      border: 1.5px solid rgba(250,204,21,0.75);
+      color: #fef08a;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+    }
     .note { margin-top: 12px; margin-bottom: 0; font-size: 12px; color: #94a3b8; }
   </style>
 </head>
@@ -225,6 +237,7 @@
       <div class="eyebrow">BALL BREAKER · NEON DROP</div>
       <h1>💎 친구 초대 선물 도착!</h1>
       <div class="gift-badge">⚡ 코어 파편 +60</div>
+      <div class=\"rival-pill\" id=\"rival-pill\"></div>
       <div class="env-pill" id="env-pill"></div>
       <p id="main-desc">지금 아래 버튼으로 <b>볼 브레이커: 네온 드롭</b>에 접속하면 <b>코어 파편 +60개</b>를 즉시 드립니다!</p>
       <div class="code-pill" id="invite-code-pill">NEON</div>
@@ -479,6 +492,35 @@
 
       if (raw) pill.textContent = raw;
       else pill.style.display = "none";
+
+      (function () {
+        var rPill = document.getElementById("rival-pill");
+        if (!rPill) return;
+        var cupParam = (getParam("cup") || "").toLowerCase().replace(/[^a-z_]/g, "");
+        var rkParam = parseInt(getParam("rank") || "0", 10);
+        var scParam = parseInt(getParam("score") || "0", 10);
+        if (!cupParam && !(rkParam > 0) && !(scParam > 0)) return;
+        var langAttr = (document.documentElement.lang || "en").toLowerCase();
+        var cupMaps = {
+          "ko": {"volt_storm":"⚡ 볼트 스톰 컵","meteor_inferno":"🔥 메테오 인페르노 컵","mirror_prism":"🌀 미러 프리즘 컵","void_gravity":"🧲 보이드 그라비티 컵","crown_overdrive":"👑 크라운 오버드라이브 컵"},
+          "ja": {"volt_storm":"⚡ ボルトストームカップ","meteor_inferno":"🔥 メテオインフェルノカップ","mirror_prism":"🌀 ミラープリズムカップ","void_gravity":"🧲 ボイドグラビティカップ","crown_overdrive":"👑 クラウンオーバードライブカップ"},
+          "zh-tw": {"volt_storm":"⚡ 雷霆風暴盃","meteor_inferno":"🔥 流星烈焰盃","mirror_prism":"🌀 鏡像稜鏡盃","void_gravity":"🧲 虛空重力盃","crown_overdrive":"👑 皇冠超頻盃"},
+          "zh-cn": {"volt_storm":"⚡ 雷霆风暴杯","meteor_inferno":"🔥 流星烈焰杯","mirror_prism":"🌀 镜像棱镜杯","void_gravity":"🧲 虚空重力杯","crown_overdrive":"👑 皇冠超频杯"},
+          "en": {"volt_storm":"⚡ Volt Storm Cup","meteor_inferno":"🔥 Meteor Inferno Cup","mirror_prism":"🌀 Mirror Prism Cup","void_gravity":"🧲 Void Gravity Cup","crown_overdrive":"👑 Crown Overdrive Cup"}
+        };
+        var cmap = cupMaps[langAttr] || (langAttr.indexOf("zh-hant") === 0 ? cupMaps["zh-tw"] : (langAttr.indexOf("zh") === 0 ? cupMaps["zh-cn"] : cupMaps["en"]));
+        var cupLabel = cmap[cupParam] || cmap["volt_storm"];
+        var scStr = scParam > 0 ? scParam.toLocaleString() : "";
+        var rkStr = rkParam > 0 ? ("#" + rkParam) : "";
+        var line = "";
+        if (langAttr.indexOf("ko") === 0) line = "🏆 친구의 " + cupLabel + " " + rkStr + (scStr ? " (" + scStr + "점)" : "") + " 도전장! 지금 기록을 깨보세요!";
+        else if (langAttr.indexOf("zh-tw") === 0 || langAttr.indexOf("zh-hant") === 0) line = "🏆 好友發來 " + cupLabel + " " + rkStr + (scStr ? " (" + scStr + "分)" : "") + " 挑戰書！你能打破嗎？";
+        else if (langAttr.indexOf("zh") === 0) line = "🏆 好友发来 " + cupLabel + " " + rkStr + (scStr ? " (" + scStr + "分)" : "") + " 挑战书！你能打破吗？";
+        else if (langAttr.indexOf("ja") === 0) line = "🏆 友達の " + cupLabel + " " + rkStr + (scStr ? " (" + scStr + "点)" : "") + " 挑戦状！記録を塗り替えよう！";
+        else line = "🏆 Rival Challenge: " + cupLabel + " " + rkStr + (scStr ? " (" + scStr + " pts)" : "") + " — Can you beat this score?";
+        rPill.textContent = line;
+        rPill.style.display = "block";
+      })();
 
       pill.addEventListener("click", function () {
         if (raw) {
