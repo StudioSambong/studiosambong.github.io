@@ -1,6 +1,6 @@
 {
   "id": "neondrop-c-jp-rogue",
-  "rev": 1,
+  "rev": 2,
   "slug": "neondrop",
   "releasedAt": "2026-12-20",
   "priority": 0,
@@ -107,7 +107,7 @@
       "motion": {
         "opacity": {
           "min": 0.2,
-          "max": 1.0,
+          "max": 1,
           "hz": 0.55
         }
       }
@@ -133,7 +133,7 @@
       "motion": {
         "opacity": {
           "min": 0.2,
-          "max": 1.0,
+          "max": 1,
           "hz": 0.55,
           "phase": 2.4
         }

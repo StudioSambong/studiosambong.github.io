@@ -1,6 +1,6 @@
 {
   "id": "neondrop-a-action",
-  "rev": 1,
+  "rev": 2,
   "slug": "neondrop",
   "releasedAt": "2026-12-20",
   "priority": 0,
@@ -110,7 +110,7 @@
           "rx": 36,
           "ry": 20,
           "hz": 0.55,
-          "phase": 0.0
+          "phase": 0
         }
       }
     },

@@ -1,6 +1,6 @@
 {
   "id": "noise-a-curiosity",
-  "rev": 1,
+  "rev": 2,
   "slug": "noise-detector",
   "releasedAt": "2026-12-12",
   "priority": 0,
@@ -78,7 +78,7 @@
       "motion": {
         "bob": {
           "ampX": 0,
-          "ampY": 2.0,
+          "ampY": 2,
           "hz": 0.26
         }
       }
@@ -108,7 +108,7 @@
         },
         "opacity": {
           "min": 0.15,
-          "max": 1.0,
+          "max": 1,
           "hz": 0.7
         }
       }
@@ -119,7 +119,7 @@
       "color": "#5eead4",
       "alpha": 0.12,
       "widthPx": 48,
-      "periodSec": 5.0,
+      "periodSec": 5,
       "sweepSec": 1.2,
       "angleDeg": 20,
       "clip": true,

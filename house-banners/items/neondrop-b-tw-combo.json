@@ -1,6 +1,6 @@
 {
   "id": "neondrop-b-tw-combo",
-  "rev": 1,
+  "rev": 2,
   "slug": "neondrop",
   "releasedAt": "2026-12-20",
   "priority": 0,
@@ -78,7 +78,7 @@
       "motion": {
         "bob": {
           "ampX": 0,
-          "ampY": 3.0,
+          "ampY": 3,
           "hz": 0.44
         },
         "pulseScale": {

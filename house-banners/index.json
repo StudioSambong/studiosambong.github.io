@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "version": "2027-01-01.4",
+  "version": "2027-01-01.5",
   "rotateSec": 8,
   "minShowBeforeAdmobSec": 8,
   "cdnBase": "https://studiosambong.com/assets/house-banners/",
@@ -15,7 +15,7 @@
   "items": [
     {
       "id": "noejul-a-kr-burst",
-      "rev": 1,
+      "rev": 2,
       "slug": "noejul-defense",
       "releasedAt": "2026-12-01",
       "priority": 0,
@@ -47,7 +47,7 @@
     },
     {
       "id": "noejul-b-tw-combo",
-      "rev": 1,
+      "rev": 2,
       "slug": "noejul-defense",
       "releasedAt": "2026-12-01",
       "priority": 0,
@@ -79,7 +79,7 @@
     },
     {
       "id": "noejul-c-jp-pixel",
-      "rev": 1,
+      "rev": 2,
       "slug": "noejul-defense",
       "releasedAt": "2026-12-01",
       "priority": 0,
@@ -111,7 +111,7 @@
     },
     {
       "id": "noise-a-curiosity",
-      "rev": 1,
+      "rev": 2,
       "slug": "noise-detector",
       "releasedAt": "2026-12-12",
       "priority": 0,
@@ -143,7 +143,7 @@
     },
     {
       "id": "noise-b-privacy",
-      "rev": 1,
+      "rev": 2,
       "slug": "noise-detector",
       "releasedAt": "2026-12-12",
       "priority": 0,
@@ -175,7 +175,7 @@
     },
     {
       "id": "noise-c-sleep",
-      "rev": 1,
+      "rev": 2,
       "slug": "noise-detector",
       "releasedAt": "2026-12-12",
       "priority": 0,
@@ -207,7 +207,7 @@
     },
     {
       "id": "neondrop-a-action",
-      "rev": 1,
+      "rev": 2,
       "slug": "neondrop",
       "releasedAt": "2026-12-20",
       "priority": 0,
@@ -239,7 +239,7 @@
     },
     {
       "id": "neondrop-b-tw-combo",
-      "rev": 1,
+      "rev": 2,
       "slug": "neondrop",
       "releasedAt": "2026-12-20",
       "priority": 0,
@@ -271,7 +271,7 @@
     },
     {
       "id": "neondrop-c-jp-rogue",
-      "rev": 1,
+      "rev": 2,
       "slug": "neondrop",
       "releasedAt": "2026-12-20",
       "priority": 0,
