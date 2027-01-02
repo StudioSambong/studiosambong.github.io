@@ -1,8 +1,9 @@
 {
   "schema": 2,
-  "version": "2027-01-01.5",
+  "version": "2027-01-02.1",
   "rotateSec": 8,
-  "minShowBeforeAdmobSec": 8,
+  "minShowBeforeAdmobSec": 30,
+  "pushBoostSec": 30,
   "cdnBase": "https://studiosambong.com/assets/house-banners/",
   "itemsBase": "https://studiosambong.com/house-banners/items/",
   "limits": {

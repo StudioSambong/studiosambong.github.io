@@ -1,27 +1,25 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coin Breaker: Medal Drop — Friend Invite</title>
-  <link rel="icon" type="image/png" href="https://studiosambong.com/assets/studio-symbol.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Coin Breaker: Medal Drop — Friend Invite Gift (+500G &amp; 2 Tickets)" />
-  <meta property="og:description" content="Full-3D Coin Pusher Arcade! Claim +500G &amp; 2 Skip Tickets with your friend's invite." />
-  <meta property="og:image" content="https://studiosambong.com/assets/studio-symbol.png" />
+  <title>Coin Breaker: Medal Drop — Invite</title>
   <script>
   (function () {
-    var lang = ((navigator.language || "") + "").toLowerCase();
+    var q = window.location.search || "";
+    var p = new URLSearchParams(q);
+    var lang = (p.get("lang") || navigator.language || "en").toLowerCase();
     var target = "./coinbreaker-en.html";
     if (lang.indexOf("ko") === 0) target = "./coinbreaker-ko.html";
+    else if (lang.indexOf("zh-cn") === 0 || lang.indexOf("zh-sg") === 0 || lang.indexOf("zh-hans") === 0) target = "./coinbreaker-zh-cn.html";
     else if (lang.indexOf("zh") === 0) target = "./coinbreaker-zh-tw.html";
     else if (lang.indexOf("ja") === 0) target = "./coinbreaker-ja.html";
-    window.location.replace(target + (window.location.search || ""));
+    window.location.replace(target + q);
   })();
   </script>
 </head>
-<body style="background:#140c2b;color:#fff8d6;font-family:sans-serif;text-align:center;padding:48px 16px;">
-  <p>Redirecting to Coin Breaker: Medal Drop Invite...</p>
+<body style="background:#140c2b;color:#fffdf5;font-family:sans-serif;text-align:center;padding-top:40px;">
+  <p>Redirecting to Coin Breaker: Medal Drop...</p>
   <p><a href="./coinbreaker-ko.html" style="color:#f5c451;">Continue</a></p>
 </body>
 </html>
