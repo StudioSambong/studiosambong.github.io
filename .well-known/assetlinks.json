@@ -25,5 +25,19 @@
         "17:C3:CC:A7:69:49:D2:1F:CB:09:3D:B6:60:09:30:63:15:68:28:16:80:FE:E9:17:2A:EB:77:65:1B:F4:B4:75"
       ]
     }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sambong.coinbreaker",
+      "sha256_cert_fingerprints": [
+        "4B:C8:A5:FF:92:C5:6F:53:35:1C:8F:EA:23:57:F9:13:82:67:69:EF:40:04:87:E7:CA:2E:9A:26:6C:69:69:19",
+        "17:C3:CC:A7:69:49:D2:1F:CB:09:3D:B6:60:09:30:63:15:68:28:16:80:FE:E9:17:2A:EB:77:65:1B:F4:B4:75",
+        "99:E2:3A:92:94:B7:A4:03:C8:27:2D:72:2C:14:65:D9:79:12:C3:D3:22:BD:D5:3E:C4:D6:B3:AC:E2:7A:C8:CE"
+      ]
+    }
   }
 ]
