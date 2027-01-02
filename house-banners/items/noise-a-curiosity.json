@@ -1,7 +1,7 @@
 {
   "angle": "curiosity_alert",
   "bg": {
-    "billboard": "noise_a_sq.webp",
+    "billboard": "noise_billboard.webp",
     "path": "noise_a_bg.webp",
     "square": "noise_a_sq.webp"
   },
@@ -156,7 +156,145 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-12",
-  "rev": 3,
+  "rev": 4,
   "slug": "noise-detector",
-  "variant": "A"
+  "variant": "A",
+  "squareLayers": [
+    {
+      "id": "sq_alert_glow",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        246,
+        246
+      ],
+      "color": "#2dd4bf",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.22,
+          "max": 0.62,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "sq_wave_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        224,
+        190
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "noise_a_overhang.webp",
+      "sheet": {
+        "src": "noise_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 4.5,
+          "hz": 0.28
+        }
+      }
+    },
+    {
+      "id": "sq_ping_l",
+      "kind": "glint",
+      "anchor": [
+        0.2,
+        0.22
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        10,
+        10
+      ],
+      "color": "#99f6e4",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.35,
+          "hz": 0.65
+        },
+        "opacity": {
+          "min": 0.15,
+          "max": 1.0,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "sq_ping_r",
+      "kind": "glint",
+      "anchor": [
+        0.8,
+        0.26
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        8,
+        8
+      ],
+      "color": "#fde047",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.3,
+          "hz": 0.65
+        },
+        "opacity": {
+          "min": 0.15,
+          "max": 0.95,
+          "hz": 0.65,
+          "phase": 2.1
+        }
+      }
+    },
+    {
+      "id": "sq_sheen",
+      "kind": "sheen",
+      "color": "#5eead4",
+      "alpha": 0.13,
+      "widthPx": 52,
+      "periodSec": 4.6,
+      "sweepSec": 1.2,
+      "clip": true,
+      "minTier": "full"
+    }
+  ]
 }

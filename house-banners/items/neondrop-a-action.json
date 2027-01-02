@@ -1,7 +1,7 @@
 {
   "angle": "urgency_burst",
   "bg": {
-    "billboard": "neondrop_a_sq.webp",
+    "billboard": "neondrop_billboard.webp",
     "path": "neondrop_a_bg.webp",
     "square": "neondrop_a_sq.webp"
   },
@@ -184,7 +184,142 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-20",
-  "rev": 3,
+  "rev": 4,
   "slug": "neondrop",
-  "variant": "A"
+  "variant": "A",
+  "squareLayers": [
+    {
+      "id": "sq_orb_glow",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        250,
+        250
+      ],
+      "color": "#38bdf8",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.32,
+          "max": 0.7,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "sq_orb_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        224,
+        190
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "neondrop_a_overhang.webp",
+      "sheet": {
+        "src": "neondrop_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 6.0,
+          "hz": 0.5
+        },
+        "sway": {
+          "deg": 3.6,
+          "hz": 0.4
+        }
+      }
+    },
+    {
+      "id": "sq_orbit_a",
+      "kind": "glint",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        10,
+        10
+      ],
+      "color": "#e0f2fe",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 96,
+          "ry": 52,
+          "hz": 0.58,
+          "phase": 0
+        }
+      }
+    },
+    {
+      "id": "sq_orbit_b",
+      "kind": "glint",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        9,
+        9
+      ],
+      "color": "#f472b6",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "rx": 96,
+          "ry": 52,
+          "hz": 0.58,
+          "phase": 3.1416
+        }
+      }
+    },
+    {
+      "id": "sq_sheen",
+      "kind": "sheen",
+      "color": "#e0f2fe",
+      "alpha": 0.17,
+      "widthPx": 60,
+      "periodSec": 3.8,
+      "sweepSec": 1.0,
+      "clip": true,
+      "minTier": "full"
+    }
+  ]
 }

@@ -1,7 +1,7 @@
 {
   "angle": "character_charm",
   "bg": {
-    "billboard": "noejul_c_sq.webp",
+    "billboard": "noejul_billboard.webp",
     "path": "noejul_c_bg.webp",
     "square": "noejul_c_sq.webp"
   },
@@ -170,7 +170,175 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-01",
-  "rev": 3,
+  "rev": 4,
   "slug": "noejul-defense",
-  "variant": "C"
+  "variant": "C",
+  "squareLayers": [
+    {
+      "id": "sq_aura",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        240,
+        240
+      ],
+      "color": "#c084fc",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.26,
+          "max": 0.56,
+          "hz": 0.38
+        }
+      }
+    },
+    {
+      "id": "sq_pixel_hero",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.4
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        222,
+        188
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "noejul_c_overhang.webp",
+      "sheet": {
+        "src": "noejul_c_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.045,
+          "hz": 0.36
+        },
+        "sway": {
+          "deg": 2.2,
+          "hz": 0.25
+        }
+      }
+    },
+    {
+      "id": "sq_star_a",
+      "kind": "glint",
+      "anchor": [
+        0.18,
+        0.18
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        9,
+        9
+      ],
+      "color": "#f5d0fe",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.98,
+          "hz": 0.52
+        },
+        "pulseScale": {
+          "amp": 0.3,
+          "hz": 0.52
+        }
+      }
+    },
+    {
+      "id": "sq_star_b",
+      "kind": "glint",
+      "anchor": [
+        0.82,
+        0.22
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        8,
+        8
+      ],
+      "color": "#fde047",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.96,
+          "hz": 0.5,
+          "phase": 2.1
+        },
+        "pulseScale": {
+          "amp": 0.28,
+          "hz": 0.5
+        }
+      }
+    },
+    {
+      "id": "sq_star_c",
+      "kind": "glint",
+      "anchor": [
+        0.78,
+        0.58
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#e9d5ff",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.16,
+          "max": 0.92,
+          "hz": 0.44,
+          "phase": 3.8
+        }
+      }
+    },
+    {
+      "id": "sq_sheen",
+      "kind": "sheen",
+      "color": "#f5d0fe",
+      "alpha": 0.13,
+      "widthPx": 52,
+      "periodSec": 4.8,
+      "sweepSec": 1.2,
+      "clip": true,
+      "minTier": "full"
+    }
+  ]
 }

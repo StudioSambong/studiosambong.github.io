@@ -1,7 +1,7 @@
 {
   "angle": "privacy_trust",
   "bg": {
-    "billboard": "noise_b_sq.webp",
+    "billboard": "noise_billboard.webp",
     "path": "noise_b_bg.webp",
     "square": "noise_b_sq.webp"
   },
@@ -126,7 +126,137 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-12",
-  "rev": 3,
+  "rev": 4,
   "slug": "noise-detector",
-  "variant": "B"
+  "variant": "B",
+  "squareLayers": [
+    {
+      "id": "sq_shield_glow",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        240,
+        240
+      ],
+      "color": "#38bdf8",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.22,
+          "max": 0.52,
+          "hz": 0.3
+        }
+      }
+    },
+    {
+      "id": "sq_shield_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        216,
+        184
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "noise_b_overhang.webp",
+      "sheet": {
+        "src": "noise_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 5,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0,
+          "ampY": 3.8,
+          "hz": 0.24
+        }
+      }
+    },
+    {
+      "id": "sq_rim_l",
+      "kind": "glint",
+      "anchor": [
+        0.24,
+        0.24
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        8,
+        8
+      ],
+      "color": "#7dd3fc",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.92,
+          "hz": 0.38
+        }
+      }
+    },
+    {
+      "id": "sq_rim_r",
+      "kind": "glint",
+      "anchor": [
+        0.76,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        7,
+        7
+      ],
+      "color": "#5eead4",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.9,
+          "hz": 0.36,
+          "phase": 2.0
+        }
+      }
+    },
+    {
+      "id": "sq_sheen",
+      "kind": "sheen",
+      "color": "#bae6fd",
+      "alpha": 0.14,
+      "widthPx": 56,
+      "periodSec": 4.8,
+      "sweepSec": 1.2,
+      "clip": true,
+      "minTier": "full"
+    }
+  ]
 }

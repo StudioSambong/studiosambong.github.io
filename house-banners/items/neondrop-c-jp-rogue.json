@@ -1,7 +1,7 @@
 {
   "angle": "character_charm",
   "bg": {
-    "billboard": "neondrop_c_sq.webp",
+    "billboard": "neondrop_billboard.webp",
     "path": "neondrop_c_bg.webp",
     "square": "neondrop_c_sq.webp"
   },
@@ -170,7 +170,148 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-20",
-  "rev": 3,
+  "rev": 4,
   "slug": "neondrop",
-  "variant": "C"
+  "variant": "C",
+  "squareLayers": [
+    {
+      "id": "sq_emerald_glow",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        244,
+        244
+      ],
+      "color": "#34d399",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.26,
+          "max": 0.58,
+          "hz": 0.42
+        }
+      }
+    },
+    {
+      "id": "sq_turret_sprite",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.4
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        228,
+        194
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "neondrop_c_overhang.webp",
+      "sheet": {
+        "src": "neondrop_c_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 6,
+        "loop": true,
+        "pingPong": true
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.045,
+          "hz": 0.42
+        },
+        "sway": {
+          "deg": 2.0,
+          "hz": 0.28
+        }
+      }
+    },
+    {
+      "id": "sq_glint_l",
+      "kind": "glint",
+      "anchor": [
+        0.16,
+        0.22
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        9,
+        9
+      ],
+      "color": "#6ee7b7",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.2,
+          "max": 1.0,
+          "hz": 0.55
+        },
+        "pulseScale": {
+          "amp": 0.28,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "sq_glint_r",
+      "kind": "glint",
+      "anchor": [
+        0.84,
+        0.3
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        8,
+        8
+      ],
+      "color": "#38bdf8",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.2,
+          "max": 1.0,
+          "hz": 0.55,
+          "phase": 2.4
+        },
+        "pulseScale": {
+          "amp": 0.28,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "sq_sheen",
+      "kind": "sheen",
+      "color": "#a7f3d0",
+      "alpha": 0.14,
+      "widthPx": 54,
+      "periodSec": 4.6,
+      "sweepSec": 1.15,
+      "clip": true,
+      "minTier": "full"
+    }
+  ]
 }
