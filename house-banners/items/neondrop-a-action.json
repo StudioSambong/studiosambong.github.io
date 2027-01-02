@@ -1,83 +1,82 @@
 {
-  "id": "neondrop-a-action",
-  "rev": 2,
-  "slug": "neondrop",
-  "releasedAt": "2026-12-20",
-  "priority": 0,
-  "variant": "A",
   "angle": "urgency_burst",
-  "layout": {
-    "accent": "#38bdf8",
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124,
-    "textRightPx": 14,
-    "overhangMaxPx": 16,
-    "adBadgeCorner": "top_left"
-  },
   "bg": {
+    "billboard": "neondrop_a_sq.webp",
     "path": "neondrop_a_bg.webp",
-    "billboard": "neondrop_billboard.webp"
+    "square": "neondrop_a_sq.webp"
   },
+  "copy": {
+    "en": {
+      "badge": "OVERDRIVE",
+      "cta": "PLAY",
+      "tagline": "Can you shatter 100 neon firewalls?",
+      "title": "Ball Breaker: Neon Drop"
+    },
+    "ja": {
+      "badge": "爽快連撃",
+      "cta": "遊ぶ",
+      "tagline": "100枚のネオン壁を一気に粉砕せよ！",
+      "title": "Ball Breaker: Neon Drop"
+    },
+    "ko": {
+      "badge": "핀볼 폭주",
+      "cta": "플레이",
+      "tagline": "100개 방화벽, 한 번에 박살내라!",
+      "title": "볼 브레이커 : 네온 드롭"
+    },
+    "zh-CN": {
+      "badge": "霓虹狂潮",
+      "cta": "游玩",
+      "tagline": "一口气轰碎 100 道霓虹防火墙！",
+      "title": "Ball Breaker: Neon Drop"
+    },
+    "zh-TW": {
+      "badge": "霓虹狂潮",
+      "cta": "遊玩",
+      "tagline": "一口氣轟碎 100 道霓虹防火牆！",
+      "title": "Ball Breaker: Neon Drop"
+    }
+  },
+  "id": "neondrop-a-action",
   "layers": [
     {
-      "id": "orb_glow",
-      "kind": "glow",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        132,
-        132
-      ],
-      "color": "#38bdf8",
       "clip": false,
+      "color": "#38bdf8",
+      "id": "orb_glow",
+      "kind": "glow",
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.3,
+          "hz": 0.65,
           "max": 0.66,
-          "hz": 0.65
+          "min": 0.3
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        132.0,
+        132.0
+      ]
     },
     {
-      "id": "orb_sprite",
-      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -16
-      ],
-      "sizePx": [
-        112,
-        112
-      ],
-      "pivot": [
-        0.5,
-        0.58
-      ],
-      "src": "neondrop_a_overhang.webp",
-      "sheet": {
-        "src": "neondrop_a_ov_6f.webp",
-        "frames": 6,
-        "cols": 6,
-        "fps": 8,
-        "loop": true,
-        "pingPong": false
-      },
       "clip": false,
+      "id": "orb_sprite",
+      "kind": "sprite",
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
+          "ampX": 0.0,
           "ampY": 2.6,
           "hz": 0.48
         },
@@ -85,105 +84,107 @@
           "deg": 3.2,
           "hz": 0.4
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -16.0
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ],
+      "sheet": {
+        "cols": 6.0,
+        "fps": 8.0,
+        "frames": 6.0,
+        "loop": true,
+        "pingPong": false,
+        "src": "neondrop_a_ov_6f.webp"
+      },
+      "sizePx": [
+        112.0,
+        112.0
+      ],
+      "src": "neondrop_a_overhang.webp"
     },
     {
+      "anchor": [
+        0.09,
+        0.42
+      ],
+      "clip": false,
+      "color": "#e0f2fe",
       "id": "orbit_spark_a",
       "kind": "glint",
+      "minTier": "full",
+      "motion": {
+        "orbit": {
+          "hz": 0.55,
+          "phase": 0.0,
+          "rx": 36.0,
+          "ry": 20.0
+        }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        7.0,
+        7.0
+      ]
+    },
+    {
       "anchor": [
         0.09,
         0.42
       ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        7,
-        7
-      ],
-      "color": "#e0f2fe",
       "clip": false,
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "rx": 36,
-          "ry": 20,
-          "hz": 0.55,
-          "phase": 0
-        }
-      }
-    },
-    {
+      "color": "#38bdf8",
       "id": "orbit_spark_b",
       "kind": "glint",
-      "anchor": [
-        0.09,
-        0.42
-      ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        6,
-        6
-      ],
-      "color": "#38bdf8",
-      "clip": false,
       "minTier": "full",
       "motion": {
         "orbit": {
-          "rx": 36,
-          "ry": 20,
           "hz": 0.55,
-          "phase": 3.1416
+          "phase": 3.1416,
+          "rx": 36.0,
+          "ry": 20.0
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        6.0,
+        6.0
+      ]
     },
     {
+      "alpha": 0.18,
+      "angleDeg": 20.0,
+      "clip": true,
+      "color": "#e0f2fe",
       "id": "sheen",
       "kind": "sheen",
-      "color": "#e0f2fe",
-      "alpha": 0.18,
-      "widthPx": 52,
+      "minTier": "full",
       "periodSec": 3.4,
       "sweepSec": 0.9,
-      "angleDeg": 20,
-      "clip": true,
-      "minTier": "full"
+      "widthPx": 52.0
     }
   ],
-  "copy": {
-    "ko": {
-      "badge": "핀볼 폭주",
-      "title": "볼 브레이커 : 네온 드롭",
-      "tagline": "100개 방화벽, 한 번에 박살내라!",
-      "cta": "플레이"
-    },
-    "zh-TW": {
-      "badge": "霓虹狂潮",
-      "title": "Ball Breaker: Neon Drop",
-      "tagline": "一口氣轟碎 100 道霓虹防火牆！",
-      "cta": "遊玩"
-    },
-    "zh-CN": {
-      "badge": "霓虹狂潮",
-      "title": "Ball Breaker: Neon Drop",
-      "tagline": "一口气轰碎 100 道霓虹防火墙！",
-      "cta": "游玩"
-    },
-    "ja": {
-      "badge": "爽快連撃",
-      "title": "Ball Breaker: Neon Drop",
-      "tagline": "100枚のネオン壁を一気に粉砕せよ！",
-      "cta": "遊ぶ"
-    },
-    "en": {
-      "badge": "OVERDRIVE",
-      "title": "Ball Breaker: Neon Drop",
-      "tagline": "Can you shatter 100 neon firewalls?",
-      "cta": "PLAY"
-    }
-  }
+  "layout": {
+    "accent": "#38bdf8",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-20",
+  "rev": 3,
+  "slug": "neondrop",
+  "variant": "A"
 }

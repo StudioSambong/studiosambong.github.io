@@ -1263,7 +1263,7 @@
 
       function findCallerItem() {
         if (!fromSlug) return null;
-        const all = [...(state.data.games || []), ...(state.data.apps || [])];
+        const all = [...(state.data.games || []), ...(state.data.apps || []), ...(state.data.hiddenSources || [])];
         return all.find((i) => String(i.slug || "").toLowerCase() === fromSlug) || null;
       }
 

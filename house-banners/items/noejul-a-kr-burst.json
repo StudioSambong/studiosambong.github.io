@@ -1,83 +1,82 @@
 {
-  "id": "noejul-a-kr-burst",
-  "rev": 2,
-  "slug": "noejul-defense",
-  "releasedAt": "2026-12-01",
-  "priority": 0,
-  "variant": "A",
   "angle": "urgency_burst",
-  "layout": {
-    "accent": "#f5c451",
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124,
-    "textRightPx": 14,
-    "overhangMaxPx": 16,
-    "adBadgeCorner": "top_left"
-  },
   "bg": {
+    "billboard": "noejul_a_sq.webp",
     "path": "noejul_bg.webp",
-    "billboard": "noejul_billboard.webp"
+    "square": "noejul_a_sq.webp"
   },
+  "copy": {
+    "en": {
+      "badge": "MERGE CRIT",
+      "cta": "PLAY",
+      "tagline": "Merge fast, unleash pixel chain crits!",
+      "title": "Noejul Defense"
+    },
+    "ja": {
+      "badge": "爽快コンボ",
+      "cta": "遊ぶ",
+      "tagline": "合成するほど爆発！爽快ドット防衛",
+      "title": "ノエジュルディフェンス"
+    },
+    "ko": {
+      "badge": "즉시 폭딜",
+      "cta": "설치",
+      "tagline": "합칠수록 터지는 극딜 픽셀 방어!",
+      "title": "뇌절디펜스"
+    },
+    "zh-CN": {
+      "badge": "极速暴击",
+      "cta": "安装",
+      "tagline": "越合越炸！极速连锁像素暴击",
+      "title": "脑折塔防"
+    },
+    "zh-TW": {
+      "badge": "極速暴擊",
+      "cta": "安裝",
+      "tagline": "越合越炸！極速連鎖像素暴擊",
+      "title": "腦折塔防"
+    }
+  },
+  "id": "noejul-a-kr-burst",
   "layers": [
     {
-      "id": "hero_glow",
-      "kind": "glow",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        132,
-        132
-      ],
-      "color": "#f5c451",
       "clip": false,
+      "color": "#f5c451",
+      "id": "hero_glow",
+      "kind": "glow",
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.28,
+          "hz": 0.55,
           "max": 0.62,
-          "hz": 0.55
+          "min": 0.28
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        132.0,
+        132.0
+      ]
     },
     {
-      "id": "hero_sprite",
-      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -16
-      ],
-      "sizePx": [
-        112,
-        112
-      ],
-      "pivot": [
-        0.5,
-        0.68
-      ],
-      "src": "noejul_a_overhang.webp",
-      "sheet": {
-        "src": "noejul_a_ov_6f.webp",
-        "frames": 6,
-        "cols": 6,
-        "fps": 8,
-        "loop": true,
-        "pingPong": false
-      },
       "clip": false,
+      "id": "hero_sprite",
+      "kind": "sprite",
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
+          "ampX": 0.0,
           "ampY": 2.4,
           "hz": 0.42
         },
@@ -85,116 +84,118 @@
           "deg": 2.5,
           "hz": 0.3
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -16.0
+      ],
+      "pivot": [
+        0.5,
+        0.68
+      ],
+      "sheet": {
+        "cols": 6.0,
+        "fps": 8.0,
+        "frames": 6.0,
+        "loop": true,
+        "pingPong": false,
+        "src": "noejul_a_ov_6f.webp"
+      },
+      "sizePx": [
+        112.0,
+        112.0
+      ],
+      "src": "noejul_a_overhang.webp"
     },
     {
+      "anchor": [
+        0.09,
+        0.35
+      ],
+      "clip": false,
+      "color": "#fff7d6",
       "id": "glint_1",
       "kind": "glint",
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "hz": 0.85,
+          "max": 1.0,
+          "min": 0.25
+        },
+        "orbit": {
+          "hz": 0.48,
+          "phase": 0.0,
+          "rx": 36.0,
+          "ry": 18.0
+        }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        7.0,
+        7.0
+      ]
+    },
+    {
       "anchor": [
         0.09,
         0.35
       ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        7,
-        7
-      ],
-      "color": "#fff7d6",
       "clip": false,
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "rx": 36,
-          "ry": 18,
-          "hz": 0.48,
-          "phase": 0
-        },
-        "opacity": {
-          "min": 0.25,
-          "max": 1,
-          "hz": 0.85
-        }
-      }
-    },
-    {
+      "color": "#f5c451",
       "id": "glint_2",
       "kind": "glint",
-      "anchor": [
-        0.09,
-        0.35
-      ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        5,
-        5
-      ],
-      "color": "#f5c451",
-      "clip": false,
       "minTier": "full",
       "motion": {
-        "orbit": {
-          "rx": 34,
-          "ry": 16,
-          "hz": 0.48,
-          "phase": 3.1416
-        },
         "opacity": {
-          "min": 0.25,
-          "max": 0.95,
           "hz": 0.72,
+          "max": 0.95,
+          "min": 0.25,
           "phase": 1.5
+        },
+        "orbit": {
+          "hz": 0.48,
+          "phase": 3.1416,
+          "rx": 34.0,
+          "ry": 16.0
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        5.0,
+        5.0
+      ]
     },
     {
+      "alpha": 0.16,
+      "angleDeg": 18.0,
+      "clip": true,
+      "color": "#ffffff",
       "id": "sheen",
       "kind": "sheen",
-      "color": "#ffffff",
-      "alpha": 0.16,
-      "widthPx": 56,
+      "minTier": "full",
       "periodSec": 4.2,
       "sweepSec": 1.1,
-      "angleDeg": 18,
-      "clip": true,
-      "minTier": "full"
+      "widthPx": 56.0
     }
   ],
-  "copy": {
-    "ko": {
-      "badge": "즉시 폭딜",
-      "title": "뇌절디펜스",
-      "tagline": "합칠수록 터지는 극딜 픽셀 방어!",
-      "cta": "설치"
-    },
-    "zh-TW": {
-      "badge": "極速暴擊",
-      "title": "腦折塔防",
-      "tagline": "越合越炸！極速連鎖像素暴擊",
-      "cta": "安裝"
-    },
-    "zh-CN": {
-      "badge": "极速暴击",
-      "title": "脑折塔防",
-      "tagline": "越合越炸！极速连锁像素暴击",
-      "cta": "安装"
-    },
-    "ja": {
-      "badge": "爽快コンボ",
-      "title": "ノエジュルディフェンス",
-      "tagline": "合成するほど爆発！爽快ドット防衛",
-      "cta": "遊ぶ"
-    },
-    "en": {
-      "badge": "MERGE CRIT",
-      "title": "Noejul Defense",
-      "tagline": "Merge fast, unleash pixel chain crits!",
-      "cta": "PLAY"
-    }
-  }
+  "layout": {
+    "accent": "#f5c451",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-01",
+  "rev": 3,
+  "slug": "noejul-defense",
+  "variant": "A"
 }

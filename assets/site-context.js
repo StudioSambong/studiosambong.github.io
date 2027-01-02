@@ -168,7 +168,7 @@
   function findItem(catalog, slug) {
     const target = safeSlug(slug);
     if (!target || !catalog) return null;
-    const all = [...(catalog.games || []), ...(catalog.apps || [])];
+    const all = [...(catalog.games || []), ...(catalog.apps || []), ...(catalog.hiddenSources || [])];
     return all.find((item) => safeSlug(item.slug) === target) || null;
   }
 

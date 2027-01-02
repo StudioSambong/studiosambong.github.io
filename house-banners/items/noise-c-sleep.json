@@ -1,83 +1,82 @@
 {
-  "id": "noise-c-sleep",
-  "rev": 2,
-  "slug": "noise-detector",
-  "releasedAt": "2026-12-12",
-  "priority": 0,
-  "variant": "C",
   "angle": "sleep_calm",
-  "layout": {
-    "accent": "#818cf8",
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124,
-    "textRightPx": 14,
-    "overhangMaxPx": 14,
-    "adBadgeCorner": "top_left"
-  },
   "bg": {
+    "billboard": "noise_c_sq.webp",
     "path": "noise_c_bg.webp",
-    "billboard": "noise_billboard.webp"
+    "square": "noise_c_sq.webp"
   },
+  "copy": {
+    "en": {
+      "badge": "SLEEP LOG",
+      "cta": "GET",
+      "tagline": "Auto-log peak dB spikes while you rest.",
+      "title": "DawnSoundGuard"
+    },
+    "ja": {
+      "badge": "騒音ログ",
+      "cta": "入手",
+      "tagline": "就寝中の騒音時刻とdBを自動ログ化",
+      "title": "深夜の騒音レコーダー"
+    },
+    "ko": {
+      "badge": "층간소음 기록",
+      "cta": "설치",
+      "tagline": "야간·층간소음 시간과 dB 자동 정리",
+      "title": "새벽소리 감지기"
+    },
+    "zh-CN": {
+      "badge": "夜间记录",
+      "cta": "安装",
+      "tagline": "自动记录楼上噪音时间与峰值分贝",
+      "title": "深夜噪音侦测器"
+    },
+    "zh-TW": {
+      "badge": "夜間紀錄",
+      "cta": "安裝",
+      "tagline": "自動記錄樓上噪音時間與峰值分貝",
+      "title": "深夜噪音偵測器"
+    }
+  },
+  "id": "noise-c-sleep",
   "layers": [
     {
-      "id": "moon_glow",
-      "kind": "glow",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -12
-      ],
-      "sizePx": [
-        132,
-        132
-      ],
-      "color": "#818cf8",
       "clip": false,
+      "color": "#818cf8",
+      "id": "moon_glow",
+      "kind": "glow",
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.2,
+          "hz": 0.2,
           "max": 0.45,
-          "hz": 0.2
+          "min": 0.2
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -12.0
+      ],
+      "sizePx": [
+        132.0,
+        132.0
+      ]
     },
     {
-      "id": "moon_sprite",
-      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        -14
-      ],
-      "sizePx": [
-        108,
-        108
-      ],
-      "pivot": [
-        0.5,
-        0.52
-      ],
-      "src": "noise_c_overhang.webp",
-      "sheet": {
-        "src": "noise_c_ov_6f.webp",
-        "frames": 6,
-        "cols": 6,
-        "fps": 5,
-        "loop": true,
-        "pingPong": true
-      },
       "clip": false,
+      "id": "moon_sprite",
+      "kind": "sprite",
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
+          "ampX": 0.0,
           "ampY": 2.2,
           "hz": 0.22
         },
@@ -85,92 +84,94 @@
           "deg": 1.4,
           "hz": 0.16
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "pivot": [
+        0.5,
+        0.52
+      ],
+      "sheet": {
+        "cols": 6.0,
+        "fps": 5.0,
+        "frames": 6.0,
+        "loop": true,
+        "pingPong": true,
+        "src": "noise_c_ov_6f.webp"
+      },
+      "sizePx": [
+        108.0,
+        108.0
+      ],
+      "src": "noise_c_overhang.webp"
     },
     {
-      "id": "star_l",
-      "kind": "glint",
       "anchor": [
         0.04,
         0.16
       ],
-      "offsetPx": [
-        0,
-        -8
-      ],
-      "sizePx": [
-        5,
-        5
-      ],
-      "color": "#e0e7ff",
       "clip": false,
+      "color": "#e0e7ff",
+      "id": "star_l",
+      "kind": "glint",
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.15,
+          "hz": 0.3,
           "max": 0.9,
-          "hz": 0.3
+          "min": 0.15
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -8.0
+      ],
+      "sizePx": [
+        5.0,
+        5.0
+      ]
     },
     {
-      "id": "star_r",
-      "kind": "glint",
       "anchor": [
         0.15,
         0.24
       ],
-      "offsetPx": [
-        0,
-        -6
-      ],
-      "sizePx": [
-        4,
-        4
-      ],
-      "color": "#c7d2fe",
       "clip": false,
+      "color": "#c7d2fe",
+      "id": "star_r",
+      "kind": "glint",
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.15,
-          "max": 0.85,
           "hz": 0.26,
+          "max": 0.85,
+          "min": 0.15,
           "phase": 1.8
         }
-      }
+      },
+      "offsetPx": [
+        0.0,
+        -6.0
+      ],
+      "sizePx": [
+        4.0,
+        4.0
+      ]
     }
   ],
-  "copy": {
-    "ko": {
-      "badge": "층간소음 기록",
-      "title": "새벽소리 감지기",
-      "tagline": "야간·층간소음 시간과 dB 자동 정리",
-      "cta": "설치"
-    },
-    "zh-TW": {
-      "badge": "夜間紀錄",
-      "title": "深夜噪音偵測器",
-      "tagline": "自動記錄樓上噪音時間與峰值分貝",
-      "cta": "安裝"
-    },
-    "zh-CN": {
-      "badge": "夜间记录",
-      "title": "深夜噪音侦测器",
-      "tagline": "自动记录楼上噪音时间与峰值分贝",
-      "cta": "安装"
-    },
-    "ja": {
-      "badge": "騒音ログ",
-      "title": "深夜の騒音レコーダー",
-      "tagline": "就寝中の騒音時刻とdBを自動ログ化",
-      "cta": "入手"
-    },
-    "en": {
-      "badge": "SLEEP LOG",
-      "title": "DawnSoundGuard",
-      "tagline": "Auto-log peak dB spikes while you rest.",
-      "cta": "GET"
-    }
-  }
+  "layout": {
+    "accent": "#818cf8",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 14.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-12",
+  "rev": 3,
+  "slug": "noise-detector",
+  "variant": "C"
 }

@@ -1,37 +1,13 @@
 {
-  "schema": 2,
-  "version": "2027-01-02.1",
-  "rotateSec": 8,
-  "minShowBeforeAdmobSec": 30,
-  "pushBoostSec": 30,
   "cdnBase": "https://studiosambong.com/assets/house-banners/",
-  "itemsBase": "https://studiosambong.com/house-banners/items/",
-  "limits": {
-    "cacheMaxBytes": 3145728,
-    "cacheTtlDays": 14,
-    "maxPrefetchItems": 2,
-    "maxMetaBytes": 32768,
-    "maxAssetBytes": 184320
-  },
+  "formats": [
+    "wide",
+    "square"
+  ],
   "items": [
     {
+      "assetMode": "bundled_first",
       "id": "noejul-a-kr-burst",
-      "rev": 2,
-      "slug": "noejul-defense",
-      "releasedAt": "2026-12-01",
-      "priority": 0,
-      "variant": "A",
-      "pkg": "com.sambong.noejuldefence",
-      "status": "live",
-      "minRating": 0,
-      "weight": 100,
-      "mw": {
-        "ko": 145,
-        "zh-TW": 105,
-        "zh-CN": 105,
-        "ja": 85,
-        "en": 110
-      },
       "langs": [
         "ko",
         "en",
@@ -39,31 +15,31 @@
         "zh-TW",
         "zh-CN"
       ],
+      "meta": "noejul-a-kr-burst.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 110.0,
+        "ja": 85.0,
+        "ko": 145.0,
+        "zh-CN": 105.0,
+        "zh-TW": 105.0
+      },
+      "pkg": "com.sambong.noejuldefence",
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noejul-a-kr-burst.json"
+      "priority": 0.0,
+      "releasedAt": "2026-12-01",
+      "rev": 3,
+      "slug": "noejul-defense",
+      "status": "live",
+      "variant": "A",
+      "weight": 100.0
     },
     {
+      "assetMode": "bundled_first",
       "id": "noejul-b-tw-combo",
-      "rev": 2,
-      "slug": "noejul-defense",
-      "releasedAt": "2026-12-01",
-      "priority": 0,
-      "variant": "B",
-      "pkg": "com.sambong.noejuldefence",
-      "status": "live",
-      "minRating": 0,
-      "weight": 100,
-      "mw": {
-        "ko": 100,
-        "zh-TW": 145,
-        "zh-CN": 140,
-        "ja": 95,
-        "en": 105
-      },
       "langs": [
         "ko",
         "en",
@@ -71,63 +47,63 @@
         "zh-TW",
         "zh-CN"
       ],
+      "meta": "noejul-b-tw-combo.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 105.0,
+        "ja": 95.0,
+        "ko": 100.0,
+        "zh-CN": 140.0,
+        "zh-TW": 145.0
+      },
+      "pkg": "com.sambong.noejuldefence",
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noejul-b-tw-combo.json"
+      "priority": 0.0,
+      "releasedAt": "2026-12-01",
+      "rev": 3,
+      "slug": "noejul-defense",
+      "status": "live",
+      "variant": "B",
+      "weight": 100.0
     },
     {
+      "assetMode": "bundled_first",
       "id": "noejul-c-jp-pixel",
-      "rev": 2,
-      "slug": "noejul-defense",
-      "releasedAt": "2026-12-01",
-      "priority": 0,
-      "variant": "C",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "noejul-c-jp-pixel.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 120.0,
+        "ja": 145.0,
+        "ko": 90.0,
+        "zh-CN": 95.0,
+        "zh-TW": 95.0
+      },
       "pkg": "com.sambong.noejuldefence",
-      "status": "live",
-      "minRating": 0,
-      "weight": 100,
-      "mw": {
-        "ko": 90,
-        "zh-TW": 95,
-        "zh-CN": 95,
-        "ja": 145,
-        "en": 120
-      },
-      "langs": [
-        "ko",
-        "en",
-        "ja",
-        "zh-TW",
-        "zh-CN"
-      ],
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noejul-c-jp-pixel.json"
+      "priority": 0.0,
+      "releasedAt": "2026-12-01",
+      "rev": 3,
+      "slug": "noejul-defense",
+      "status": "live",
+      "variant": "C",
+      "weight": 100.0
     },
     {
+      "assetMode": "bundled_first",
       "id": "noise-a-curiosity",
-      "rev": 2,
-      "slug": "noise-detector",
-      "releasedAt": "2026-12-12",
-      "priority": 0,
-      "variant": "A",
-      "pkg": "com.studiosambong.noisedetector",
-      "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 130,
-        "zh-TW": 120,
-        "zh-CN": 120,
-        "ja": 105,
-        "en": 145
-      },
       "langs": [
         "ko",
         "en",
@@ -135,31 +111,31 @@
         "zh-TW",
         "zh-CN"
       ],
+      "meta": "noise-a-curiosity.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 145.0,
+        "ja": 105.0,
+        "ko": 130.0,
+        "zh-CN": 120.0,
+        "zh-TW": 120.0
+      },
+      "pkg": "com.studiosambong.noisedetector",
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noise-a-curiosity.json"
+      "priority": 0.0,
+      "releasedAt": "2026-12-12",
+      "rev": 3,
+      "slug": "noise-detector",
+      "status": "live",
+      "variant": "A",
+      "weight": 95.0
     },
     {
+      "assetMode": "bundled_first",
       "id": "noise-b-privacy",
-      "rev": 2,
-      "slug": "noise-detector",
-      "releasedAt": "2026-12-12",
-      "priority": 0,
-      "variant": "B",
-      "pkg": "com.studiosambong.noisedetector",
-      "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 115,
-        "zh-TW": 110,
-        "zh-CN": 105,
-        "ja": 145,
-        "en": 125
-      },
       "langs": [
         "ko",
         "en",
@@ -167,127 +143,63 @@
         "zh-TW",
         "zh-CN"
       ],
+      "meta": "noise-b-privacy.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 125.0,
+        "ja": 145.0,
+        "ko": 115.0,
+        "zh-CN": 105.0,
+        "zh-TW": 110.0
+      },
+      "pkg": "com.studiosambong.noisedetector",
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noise-b-privacy.json"
+      "priority": 0.0,
+      "releasedAt": "2026-12-12",
+      "rev": 3,
+      "slug": "noise-detector",
+      "status": "live",
+      "variant": "B",
+      "weight": 95.0
     },
     {
+      "assetMode": "bundled_first",
       "id": "noise-c-sleep",
-      "rev": 2,
-      "slug": "noise-detector",
-      "releasedAt": "2026-12-12",
-      "priority": 0,
-      "variant": "C",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "noise-c-sleep.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 100.0,
+        "ja": 115.0,
+        "ko": 140.0,
+        "zh-CN": 130.0,
+        "zh-TW": 135.0
+      },
       "pkg": "com.studiosambong.noisedetector",
-      "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 140,
-        "zh-TW": 135,
-        "zh-CN": 130,
-        "ja": 115,
-        "en": 100
-      },
-      "langs": [
-        "ko",
-        "en",
-        "ja",
-        "zh-TW",
-        "zh-CN"
-      ],
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
-      "assetMode": "bundled_first",
-      "meta": "noise-c-sleep.json"
-    },
-    {
-      "id": "neondrop-a-action",
-      "rev": 2,
-      "slug": "neondrop",
-      "releasedAt": "2026-12-20",
-      "priority": 0,
-      "variant": "A",
-      "pkg": "com.sambong.neondrop",
+      "priority": 0.0,
+      "releasedAt": "2026-12-12",
+      "rev": 3,
+      "slug": "noise-detector",
       "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 140,
-        "zh-TW": 115,
-        "zh-CN": 115,
-        "ja": 95,
-        "en": 135
-      },
-      "langs": [
-        "ko",
-        "en",
-        "ja",
-        "zh-TW",
-        "zh-CN"
-      ],
-      "placements": [
-        "bottom_bar",
-        "world_billboard"
-      ],
-      "assetMode": "bundled_first",
-      "meta": "neondrop-a-action.json"
-    },
-    {
-      "id": "neondrop-b-tw-combo",
-      "rev": 2,
-      "slug": "neondrop",
-      "releasedAt": "2026-12-20",
-      "priority": 0,
-      "variant": "B",
-      "pkg": "com.sambong.neondrop",
-      "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 105,
-        "zh-TW": 145,
-        "zh-CN": 140,
-        "ja": 100,
-        "en": 110
-      },
-      "langs": [
-        "ko",
-        "en",
-        "ja",
-        "zh-TW",
-        "zh-CN"
-      ],
-      "placements": [
-        "bottom_bar",
-        "world_billboard"
-      ],
-      "assetMode": "bundled_first",
-      "meta": "neondrop-b-tw-combo.json"
-    },
-    {
-      "id": "neondrop-c-jp-rogue",
-      "rev": 2,
-      "slug": "neondrop",
-      "releasedAt": "2026-12-20",
-      "priority": 0,
       "variant": "C",
-      "pkg": "com.sambong.neondrop",
-      "status": "live",
-      "minRating": 0,
-      "weight": 95,
-      "mw": {
-        "ko": 95,
-        "zh-TW": 100,
-        "zh-CN": 100,
-        "ja": 145,
-        "en": 115
-      },
+      "weight": 95.0
+    },
+    {
+      "assetMode": "bundled_first",
+      "id": "neondrop-a-action",
       "langs": [
         "ko",
         "en",
@@ -295,12 +207,104 @@
         "zh-TW",
         "zh-CN"
       ],
+      "meta": "neondrop-a-action.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 135.0,
+        "ja": 95.0,
+        "ko": 140.0,
+        "zh-CN": 115.0,
+        "zh-TW": 115.0
+      },
+      "pkg": "com.sambong.neondrop",
       "placements": [
         "bottom_bar",
         "world_billboard"
       ],
+      "priority": 0.0,
+      "releasedAt": "2026-12-20",
+      "rev": 3,
+      "slug": "neondrop",
+      "status": "live",
+      "variant": "A",
+      "weight": 95.0
+    },
+    {
       "assetMode": "bundled_first",
-      "meta": "neondrop-c-jp-rogue.json"
+      "id": "neondrop-b-tw-combo",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "neondrop-b-tw-combo.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 110.0,
+        "ja": 100.0,
+        "ko": 105.0,
+        "zh-CN": 140.0,
+        "zh-TW": 145.0
+      },
+      "pkg": "com.sambong.neondrop",
+      "placements": [
+        "bottom_bar",
+        "world_billboard"
+      ],
+      "priority": 0.0,
+      "releasedAt": "2026-12-20",
+      "rev": 3,
+      "slug": "neondrop",
+      "status": "live",
+      "variant": "B",
+      "weight": 95.0
+    },
+    {
+      "assetMode": "bundled_first",
+      "id": "neondrop-c-jp-rogue",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "neondrop-c-jp-rogue.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 115.0,
+        "ja": 145.0,
+        "ko": 95.0,
+        "zh-CN": 100.0,
+        "zh-TW": 100.0
+      },
+      "pkg": "com.sambong.neondrop",
+      "placements": [
+        "bottom_bar",
+        "world_billboard"
+      ],
+      "priority": 0.0,
+      "releasedAt": "2026-12-20",
+      "rev": 3,
+      "slug": "neondrop",
+      "status": "live",
+      "variant": "C",
+      "weight": 95.0
     }
-  ]
+  ],
+  "itemsBase": "https://studiosambong.com/house-banners/items/",
+  "limits": {
+    "cacheMaxBytes": 3145728.0,
+    "cacheTtlDays": 14.0,
+    "maxAssetBytes": 184320.0,
+    "maxMetaBytes": 32768.0,
+    "maxPrefetchItems": 2.0
+  },
+  "minShowBeforeAdmobSec": 30.0,
+  "pushBoostSec": 30.0,
+  "rotateSec": 8.0,
+  "schema": 3,
+  "version": "2027-01-02.2"
 }

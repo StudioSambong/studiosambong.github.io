@@ -414,5 +414,68 @@
         "hasIap": false
       }
     }
+  ],
+  "hiddenSources": [
+    {
+      "slug": "coinbreaker",
+      "category": "games",
+      "packageId": "com.sambong.coinbreaker",
+      "icon": "./assets/lineup/coinbreaker.webp",
+      "status": "review",
+      "featured": false,
+      "minRating": 0,
+      "accent": "#f5c451",
+      "title": {
+        "ko": "코인 브레이커 : 메달 드롭",
+        "en": "Coin Breaker: Medal Drop",
+        "ja": "コインブレイカー：メダルドロップ",
+        "zh-TW": "金幣破壞者：獎牌掉落",
+        "de": "Coin Breaker: Medal Drop",
+        "fr": "Coin Breaker: Medal Drop",
+        "es": "Coin Breaker: Medal Drop",
+        "pt-BR": "Coin Breaker: Medal Drop"
+      },
+      "genre": {
+        "ko": "3D 물리 코인 푸셔 아케이드",
+        "en": "3D Physics Coin Pusher Arcade",
+        "ja": "3D物理コインプッシャー",
+        "zh-TW": "3D 物理推幣機街機",
+        "de": "3D-Physik-Coin-Pusher",
+        "fr": "Coin Pusher 3D Arcade",
+        "es": "Coin Pusher 3D Arcade",
+        "pt-BR": "Coin Pusher 3D Arcade"
+      },
+      "pitch": {
+        "ko": "100종 3D 메달 진화와 7대 실시간 보드 장치로 보스를 격파하는 풀 3D 코인 푸셔 아케이드!",
+        "en": "Drop coins, unlock 100 evolving 3D medals, and fire 7 arcade contraptions in full 3D!",
+        "ja": "100種類の3Dメダル進化と7大ボード装置でボスを撃破するフル3Dコインプッシャー！",
+        "zh-TW": "100款進化3D硬幣與7大即時機關，爽快推幣擊破首領的3D街機！",
+        "de": "100 3D-Medaillen und 7 Arcade-Gadgets in einem rasanten 3D-Coin-Pusher!",
+        "fr": "100 médailles 3D évolutives et 7 gadgets arcade dans un coin pusher 3D !",
+        "es": "100 medallas 3D evolutivas y 7 mecanismos arcade en un coin pusher 3D.",
+        "pt-BR": "100 medalhas 3D evolutivas e 7 mecanismos arcade em um coin pusher 3D!"
+      },
+      "dailyReward": {
+        "scheme": "coinbreaker://studio-daily",
+        "emoji": "🪙",
+        "amount": {
+          "ko": "보너스 골드 + 티켓 1장",
+          "en": "Bonus Gold + 1 Ticket",
+          "ja": "ボーナスゴールド + チケット1枚",
+          "zh-TW": "獎勵金幣 + 票券1張",
+          "de": "Bonus-Gold + 1 Ticket",
+          "fr": "Or bonus + 1 Ticket",
+          "es": "Oro extra + 1 Ticket",
+          "pt-BR": "Ouro bônus + 1 Ticket"
+        }
+      },
+      "support": {
+        "hasProbabilities": true,
+        "probabilitiesUrl": "./probabilities-coinbreaker.html",
+        "hasCloudAccount": true,
+        "deleteAccountUrl": "./delete-account.html",
+        "hasIap": true
+      }
+    }
   ]
 }
