@@ -1,0 +1,193 @@
+{
+  "angle": "character_charm",
+  "bg": {
+    "billboard": "coinbreaker_billboard.webp",
+    "path": "coinbreaker_c_bg.webp",
+    "square": "coinbreaker_c_sq.webp",
+    "pixelArt": false
+  },
+  "copy": {
+    "en": {
+      "badge": "100 MEDALS",
+      "cta": "PLAY",
+      "tagline": "Push royal treasure chests off the cliff edge!",
+      "title": "Coin Breaker: Medal Drop"
+    },
+    "ja": {
+      "badge": "100種メダル",
+      "cta": "遊ぶ",
+      "tagline": "崖っぷちの宝箱を落とせ！100種メダル進化",
+      "title": "コインブレイカー：メダルドロップ"
+    },
+    "ko": {
+      "badge": "100종 진화",
+      "cta": "플레이",
+      "tagline": "절벽 끝 보물상자 쟁탈! 100종 3D 메달 수집",
+      "title": "코인 브레이커 : 메달 드롭"
+    },
+    "zh-CN": {
+      "badge": "百种进化",
+      "cta": "游玩",
+      "tagline": "推落悬崖宝箱！收集 100 款进化 3D 奖牌",
+      "title": "金币破坏者：奖牌掉落"
+    },
+    "zh-TW": {
+      "badge": "百種進化",
+      "cta": "遊玩",
+      "tagline": "推落懸崖寶箱！收集 100 款進化 3D 獎牌",
+      "title": "金幣破壞者：獎牌掉落"
+    }
+  },
+  "id": "coinbreaker-c-jp-boss",
+  "layers": [
+    {
+      "id": "royal_chest_3d",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        110.0,
+        110.0
+      ],
+      "pivot": [
+        0.5,
+        0.58
+      ],
+      "src": "coinbreaker_c_overhang.webp",
+      "sheet": {
+        "src": "coinbreaker_c_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 7,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 2.2,
+          "hz": 0.45
+        }
+      }
+    },
+    {
+      "id": "wide_treasure_rune",
+      "kind": "rune_ring",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "radiusPx": 46.0,
+      "color": "#f5c451",
+      "colorAlt": "#c084fc",
+      "hz": 0.09,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "layout": {
+    "accent": "#c084fc",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2027-01-03",
+  "rev": 5,
+  "slug": "coinbreaker",
+  "variant": "C",
+  "squareLayers": [
+    {
+      "id": "sq_chest_rune",
+      "kind": "rune_ring",
+      "anchor": [
+        0.55,
+        0.38
+      ],
+      "radiusPx": 112.0,
+      "color": "#f5c451",
+      "colorAlt": "#c084fc",
+      "hz": 0.07,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_chest_glow",
+      "kind": "glow",
+      "anchor": [
+        0.54,
+        0.42
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        210,
+        210
+      ],
+      "color": "#f5c451",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.44,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "sq_treasure_sparks",
+      "kind": "ember_rise",
+      "count": 12,
+      "color": "#fde047",
+      "colorAlt": "#c084fc",
+      "yFrom": 0.82,
+      "yTo": 0.14,
+      "speed": 0.26,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_treasure_glints",
+      "kind": "star_drift",
+      "color": "#fef08a",
+      "stars": [
+        [
+          0.22,
+          0.24
+        ],
+        [
+          0.82,
+          0.22
+        ],
+        [
+          0.28,
+          0.62
+        ],
+        [
+          0.74,
+          0.58
+        ],
+        [
+          0.50,
+          0.16
+        ]
+      ],
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "vfxLabel": "💎 절벽 보물상자 잭팟 러시 · rune_ring + ember_rise + star_drift"
+}

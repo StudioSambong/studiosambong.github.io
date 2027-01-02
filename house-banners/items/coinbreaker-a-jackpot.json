@@ -1,0 +1,288 @@
+{
+  "angle": "urgency_burst",
+  "bg": {
+    "billboard": "coinbreaker_billboard.webp",
+    "path": "coinbreaker_a_bg.webp",
+    "square": "coinbreaker_a_sq.webp",
+    "pixelArt": false
+  },
+  "copy": {
+    "en": {
+      "badge": "3D PUSHER",
+      "cta": "PLAY",
+      "tagline": "Drop golden coins, shatter the Dragon Coin!",
+      "title": "Coin Breaker: Medal Drop"
+    },
+    "ja": {
+      "badge": "3Dコイン爽快",
+      "cta": "遊ぶ",
+      "tagline": "黄金メダルを一気に押し出せ！3Dコインプッシャー",
+      "title": "コインブレイカー：メダルドロップ"
+    },
+    "ko": {
+      "badge": "황금 폭포",
+      "cta": "플레이",
+      "tagline": "3D 코인 폭포! 드래곤 코인을 밀어 터뜨려라",
+      "title": "코인 브레이커 : 메달 드롭"
+    },
+    "zh-CN": {
+      "badge": "3D推币爆爽",
+      "cta": "游玩",
+      "tagline": "黄金硬币瀑布！一击推爆巨龙金币",
+      "title": "金币破坏者：奖牌掉落"
+    },
+    "zh-TW": {
+      "badge": "3D推幣爆爽",
+      "cta": "遊玩",
+      "tagline": "黃金硬幣瀑布！一擊推爆巨龍金幣",
+      "title": "金幣破壞者：獎牌掉落"
+    }
+  },
+  "id": "coinbreaker-a-jackpot",
+  "layers": [
+    {
+      "id": "dragon_medallion",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        110.0,
+        110.0
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "coinbreaker_a_overhang.webp",
+      "sheet": {
+        "src": "coinbreaker_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.04,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "wide_dragon_bolt",
+      "kind": "bolt_flash",
+      "from": [
+        0.13,
+        0.34
+      ],
+      "to": [
+        0.28,
+        0.26
+      ],
+      "color": "#f5c451",
+      "coreColor": "#fffbeb",
+      "periodSec": 1.85,
+      "duty": 0.36,
+      "segments": 6,
+      "jitterPx": 7.5,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "wide_gold_sparks",
+      "kind": "ember_rise",
+      "count": 8,
+      "color": "#f5c451",
+      "colorAlt": "#fef08a",
+      "yFrom": 0.94,
+      "yTo": 0.10,
+      "speed": 0.34,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "layout": {
+    "accent": "#f5c451",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2027-01-03",
+  "rev": 5,
+  "slug": "coinbreaker",
+  "variant": "A",
+  "squareLayers": [
+    {
+      "id": "sq_dragon_halo",
+      "kind": "glow",
+      "anchor": [
+        0.5,
+        0.32
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        210,
+        210
+      ],
+      "color": "#f5c451",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.18,
+          "max": 0.42,
+          "hz": 0.8
+        }
+      }
+    },
+    {
+      "id": "sq_gold_waterfall",
+      "kind": "pinball_sim",
+      "clip": true,
+      "minTier": "full",
+      "balls": [
+        {
+          "color": "#fde047",
+          "radiusPx": 6.8,
+          "periodSec": 1.9,
+          "phase": 0.0,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.49,
+              0.42
+            ],
+            [
+              0.46,
+              0.56
+            ],
+            [
+              0.50,
+              0.71
+            ],
+            [
+              0.38,
+              0.77
+            ]
+          ]
+        },
+        {
+          "color": "#fb923c",
+          "radiusPx": 6.4,
+          "periodSec": 2.1,
+          "phase": 0.36,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.51,
+              0.42
+            ],
+            [
+              0.54,
+              0.57
+            ],
+            [
+              0.50,
+              0.71
+            ],
+            [
+              0.63,
+              0.76
+            ]
+          ]
+        },
+        {
+          "color": "#fef08a",
+          "radiusPx": 5.8,
+          "periodSec": 1.75,
+          "phase": 0.68,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.50,
+              0.44
+            ],
+            [
+              0.50,
+              0.62
+            ],
+            [
+              0.50,
+              0.73
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_dragon_arc_l",
+      "kind": "bolt_flash",
+      "from": [
+        0.50,
+        0.31
+      ],
+      "to": [
+        0.24,
+        0.22
+      ],
+      "color": "#f5c451",
+      "coreColor": "#ffffff",
+      "periodSec": 1.9,
+      "duty": 0.32,
+      "phase": 0.1,
+      "segments": 7,
+      "jitterPx": 11.0,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_dragon_arc_r",
+      "kind": "bolt_flash",
+      "from": [
+        0.50,
+        0.31
+      ],
+      "to": [
+        0.77,
+        0.24
+      ],
+      "color": "#fb923c",
+      "coreColor": "#fef08a",
+      "periodSec": 2.15,
+      "duty": 0.30,
+      "phase": 0.8,
+      "segments": 7,
+      "jitterPx": 11.0,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_gold_embers",
+      "kind": "ember_rise",
+      "count": 12,
+      "color": "#f5c451",
+      "colorAlt": "#fef08a",
+      "yFrom": 0.80,
+      "yTo": 0.12,
+      "speed": 0.28,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "vfxLabel": "🐉 드래곤 코인 황금 폭포 · pinball_sim + bolt_flash"
+}

@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "noise_billboard.webp",
     "path": "noise_a_bg.webp",
-    "square": "noise_a_sq.webp"
+    "square": "noise_a_sq.webp",
+    "pixelArt": false
   },
   "copy": {
     "en": {
@@ -40,110 +41,58 @@
   "id": "noise-a-curiosity",
   "layers": [
     {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
-      "color": "#2dd4bf",
-      "id": "alert_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.62,
-          "max": 0.62,
-          "min": 0.18
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -12.0
-      ],
-      "sizePx": [
-        134.0,
-        134.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
       "id": "wave_sprite",
       "kind": "sprite",
-      "minTier": "lite",
-      "motion": {
-        "bob": {
-          "ampX": 0.0,
-          "ampY": 2.0,
-          "hz": 0.26
-        }
-      },
+      "anchor": [
+        0.09,
+        0.48
+      ],
       "offsetPx": [
         0.0,
-        -15.0
+        -14.0
+      ],
+      "sizePx": [
+        106.0,
+        106.0
       ],
       "pivot": [
         0.5,
         0.55
       ],
+      "src": "noise_a_overhang.webp",
       "sheet": {
-        "cols": 6.0,
-        "fps": 6.0,
-        "frames": 6.0,
+        "src": "noise_a_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 5,
         "loop": true,
-        "pingPong": false,
-        "src": "noise_a_ov_6f.webp"
+        "pingPong": false
       },
-      "sizePx": [
-        110.0,
-        110.0
-      ],
-      "src": "noise_a_overhang.webp"
-    },
-    {
-      "anchor": [
-        0.14,
-        0.2
-      ],
       "clip": false,
-      "color": "#99f6e4",
-      "id": "ping_glint",
-      "kind": "glint",
-      "minTier": "full",
+      "minTier": "lite",
       "motion": {
-        "opacity": {
-          "hz": 0.7,
-          "max": 1.0,
-          "min": 0.15
-        },
-        "pulseScale": {
-          "amp": 0.35,
-          "hz": 0.7
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 1.6,
+          "hz": 0.28
         }
-      },
-      "offsetPx": [
-        0.0,
-        -8.0
-      ],
-      "sizePx": [
-        7.0,
-        7.0
-      ]
+      }
     },
     {
-      "alpha": 0.12,
-      "angleDeg": 20.0,
+      "id": "wide_sonar",
+      "kind": "sonar_ring",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "rings": 1,
+      "minRadiusPx": 26.0,
+      "maxRadiusPx": 58.0,
+      "periodSec": 2.8,
+      "color": "#2dd4bf",
+      "alpha": 0.42,
       "clip": true,
-      "color": "#5eead4",
-      "id": "sheen",
-      "kind": "sheen",
-      "minTier": "full",
-      "periodSec": 5.0,
-      "sweepSec": 1.2,
-      "widthPx": 48.0
+      "minTier": "full"
     }
   ],
   "layout": {
@@ -156,145 +105,72 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-12",
-  "rev": 4,
+  "rev": 5,
   "slug": "noise-detector",
   "variant": "A",
   "squareLayers": [
     {
-      "id": "sq_alert_glow",
-      "kind": "glow",
+      "id": "sq_detect_sonar",
+      "kind": "sonar_ring",
       "anchor": [
         0.5,
-        0.39
+        0.34
       ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        246,
-        246
-      ],
+      "rings": 2,
+      "minRadiusPx": 52.0,
+      "maxRadiusPx": 146.0,
+      "periodSec": 3.4,
       "color": "#2dd4bf",
+      "alpha": 0.46,
       "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.22,
-          "max": 0.62,
-          "hz": 0.55
-        }
-      }
+      "minTier": "full"
     },
     {
-      "id": "sq_wave_sprite",
+      "id": "sq_official_medallion",
       "kind": "sprite",
       "anchor": [
         0.5,
-        0.39
+        0.34
       ],
       "offsetPx": [
         0,
         0
       ],
       "sizePx": [
-        224,
-        190
+        132,
+        132
       ],
       "pivot": [
         0.5,
-        0.55
+        0.5
       ],
-      "src": "noise_a_overhang.webp",
-      "sheet": {
-        "src": "noise_a_ov_6f.webp",
-        "frames": 6,
-        "cols": 6,
-        "fps": 6,
-        "loop": true,
-        "pingPong": false
-      },
+      "src": "noise_medallion_clean.webp",
       "clip": true,
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
-          "ampY": 4.5,
+          "ampX": 0.0,
+          "ampY": 3.0,
           "hz": 0.28
         }
       }
     },
     {
-      "id": "sq_ping_l",
-      "kind": "glint",
+      "id": "sq_live_eq",
+      "kind": "eq_bars",
       "anchor": [
-        0.2,
-        0.22
+        0.5,
+        0.59
       ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        10,
-        10
-      ],
-      "color": "#99f6e4",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "pulseScale": {
-          "amp": 0.35,
-          "hz": 0.65
-        },
-        "opacity": {
-          "min": 0.15,
-          "max": 1.0,
-          "hz": 0.65
-        }
-      }
-    },
-    {
-      "id": "sq_ping_r",
-      "kind": "glint",
-      "anchor": [
-        0.8,
-        0.26
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        8,
-        8
-      ],
-      "color": "#fde047",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "pulseScale": {
-          "amp": 0.3,
-          "hz": 0.65
-        },
-        "opacity": {
-          "min": 0.15,
-          "max": 0.95,
-          "hz": 0.65,
-          "phase": 2.1
-        }
-      }
-    },
-    {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#5eead4",
-      "alpha": 0.13,
-      "widthPx": 52,
-      "periodSec": 4.6,
-      "sweepSec": 1.2,
+      "bars": 11,
+      "widthPx": 236.0,
+      "maxHeightPx": 54.0,
+      "color": "#2dd4bf",
+      "colorAlt": "#38bdf8",
+      "speed": 2.4,
       "clip": true,
       "minTier": "full"
     }
-  ]
+  ],
+  "vfxLabel": "🎙️ 다크글래스 03:14 모니터 · eq_bars + sonar_ring"
 }

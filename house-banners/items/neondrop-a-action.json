@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "neondrop_billboard.webp",
     "path": "neondrop_a_bg.webp",
-    "square": "neondrop_a_sq.webp"
+    "square": "neondrop_a_sq.webp",
+    "pixelArt": false
   },
   "copy": {
     "en": {
@@ -40,194 +41,19 @@
   "id": "neondrop-a-action",
   "layers": [
     {
+      "id": "pinball_bumper",
+      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "clip": false,
-      "color": "#38bdf8",
-      "id": "orb_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.65,
-          "max": 0.66,
-          "min": 0.3
-        }
-      },
       "offsetPx": [
         0.0,
         -14.0
       ],
       "sizePx": [
-        132.0,
-        132.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
-      "id": "orb_sprite",
-      "kind": "sprite",
-      "minTier": "lite",
-      "motion": {
-        "bob": {
-          "ampX": 0.0,
-          "ampY": 2.6,
-          "hz": 0.48
-        },
-        "sway": {
-          "deg": 3.2,
-          "hz": 0.4
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -16.0
-      ],
-      "pivot": [
-        0.5,
-        0.58
-      ],
-      "sheet": {
-        "cols": 6.0,
-        "fps": 8.0,
-        "frames": 6.0,
-        "loop": true,
-        "pingPong": false,
-        "src": "neondrop_a_ov_6f.webp"
-      },
-      "sizePx": [
-        112.0,
-        112.0
-      ],
-      "src": "neondrop_a_overhang.webp"
-    },
-    {
-      "anchor": [
-        0.09,
-        0.42
-      ],
-      "clip": false,
-      "color": "#e0f2fe",
-      "id": "orbit_spark_a",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "hz": 0.55,
-          "phase": 0.0,
-          "rx": 36.0,
-          "ry": 20.0
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -14.0
-      ],
-      "sizePx": [
-        7.0,
-        7.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.42
-      ],
-      "clip": false,
-      "color": "#38bdf8",
-      "id": "orbit_spark_b",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "hz": 0.55,
-          "phase": 3.1416,
-          "rx": 36.0,
-          "ry": 20.0
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -14.0
-      ],
-      "sizePx": [
-        6.0,
-        6.0
-      ]
-    },
-    {
-      "alpha": 0.18,
-      "angleDeg": 20.0,
-      "clip": true,
-      "color": "#e0f2fe",
-      "id": "sheen",
-      "kind": "sheen",
-      "minTier": "full",
-      "periodSec": 3.4,
-      "sweepSec": 0.9,
-      "widthPx": 52.0
-    }
-  ],
-  "layout": {
-    "accent": "#38bdf8",
-    "adBadgeCorner": "top_left",
-    "overhangMaxPx": 16.0,
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124.0,
-    "textRightPx": 14.0
-  },
-  "priority": 0.0,
-  "releasedAt": "2026-12-20",
-  "rev": 4,
-  "slug": "neondrop",
-  "variant": "A",
-  "squareLayers": [
-    {
-      "id": "sq_orb_glow",
-      "kind": "glow",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        250,
-        250
-      ],
-      "color": "#38bdf8",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.32,
-          "max": 0.7,
-          "hz": 0.65
-        }
-      }
-    },
-    {
-      "id": "sq_orb_sprite",
-      "kind": "sprite",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        224,
-        190
+        108.0,
+        108.0
       ],
       "pivot": [
         0.5,
@@ -242,84 +68,196 @@
         "loop": true,
         "pingPong": false
       },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "pulseScale": {
+          "amp": 0.04,
+          "hz": 0.65
+        }
+      }
+    },
+    {
+      "id": "wide_pb",
+      "kind": "pinball_sim",
+      "clip": true,
+      "minTier": "full",
+      "balls": [
+        {
+          "color": "#38bdf8",
+          "radiusPx": 4.5,
+          "periodSec": 2.4,
+          "phase": 0.0,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.14,
+              0.78
+            ],
+            [
+              0.22,
+              0.24
+            ],
+            [
+              0.34,
+              0.76
+            ],
+            [
+              0.46,
+              0.28
+            ],
+            [
+              0.6,
+              0.72
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "accent": "#38bdf8",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-20",
+  "rev": 5,
+  "slug": "neondrop",
+  "variant": "A",
+  "squareLayers": [
+    {
+      "id": "sq_core_pulse",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.25
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        182,
+        182
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "neondrop_core_lit.webp",
       "clip": true,
       "minTier": "lite",
       "motion": {
-        "bob": {
-          "ampX": 0,
-          "ampY": 6.0,
-          "hz": 0.5
+        "pulseScale": {
+          "amp": 0.055,
+          "hz": 0.85
         },
-        "sway": {
-          "deg": 3.6,
-          "hz": 0.4
+        "opacity": {
+          "min": 0.68,
+          "max": 1.0,
+          "hz": 0.85
         }
       }
     },
     {
-      "id": "sq_orbit_a",
-      "kind": "glint",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        10,
-        10
-      ],
-      "color": "#e0f2fe",
+      "id": "sq_pinball_breach",
+      "kind": "pinball_sim",
       "clip": true,
       "minTier": "full",
-      "motion": {
-        "orbit": {
-          "rx": 96,
-          "ry": 52,
-          "hz": 0.58,
-          "phase": 0
+      "balls": [
+        {
+          "color": "#38bdf8",
+          "radiusPx": 7.5,
+          "periodSec": 2.4,
+          "phase": 0.0,
+          "trailSteps": 8,
+          "path": [
+            [
+              0.2,
+              0.74
+            ],
+            [
+              0.37,
+              0.59
+            ],
+            [
+              0.5,
+              0.29
+            ],
+            [
+              0.63,
+              0.55
+            ],
+            [
+              0.32,
+              0.65
+            ],
+            [
+              0.5,
+              0.27
+            ]
+          ]
+        },
+        {
+          "color": "#fde047",
+          "radiusPx": 7.0,
+          "periodSec": 2.8,
+          "phase": 0.45,
+          "trailSteps": 8,
+          "path": [
+            [
+              0.78,
+              0.73
+            ],
+            [
+              0.64,
+              0.58
+            ],
+            [
+              0.4,
+              0.49
+            ],
+            [
+              0.5,
+              0.27
+            ],
+            [
+              0.66,
+              0.62
+            ],
+            [
+              0.26,
+              0.72
+            ]
+          ]
         }
-      }
+      ]
     },
     {
-      "id": "sq_orbit_b",
-      "kind": "glint",
-      "anchor": [
+      "id": "sq_core_arc",
+      "kind": "bolt_flash",
+      "from": [
+        0.37,
+        0.56
+      ],
+      "to": [
         0.5,
-        0.39
+        0.27
       ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        9,
-        9
-      ],
-      "color": "#f472b6",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "rx": 96,
-          "ry": 52,
-          "hz": 0.58,
-          "phase": 3.1416
-        }
-      }
-    },
-    {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#e0f2fe",
-      "alpha": 0.17,
-      "widthPx": 60,
-      "periodSec": 3.8,
-      "sweepSec": 1.0,
+      "color": "#38bdf8",
+      "coreColor": "#ffffff",
+      "periodSec": 1.9,
+      "duty": 0.28,
+      "phase": 0.35,
+      "segments": 7,
+      "jitterPx": 10.0,
       "clip": true,
       "minTier": "full"
     }
-  ]
+  ],
+  "vfxLabel": "🎯 3D 원근 네온 핀볼 아레나 · pinball_sim 리코셰"
 }

@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "noise_billboard.webp",
     "path": "noise_b_bg.webp",
-    "square": "noise_b_sq.webp"
+    "square": "noise_b_sq.webp",
+    "pixelArt": false
   },
   "copy": {
     "en": {
@@ -40,136 +41,19 @@
   "id": "noise-b-privacy",
   "layers": [
     {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
-      "color": "#38bdf8",
-      "id": "shield_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.28,
-          "max": 0.46,
-          "min": 0.22
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -12.0
-      ],
-      "sizePx": [
-        130.0,
-        130.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
       "id": "shield_sprite",
       "kind": "sprite",
-      "minTier": "lite",
-      "motion": {
-        "bob": {
-          "ampX": 0.0,
-          "ampY": 1.6,
-          "hz": 0.24
-        }
-      },
+      "anchor": [
+        0.09,
+        0.48
+      ],
       "offsetPx": [
         0.0,
-        -15.0
-      ],
-      "pivot": [
-        0.5,
-        0.55
-      ],
-      "sheet": {
-        "cols": 6.0,
-        "fps": 5.0,
-        "frames": 6.0,
-        "loop": true,
-        "pingPong": true,
-        "src": "noise_b_ov_6f.webp"
-      },
-      "sizePx": [
-        108.0,
-        108.0
-      ],
-      "src": "noise_b_overhang.webp"
-    },
-    {
-      "alpha": 0.14,
-      "angleDeg": 18.0,
-      "clip": true,
-      "color": "#bae6fd",
-      "id": "sheen",
-      "kind": "sheen",
-      "minTier": "full",
-      "periodSec": 4.8,
-      "sweepSec": 1.2,
-      "widthPx": 54.0
-    }
-  ],
-  "layout": {
-    "accent": "#38bdf8",
-    "adBadgeCorner": "top_left",
-    "overhangMaxPx": 15.0,
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124.0,
-    "textRightPx": 14.0
-  },
-  "priority": 0.0,
-  "releasedAt": "2026-12-12",
-  "rev": 4,
-  "slug": "noise-detector",
-  "variant": "B",
-  "squareLayers": [
-    {
-      "id": "sq_shield_glow",
-      "kind": "glow",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
+        -14.0
       ],
       "sizePx": [
-        240,
-        240
-      ],
-      "color": "#38bdf8",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.22,
-          "max": 0.52,
-          "hz": 0.3
-        }
-      }
-    },
-    {
-      "id": "sq_shield_sprite",
-      "kind": "sprite",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        216,
-        184
+        106.0,
+        106.0
       ],
       "pivot": [
         0.5,
@@ -182,81 +66,106 @@
         "cols": 6,
         "fps": 5,
         "loop": true,
-        "pingPong": true
+        "pingPong": false
       },
-      "clip": true,
+      "clip": false,
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
-          "ampY": 3.8,
+          "ampX": 0.0,
+          "ampY": 1.4,
           "hz": 0.24
         }
       }
     },
     {
-      "id": "sq_rim_l",
-      "kind": "glint",
+      "id": "wide_radar",
+      "kind": "sonar_ring",
       "anchor": [
-        0.24,
-        0.24
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        8,
-        8
-      ],
-      "color": "#7dd3fc",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.18,
-          "max": 0.92,
-          "hz": 0.38
-        }
-      }
-    },
-    {
-      "id": "sq_rim_r",
-      "kind": "glint",
-      "anchor": [
-        0.76,
+        0.09,
         0.48
       ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        7,
-        7
-      ],
-      "color": "#5eead4",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.18,
-          "max": 0.9,
-          "hz": 0.36,
-          "phase": 2.0
-        }
-      }
-    },
-    {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#bae6fd",
-      "alpha": 0.14,
-      "widthPx": 56,
-      "periodSec": 4.8,
-      "sweepSec": 1.2,
+      "rings": 1,
+      "minRadiusPx": 24.0,
+      "maxRadiusPx": 54.0,
+      "periodSec": 3.6,
+      "color": "#38bdf8",
+      "alpha": 0.36,
       "clip": true,
       "minTier": "full"
     }
-  ]
+  ],
+  "layout": {
+    "accent": "#38bdf8",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 15.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-12",
+  "rev": 5,
+  "slug": "noise-detector",
+  "variant": "B",
+  "squareLayers": [
+    {
+      "id": "sq_radar_pulse",
+      "kind": "sonar_ring",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "rings": 2,
+      "minRadiusPx": 58.0,
+      "maxRadiusPx": 168.0,
+      "periodSec": 4.4,
+      "color": "#38bdf8",
+      "alpha": 0.38,
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_privacy_shield",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.39
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        146,
+        146
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "noise_shield_clean.webp",
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 2.6,
+          "hz": 0.22
+        }
+      }
+    },
+    {
+      "id": "sq_glass_sweep",
+      "kind": "sheen",
+      "color": "#bae6fd",
+      "alpha": 0.07,
+      "widthPx": 46,
+      "periodSec": 5.8,
+      "sweepSec": 1.35,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "vfxLabel": "🛡️ 온디바이스 보안 레이더 · sonar_ring + 미세 글래스 스윕"
 }

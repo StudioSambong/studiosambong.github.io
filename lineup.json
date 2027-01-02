@@ -455,6 +455,48 @@
         "es": "100 medallas 3D evolutivas y 7 mecanismos arcade en un coin pusher 3D.",
         "pt-BR": "100 medalhas 3D evolutivas e 7 mecanismos arcade em um coin pusher 3D!"
       },
+      "highlights": {
+        "ko": [
+          "3D 코인 물리",
+          "100종 메달 진화",
+          "7대 보드 장치"
+        ],
+        "en": [
+          "3D Coin Physics",
+          "100 Evolving Medals",
+          "7 Arcade Gadgets"
+        ],
+        "ja": [
+          "3D物理コイン",
+          "100種メダル進化",
+          "7大ボード装置"
+        ],
+        "zh-TW": [
+          "3D 物理推幣",
+          "100款進化獎牌",
+          "7大即時機關"
+        ],
+        "de": [
+          "3D-Münzphysik",
+          "100 Medaillen",
+          "7 Arcade-Gadgets"
+        ],
+        "fr": [
+          "Physique 3D",
+          "100 Médailles",
+          "7 Gadgets Arcade"
+        ],
+        "es": [
+          "Física 3D",
+          "100 Medallas",
+          "7 Mecanismos"
+        ],
+        "pt-BR": [
+          "Física 3D",
+          "100 Medalhas",
+          "7 Mecanismos"
+        ]
+      },
       "dailyReward": {
         "scheme": "coinbreaker://studio-daily",
         "emoji": "🪙",

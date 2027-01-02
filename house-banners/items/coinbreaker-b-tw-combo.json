@@ -1,0 +1,273 @@
+{
+  "angle": "value_combo",
+  "bg": {
+    "billboard": "coinbreaker_billboard.webp",
+    "path": "coinbreaker_b_bg.webp",
+    "square": "coinbreaker_b_sq.webp",
+    "pixelArt": false
+  },
+  "copy": {
+    "en": {
+      "badge": "×3 FEVER",
+      "cta": "FREE",
+      "tagline": "7 arcade gadgets + ×3 fever coin cascades!",
+      "title": "Coin Breaker: Medal Drop"
+    },
+    "ja": {
+      "badge": "×3フィーバー",
+      "cta": "無料",
+      "tagline": "7大ギミック発動！止まらないメダル連鎖",
+      "title": "コインブレイカー：メダルドロップ"
+    },
+    "ko": {
+      "badge": "×3 피버폭탄",
+      "cta": "무료",
+      "tagline": "7대 보드 장치 × 폭탄 코인! 멈추지 않는 러시",
+      "title": "코인 브레이커 : 메달 드롭"
+    },
+    "zh-CN": {
+      "badge": "×3狂热连爆",
+      "cta": "开玩",
+      "tagline": "7大机关 × 炸弹硬币！停不下来的金币雨",
+      "title": "金币破坏者：奖牌掉落"
+    },
+    "zh-TW": {
+      "badge": "×3狂熱連爆",
+      "cta": "開玩",
+      "tagline": "7大機關 × 炸彈硬幣！停不下來的金幣雨",
+      "title": "金幣破壞者：獎牌掉落"
+    }
+  },
+  "id": "coinbreaker-b-tw-combo",
+  "layers": [
+    {
+      "id": "x3_bomb_cluster",
+      "kind": "sprite",
+      "anchor": [
+        0.09,
+        0.48
+      ],
+      "offsetPx": [
+        0.0,
+        -14.0
+      ],
+      "sizePx": [
+        110.0,
+        110.0
+      ],
+      "pivot": [
+        0.5,
+        0.55
+      ],
+      "src": "coinbreaker_b_overhang.webp",
+      "sheet": {
+        "src": "coinbreaker_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 2.4,
+          "hz": 0.55
+        }
+      }
+    },
+    {
+      "id": "wide_pusher_coins",
+      "kind": "pinball_sim",
+      "clip": true,
+      "minTier": "full",
+      "balls": [
+        {
+          "color": "#fde047",
+          "radiusPx": 4.2,
+          "periodSec": 2.1,
+          "phase": 0.0,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.15,
+              0.22
+            ],
+            [
+              0.27,
+              0.74
+            ],
+            [
+              0.41,
+              0.28
+            ],
+            [
+              0.55,
+              0.72
+            ]
+          ]
+        },
+        {
+          "color": "#34d399",
+          "radiusPx": 3.8,
+          "periodSec": 2.2,
+          "phase": 0.48,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.19,
+              0.76
+            ],
+            [
+              0.33,
+              0.24
+            ],
+            [
+              0.48,
+              0.74
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "layout": {
+    "accent": "#fb923c",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2027-01-03",
+  "rev": 5,
+  "slug": "coinbreaker",
+  "variant": "B",
+  "squareLayers": [
+    {
+      "id": "sq_cabinet_glow",
+      "kind": "glow",
+      "anchor": [
+        0.50,
+        0.48
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        220,
+        190
+      ],
+      "color": "#fb923c",
+      "clip": true,
+      "minTier": "full",
+      "motion": {
+        "opacity": {
+          "min": 0.16,
+          "max": 0.36,
+          "hz": 0.7
+        }
+      }
+    },
+    {
+      "id": "sq_pusher_cascade",
+      "kind": "pinball_sim",
+      "clip": true,
+      "minTier": "full",
+      "balls": [
+        {
+          "color": "#fde047",
+          "radiusPx": 7.4,
+          "periodSec": 2.3,
+          "phase": 0.0,
+          "trailSteps": 8,
+          "path": [
+            [
+              0.48,
+              0.32
+            ],
+            [
+              0.40,
+              0.49
+            ],
+            [
+              0.31,
+              0.66
+            ],
+            [
+              0.22,
+              0.79
+            ]
+          ]
+        },
+        {
+          "color": "#34d399",
+          "radiusPx": 6.8,
+          "periodSec": 2.5,
+          "phase": 0.28,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.53,
+              0.32
+            ],
+            [
+              0.59,
+              0.51
+            ],
+            [
+              0.66,
+              0.68
+            ],
+            [
+              0.74,
+              0.80
+            ]
+          ]
+        },
+        {
+          "color": "#f43f5e",
+          "radiusPx": 6.6,
+          "periodSec": 2.4,
+          "phase": 0.56,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.50,
+              0.35
+            ],
+            [
+              0.47,
+              0.54
+            ],
+            [
+              0.54,
+              0.70
+            ],
+            [
+              0.46,
+              0.82
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sq_fever_embers",
+      "kind": "ember_rise",
+      "count": 14,
+      "color": "#fb923c",
+      "colorAlt": "#fde047",
+      "yFrom": 0.78,
+      "yTo": 0.16,
+      "speed": 0.30,
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "vfxLabel": "🎰 3D 로열 아케이드 푸셔 × 보석 러시 · pinball_sim + ember_rise"
+}

@@ -31,7 +31,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-01",
-      "rev": 4,
+      "rev": 5,
       "slug": "noejul-defense",
       "status": "live",
       "variant": "A",
@@ -63,7 +63,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-01",
-      "rev": 4,
+      "rev": 5,
       "slug": "noejul-defense",
       "status": "live",
       "variant": "B",
@@ -95,7 +95,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-01",
-      "rev": 4,
+      "rev": 5,
       "slug": "noejul-defense",
       "status": "live",
       "variant": "C",
@@ -127,7 +127,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-12",
-      "rev": 4,
+      "rev": 5,
       "slug": "noise-detector",
       "status": "live",
       "variant": "A",
@@ -159,7 +159,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-12",
-      "rev": 4,
+      "rev": 5,
       "slug": "noise-detector",
       "status": "live",
       "variant": "B",
@@ -191,7 +191,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-12",
-      "rev": 4,
+      "rev": 5,
       "slug": "noise-detector",
       "status": "live",
       "variant": "C",
@@ -223,7 +223,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-20",
-      "rev": 4,
+      "rev": 5,
       "slug": "neondrop",
       "status": "live",
       "variant": "A",
@@ -255,7 +255,7 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-20",
-      "rev": 4,
+      "rev": 5,
       "slug": "neondrop",
       "status": "live",
       "variant": "B",
@@ -287,11 +287,110 @@
       ],
       "priority": 0.0,
       "releasedAt": "2026-12-20",
-      "rev": 4,
+      "rev": 5,
       "slug": "neondrop",
       "status": "live",
       "variant": "C",
       "weight": 95.0
+    },
+    {
+      "assetMode": "remote_cache",
+      "enabled": false,
+      "id": "coinbreaker-a-jackpot",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "coinbreaker-a-jackpot.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 135.0,
+        "ja": 100.0,
+        "ko": 145.0,
+        "zh-CN": 110.0,
+        "zh-TW": 110.0
+      },
+      "pkg": "com.sambong.coinbreaker",
+      "placements": [
+        "bottom_bar",
+        "world_billboard"
+      ],
+      "priority": 0.0,
+      "releasedAt": "2027-01-03",
+      "rev": 5,
+      "slug": "coinbreaker",
+      "status": "review",
+      "variant": "A",
+      "weight": 100.0
+    },
+    {
+      "assetMode": "remote_cache",
+      "enabled": false,
+      "id": "coinbreaker-b-tw-combo",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "coinbreaker-b-tw-combo.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 115.0,
+        "ja": 105.0,
+        "ko": 110.0,
+        "zh-CN": 145.0,
+        "zh-TW": 145.0
+      },
+      "pkg": "com.sambong.coinbreaker",
+      "placements": [
+        "bottom_bar",
+        "world_billboard"
+      ],
+      "priority": 0.0,
+      "releasedAt": "2027-01-03",
+      "rev": 5,
+      "slug": "coinbreaker",
+      "status": "review",
+      "variant": "B",
+      "weight": 100.0
+    },
+    {
+      "assetMode": "remote_cache",
+      "enabled": false,
+      "id": "coinbreaker-c-jp-boss",
+      "langs": [
+        "ko",
+        "en",
+        "ja",
+        "zh-TW",
+        "zh-CN"
+      ],
+      "meta": "coinbreaker-c-jp-boss.json",
+      "minRating": 0.0,
+      "mw": {
+        "en": 120.0,
+        "ja": 145.0,
+        "ko": 100.0,
+        "zh-CN": 105.0,
+        "zh-TW": 105.0
+      },
+      "pkg": "com.sambong.coinbreaker",
+      "placements": [
+        "bottom_bar",
+        "world_billboard"
+      ],
+      "priority": 0.0,
+      "releasedAt": "2027-01-03",
+      "rev": 5,
+      "slug": "coinbreaker",
+      "status": "review",
+      "variant": "C",
+      "weight": 100.0
     }
   ],
   "itemsBase": "https://studiosambong.com/house-banners/items/",
@@ -306,5 +405,5 @@
   "pushBoostSec": 30.0,
   "rotateSec": 8.0,
   "schema": 2,
-  "version": "2027-01-02.3"
+  "version": "2027-01-03.1"
 }

@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "noejul_billboard.webp",
     "path": "noejul_b_bg.webp",
-    "square": "noejul_b_sq.webp"
+    "square": "noejul_b_sq.webp",
+    "pixelArt": true
   },
   "copy": {
     "en": {
@@ -40,123 +41,55 @@
   "id": "noejul-b-tw-combo",
   "layers": [
     {
+      "id": "combo_sprite",
+      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "clip": false,
-      "color": "#fb923c",
-      "id": "combo_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.65,
-          "max": 0.65,
-          "min": 0.3
-        }
-      },
       "offsetPx": [
         0.0,
         -14.0
       ],
       "sizePx": [
-        132.0,
-        132.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
+        110.0,
+        110.0
       ],
+      "pivot": [
+        0.5,
+        0.65
+      ],
+      "pixelArt": true,
+      "src": "noejul_b_overhang.webp",
+      "sheet": {
+        "src": "noejul_b_ov_6f.webp",
+        "frames": 6,
+        "cols": 6,
+        "fps": 8,
+        "loop": true,
+        "pingPong": false
+      },
       "clip": false,
-      "id": "combo_sprite",
-      "kind": "sprite",
       "minTier": "lite",
       "motion": {
         "bob": {
           "ampX": 0.0,
-          "ampY": 3.0,
-          "hz": 0.5
-        },
-        "pulseScale": {
-          "amp": 0.04,
+          "ampY": 2.5,
           "hz": 0.5
         }
-      },
-      "offsetPx": [
-        0.0,
-        -16.0
-      ],
-      "pivot": [
-        0.5,
-        0.68
-      ],
-      "sheet": {
-        "cols": 6.0,
-        "fps": 8.0,
-        "frames": 6.0,
-        "loop": true,
-        "pingPong": false,
-        "src": "noejul_b_ov_6f.webp"
-      },
-      "sizePx": [
-        112.0,
-        112.0
-      ],
-      "src": "noejul_b_overhang.webp"
+      }
     },
     {
-      "anchor": [
-        0.14,
-        0.16
-      ],
+      "id": "wide_embers",
+      "kind": "ember_rise",
+      "count": 8,
+      "color": "#fb923c",
+      "colorAlt": "#fde047",
+      "yFrom": 0.92,
+      "yTo": 0.12,
+      "speed": 0.36,
       "clip": true,
-      "color": "#fed7aa",
-      "id": "patrol_spark",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.9,
-          "max": 0.95,
-          "min": 0.25
-        },
-        "patrol": {
-          "flipX": false,
-          "from": [
-            0.14,
-            0.16
-          ],
-          "periodSec": 3.6,
-          "pingPong": false,
-          "to": [
-            0.76,
-            0.16
-          ]
-        }
-      },
-      "offsetPx": [
-        0.0,
-        0.0
-      ],
-      "sizePx": [
-        6.0,
-        6.0
-      ]
-    },
-    {
-      "alpha": 0.16,
-      "angleDeg": 16.0,
-      "clip": true,
-      "color": "#ffedd5",
-      "id": "sheen",
-      "kind": "sheen",
-      "minTier": "full",
-      "periodSec": 3.8,
-      "sweepSec": 1.0,
-      "widthPx": 60.0
+      "minTier": "full"
     }
   ],
   "layout": {
@@ -169,55 +102,96 @@
   },
   "priority": 0.0,
   "releasedAt": "2026-12-01",
-  "rev": 4,
+  "rev": 5,
   "slug": "noejul-defense",
   "variant": "B",
   "squareLayers": [
     {
-      "id": "sq_combo_glow",
+      "id": "sq_magma_glow",
       "kind": "glow",
       "anchor": [
         0.5,
-        0.39
+        0.52
       ],
       "offsetPx": [
         0,
         0
       ],
       "sizePx": [
-        248,
-        248
+        240,
+        180
       ],
       "color": "#fb923c",
       "clip": true,
       "minTier": "full",
       "motion": {
         "opacity": {
-          "min": 0.32,
-          "max": 0.68,
-          "hz": 0.65
+          "min": 0.16,
+          "max": 0.36,
+          "hz": 0.52
         }
       }
     },
     {
-      "id": "sq_combo_sprite",
+      "id": "sq_balrog_boss",
       "kind": "sprite",
       "anchor": [
-        0.5,
-        0.4
+        0.73,
+        0.43
       ],
       "offsetPx": [
         0,
         0
       ],
       "sizePx": [
-        224,
-        190
+        164,
+        164
       ],
       "pivot": [
         0.5,
-        0.55
+        0.72
       ],
+      "pixelArt": true,
+      "flipH": true,
+      "src": "noejul_b_boss_4f.webp",
+      "sheet": {
+        "src": "noejul_b_boss_4f.webp",
+        "frames": 4,
+        "cols": 4,
+        "fps": 5,
+        "loop": true,
+        "pingPong": false
+      },
+      "clip": true,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 3.5,
+          "hz": 0.46
+        }
+      }
+    },
+    {
+      "id": "sq_pyro_hero",
+      "kind": "sprite",
+      "anchor": [
+        0.26,
+        0.47
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        148,
+        148
+      ],
+      "pivot": [
+        0.5,
+        0.75
+      ],
+      "pixelArt": true,
       "src": "noejul_b_overhang.webp",
       "sheet": {
         "src": "noejul_b_ov_6f.webp",
@@ -231,92 +205,63 @@
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
-          "ampY": 6.5,
-          "hz": 0.5
-        },
-        "pulseScale": {
-          "amp": 0.05,
-          "hz": 0.5
+          "ampX": 0.0,
+          "ampY": 3.2,
+          "hz": 0.52
         }
       }
     },
     {
-      "id": "sq_patrol_spark",
-      "kind": "glint",
+      "id": "sq_ignis_pet",
+      "kind": "sprite",
       "anchor": [
-        0.16,
-        0.18
+        0.49,
+        0.58
       ],
       "offsetPx": [
         0,
         0
       ],
       "sizePx": [
-        9,
-        9
+        98,
+        98
       ],
-      "color": "#fde047",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "patrol": {
-          "from": [
-            0.14,
-            0.18
-          ],
-          "to": [
-            0.86,
-            0.18
-          ],
-          "periodSec": 3.4,
-          "pingPong": true,
-          "flipX": false
-        },
-        "opacity": {
-          "min": 0.3,
-          "max": 1.0,
-          "hz": 0.9
-        }
-      }
-    },
-    {
-      "id": "sq_ember_orbit",
-      "kind": "glint",
-      "anchor": [
+      "pivot": [
         0.5,
-        0.4
+        0.75
       ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        8,
-        8
-      ],
-      "color": "#fb923c",
+      "pixelArt": true,
+      "src": "noejul_b_pet_4f.webp",
+      "sheet": {
+        "src": "noejul_b_pet_4f.webp",
+        "frames": 4,
+        "cols": 4,
+        "fps": 5,
+        "loop": true,
+        "pingPong": false
+      },
       "clip": true,
-      "minTier": "full",
+      "minTier": "lite",
       "motion": {
-        "orbit": {
-          "rx": 88,
-          "ry": 44,
-          "hz": 0.56,
-          "phase": 1.2
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 2.4,
+          "hz": 0.72
         }
       }
     },
     {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#ffedd5",
-      "alpha": 0.15,
-      "widthPx": 54,
-      "periodSec": 4.0,
-      "sweepSec": 1.0,
+      "id": "sq_magma_embers",
+      "kind": "ember_rise",
+      "count": 14,
+      "color": "#fb923c",
+      "colorAlt": "#fde047",
+      "yFrom": 0.76,
+      "yTo": 0.12,
+      "speed": 0.3,
       "clip": true,
       "minTier": "full"
     }
-  ]
+  ],
+  "vfxLabel": "🔥 2048 화염 황제 + 이그니스 펫 vs 발록 · ember_rise"
 }

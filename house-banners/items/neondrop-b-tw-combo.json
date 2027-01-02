@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "neondrop_billboard.webp",
     "path": "neondrop_b_bg.webp",
-    "square": "neondrop_b_sq.webp"
+    "square": "neondrop_b_sq.webp",
+    "pixelArt": false
   },
   "copy": {
     "en": {
@@ -40,162 +41,19 @@
   "id": "neondrop-b-tw-combo",
   "layers": [
     {
+      "id": "splitter_sprite",
+      "kind": "sprite",
       "anchor": [
         0.09,
         0.48
       ],
-      "clip": false,
-      "color": "#f472b6",
-      "id": "combo_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.58,
-          "max": 0.62,
-          "min": 0.28
-        }
-      },
       "offsetPx": [
         0.0,
         -14.0
       ],
       "sizePx": [
-        132.0,
-        132.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
-      "id": "multiball_sprite",
-      "kind": "sprite",
-      "minTier": "lite",
-      "motion": {
-        "bob": {
-          "ampX": 0.0,
-          "ampY": 3.0,
-          "hz": 0.44
-        },
-        "pulseScale": {
-          "amp": 0.05,
-          "hz": 0.44
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -16.0
-      ],
-      "pivot": [
-        0.5,
-        0.58
-      ],
-      "sheet": {
-        "cols": 6.0,
-        "fps": 8.0,
-        "frames": 6.0,
-        "loop": true,
-        "pingPong": false,
-        "src": "neondrop_b_ov_6f.webp"
-      },
-      "sizePx": [
-        112.0,
-        112.0
-      ],
-      "src": "neondrop_b_overhang.webp"
-    },
-    {
-      "anchor": [
-        0.2,
-        0.84
-      ],
-      "clip": true,
-      "color": "#fbcfe8",
-      "id": "bounce_spark",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "patrol": {
-          "flipX": true,
-          "from": [
-            0.16,
-            0.84
-          ],
-          "periodSec": 3.2,
-          "pingPong": true,
-          "to": [
-            0.76,
-            0.84
-          ]
-        }
-      },
-      "offsetPx": [
-        0.0,
-        0.0
-      ],
-      "sizePx": [
-        7.0,
-        7.0
-      ]
-    }
-  ],
-  "layout": {
-    "accent": "#f472b6",
-    "adBadgeCorner": "top_left",
-    "overhangMaxPx": 16.0,
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124.0,
-    "textRightPx": 14.0
-  },
-  "priority": 0.0,
-  "releasedAt": "2026-12-20",
-  "rev": 4,
-  "slug": "neondrop",
-  "variant": "B",
-  "squareLayers": [
-    {
-      "id": "sq_combo_glow",
-      "kind": "glow",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        248,
-        248
-      ],
-      "color": "#f472b6",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.3,
-          "max": 0.66,
-          "hz": 0.58
-        }
-      }
-    },
-    {
-      "id": "sq_multiball_sprite",
-      "kind": "sprite",
-      "anchor": [
-        0.5,
-        0.39
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        220,
-        188
+        108.0,
+        108.0
       ],
       "pivot": [
         0.5,
@@ -210,91 +68,228 @@
         "loop": true,
         "pingPong": false
       },
-      "clip": true,
+      "clip": false,
       "minTier": "lite",
       "motion": {
-        "bob": {
-          "ampX": 0,
-          "ampY": 7.0,
-          "hz": 0.46
-        },
         "pulseScale": {
-          "amp": 0.055,
-          "hz": 0.46
+          "amp": 0.045,
+          "hz": 0.6
         }
       }
     },
     {
-      "id": "sq_bounce_spark",
-      "kind": "glint",
-      "anchor": [
-        0.18,
-        0.66
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        10,
-        10
-      ],
-      "color": "#fde047",
+      "id": "wide_multiball",
+      "kind": "pinball_sim",
       "clip": true,
       "minTier": "full",
-      "motion": {
-        "patrol": {
-          "from": [
-            0.16,
-            0.66
-          ],
-          "to": [
-            0.84,
-            0.66
-          ],
-          "periodSec": 2.8,
-          "pingPong": true,
-          "flipX": true
+      "balls": [
+        {
+          "color": "#fde047",
+          "radiusPx": 4.2,
+          "periodSec": 2.1,
+          "phase": 0.0,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.14,
+              0.24
+            ],
+            [
+              0.26,
+              0.74
+            ],
+            [
+              0.4,
+              0.26
+            ],
+            [
+              0.56,
+              0.74
+            ]
+          ]
+        },
+        {
+          "color": "#f472b6",
+          "radiusPx": 4.0,
+          "periodSec": 2.1,
+          "phase": 0.5,
+          "trailSteps": 6,
+          "path": [
+            [
+              0.18,
+              0.74
+            ],
+            [
+              0.32,
+              0.24
+            ],
+            [
+              0.48,
+              0.72
+            ],
+            [
+              0.64,
+              0.26
+            ]
+          ]
         }
-      }
-    },
-    {
-      "id": "sq_combo_orbit",
-      "kind": "glint",
-      "anchor": [
-        0.5,
-        0.38
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        8,
-        8
-      ],
-      "color": "#38bdf8",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "orbit": {
-          "rx": 92,
-          "ry": 44,
-          "hz": 0.62,
-          "phase": 1.6
-        }
-      }
-    },
-    {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#fbcfe8",
-      "alpha": 0.15,
-      "widthPx": 56,
-      "periodSec": 4.1,
-      "sweepSec": 1.05,
-      "clip": true,
-      "minTier": "full"
+      ]
     }
-  ]
+  ],
+  "layout": {
+    "accent": "#f472b6",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 16.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-20",
+  "rev": 5,
+  "slug": "neondrop",
+  "variant": "B",
+  "squareLayers": [
+    {
+      "id": "sq_pinball_cascade",
+      "kind": "pinball_sim",
+      "clip": true,
+      "minTier": "full",
+      "balls": [
+        {
+          "color": "#38bdf8",
+          "radiusPx": 7.2,
+          "periodSec": 2.6,
+          "phase": 0.0,
+          "trailSteps": 8,
+          "path": [
+            [
+              0.48,
+              0.08
+            ],
+            [
+              0.25,
+              0.191
+            ],
+            [
+              0.324,
+              0.324
+            ],
+            [
+              0.207,
+              0.457
+            ],
+            [
+              0.285,
+              0.598
+            ],
+            [
+              0.47,
+              0.732
+            ]
+          ]
+        },
+        {
+          "color": "#fde047",
+          "radiusPx": 7.5,
+          "periodSec": 2.5,
+          "phase": 0.32,
+          "trailSteps": 8,
+          "path": [
+            [
+              0.52,
+              0.08
+            ],
+            [
+              0.473,
+              0.262
+            ],
+            [
+              0.734,
+              0.348
+            ],
+            [
+              0.621,
+              0.469
+            ],
+            [
+              0.672,
+              0.598
+            ],
+            [
+              0.47,
+              0.732
+            ]
+          ]
+        },
+        {
+          "color": "#f472b6",
+          "radiusPx": 6.8,
+          "periodSec": 2.7,
+          "phase": 0.64,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.68,
+              0.09
+            ],
+            [
+              0.684,
+              0.191
+            ],
+            [
+              0.473,
+              0.262
+            ],
+            [
+              0.434,
+              0.52
+            ],
+            [
+              0.285,
+              0.598
+            ],
+            [
+              0.47,
+              0.732
+            ]
+          ]
+        },
+        {
+          "color": "#6ee7b7",
+          "radiusPx": 6.5,
+          "periodSec": 2.4,
+          "phase": 0.82,
+          "trailSteps": 7,
+          "path": [
+            [
+              0.3,
+              0.09
+            ],
+            [
+              0.25,
+              0.191
+            ],
+            [
+              0.473,
+              0.262
+            ],
+            [
+              0.621,
+              0.469
+            ],
+            [
+              0.434,
+              0.52
+            ],
+            [
+              0.47,
+              0.732
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "vfxLabel": "⚡ 3D 핀볼 ×2×3 멀티볼 캐스케이드 · pinball_sim"
 }

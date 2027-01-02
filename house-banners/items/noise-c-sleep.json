@@ -3,7 +3,8 @@
   "bg": {
     "billboard": "noise_billboard.webp",
     "path": "noise_c_bg.webp",
-    "square": "noise_c_sq.webp"
+    "square": "noise_c_sq.webp",
+    "pixelArt": false
   },
   "copy": {
     "en": {
@@ -40,181 +41,19 @@
   "id": "noise-c-sleep",
   "layers": [
     {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
-      "color": "#818cf8",
-      "id": "moon_glow",
-      "kind": "glow",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.2,
-          "max": 0.45,
-          "min": 0.2
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -12.0
-      ],
-      "sizePx": [
-        132.0,
-        132.0
-      ]
-    },
-    {
-      "anchor": [
-        0.09,
-        0.48
-      ],
-      "clip": false,
       "id": "moon_sprite",
       "kind": "sprite",
-      "minTier": "lite",
-      "motion": {
-        "bob": {
-          "ampX": 0.0,
-          "ampY": 2.2,
-          "hz": 0.22
-        },
-        "sway": {
-          "deg": 1.4,
-          "hz": 0.16
-        }
-      },
+      "anchor": [
+        0.09,
+        0.48
+      ],
       "offsetPx": [
         0.0,
         -14.0
       ],
-      "pivot": [
-        0.5,
-        0.52
-      ],
-      "sheet": {
-        "cols": 6.0,
-        "fps": 5.0,
-        "frames": 6.0,
-        "loop": true,
-        "pingPong": true,
-        "src": "noise_c_ov_6f.webp"
-      },
       "sizePx": [
-        108.0,
-        108.0
-      ],
-      "src": "noise_c_overhang.webp"
-    },
-    {
-      "anchor": [
-        0.04,
-        0.16
-      ],
-      "clip": false,
-      "color": "#e0e7ff",
-      "id": "star_l",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.3,
-          "max": 0.9,
-          "min": 0.15
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -8.0
-      ],
-      "sizePx": [
-        5.0,
-        5.0
-      ]
-    },
-    {
-      "anchor": [
-        0.15,
-        0.24
-      ],
-      "clip": false,
-      "color": "#c7d2fe",
-      "id": "star_r",
-      "kind": "glint",
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "hz": 0.26,
-          "max": 0.85,
-          "min": 0.15,
-          "phase": 1.8
-        }
-      },
-      "offsetPx": [
-        0.0,
-        -6.0
-      ],
-      "sizePx": [
-        4.0,
-        4.0
-      ]
-    }
-  ],
-  "layout": {
-    "accent": "#818cf8",
-    "adBadgeCorner": "top_left",
-    "overhangMaxPx": 14.0,
-    "scrimAlpha": 0.14,
-    "textLeftPx": 124.0,
-    "textRightPx": 14.0
-  },
-  "priority": 0.0,
-  "releasedAt": "2026-12-12",
-  "rev": 4,
-  "slug": "noise-detector",
-  "variant": "C",
-  "squareLayers": [
-    {
-      "id": "sq_moon_glow",
-      "kind": "glow",
-      "anchor": [
-        0.5,
-        0.38
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        236,
-        236
-      ],
-      "color": "#fde047",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.2,
-          "max": 0.48,
-          "hz": 0.22
-        }
-      }
-    },
-    {
-      "id": "sq_moon_sprite",
-      "kind": "sprite",
-      "anchor": [
-        0.5,
-        0.38
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        220,
-        186
+        106.0,
+        106.0
       ],
       "pivot": [
         0.5,
@@ -227,112 +66,123 @@
         "cols": 6,
         "fps": 5,
         "loop": true,
-        "pingPong": true
+        "pingPong": false
       },
+      "clip": false,
+      "minTier": "lite",
+      "motion": {
+        "bob": {
+          "ampX": 0.0,
+          "ampY": 1.6,
+          "hz": 0.2
+        }
+      }
+    },
+    {
+      "id": "wide_stars",
+      "kind": "star_drift",
+      "color": "#fef08a",
+      "stars": [
+        [
+          0.2,
+          0.26
+        ],
+        [
+          0.42,
+          0.22
+        ],
+        [
+          0.7,
+          0.28
+        ]
+      ],
+      "clip": true,
+      "minTier": "full"
+    }
+  ],
+  "layout": {
+    "accent": "#818cf8",
+    "adBadgeCorner": "top_left",
+    "overhangMaxPx": 14.0,
+    "scrimAlpha": 0.14,
+    "textLeftPx": 124.0,
+    "textRightPx": 14.0
+  },
+  "priority": 0.0,
+  "releasedAt": "2026-12-12",
+  "rev": 5,
+  "slug": "noise-detector",
+  "variant": "C",
+  "squareLayers": [
+    {
+      "id": "sq_sleep_aurora",
+      "kind": "aurora_wave",
+      "yNorm": 0.55,
+      "ampPx": 13.0,
+      "color": "#38bdf8",
+      "colorAlt": "#2dd4bf",
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_night_stars",
+      "kind": "star_drift",
+      "color": "#fef08a",
+      "stars": [
+        [
+          0.18,
+          0.16
+        ],
+        [
+          0.8,
+          0.18
+        ],
+        [
+          0.25,
+          0.4
+        ],
+        [
+          0.76,
+          0.36
+        ]
+      ],
+      "clip": true,
+      "minTier": "full"
+    },
+    {
+      "id": "sq_gold_crescent",
+      "kind": "sprite",
+      "anchor": [
+        0.5,
+        0.34
+      ],
+      "offsetPx": [
+        0,
+        0
+      ],
+      "sizePx": [
+        146,
+        146
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "noise_moon_clean.webp",
       "clip": true,
       "minTier": "lite",
       "motion": {
         "bob": {
-          "ampX": 0,
-          "ampY": 5.0,
-          "hz": 0.22
+          "ampX": 0.0,
+          "ampY": 3.4,
+          "hz": 0.19
         },
         "sway": {
-          "deg": 1.8,
-          "hz": 0.16
+          "deg": 1.6,
+          "hz": 0.14
         }
       }
-    },
-    {
-      "id": "sq_star_l",
-      "kind": "glint",
-      "anchor": [
-        0.18,
-        0.18
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        8,
-        8
-      ],
-      "color": "#fef08a",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.16,
-          "max": 0.94,
-          "hz": 0.3
-        }
-      }
-    },
-    {
-      "id": "sq_star_r",
-      "kind": "glint",
-      "anchor": [
-        0.82,
-        0.22
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        7,
-        7
-      ],
-      "color": "#fde047",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.16,
-          "max": 0.9,
-          "hz": 0.26,
-          "phase": 1.8
-        }
-      }
-    },
-    {
-      "id": "sq_star_b",
-      "kind": "glint",
-      "anchor": [
-        0.76,
-        0.56
-      ],
-      "offsetPx": [
-        0,
-        0
-      ],
-      "sizePx": [
-        6,
-        6
-      ],
-      "color": "#e0f2fe",
-      "clip": true,
-      "minTier": "full",
-      "motion": {
-        "opacity": {
-          "min": 0.15,
-          "max": 0.86,
-          "hz": 0.34,
-          "phase": 3.2
-        }
-      }
-    },
-    {
-      "id": "sq_sheen",
-      "kind": "sheen",
-      "color": "#fef08a",
-      "alpha": 0.1,
-      "widthPx": 48,
-      "periodSec": 5.4,
-      "sweepSec": 1.3,
-      "clip": true,
-      "minTier": "full"
     }
-  ]
+  ],
+  "vfxLabel": "🌙 심야 수면 힐링 무드 · aurora_wave + star_drift (광택 0)"
 }
